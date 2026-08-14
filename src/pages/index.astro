@@ -1,208 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/Masthead.astro';
-import SpectrumRule from '../components/SpectrumRule.astro';
-import Sidenote from '../components/Sidenote.astro';
+import Divider from '../components/Divider.astro';
+import HeroCurve from '../components/HeroCurve.astro';
 import Footer from '../components/Footer.astro';
-
-const whatWeDo = [
-  {
-    label: 'Reading',
-    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac diam sit amet quam vehicula elementum.',
-  },
-  {
-    label: 'Problem sets',
-    body: 'Sed porttitor lectus nibh. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi.',
-  },
-  {
-    label: 'Replication',
-    body: 'Curabitur arcu erat, accumsan id imperdiet et, porttitor at sem. Vivamus magna justo, lacinia eget consectetur sed.',
-  },
-  {
-    label: 'Discussion',
-    body: 'Donec rutrum congue leo eget malesuada. Cras ultricies ligula sed magna dictum porta.',
-  },
-  {
-    label: 'Write-ups',
-    body: 'Nulla quis lorem ut libero malesuada feugiat. Proin eget tortor risus vitae vestibulum.',
-  },
-];
-
-const semester = [
-  {
-    phase: 'I',
-    weeks: 'Weeks 1–4',
-    content: 'Linear algebra and probability, worked by hand before any of it touches code.',
-  },
-  {
-    phase: 'II',
-    weeks: 'Weeks 5–9',
-    content:
-      'What optimisation and generalisation look like for neural networks — the theory of what learning is doing.',
-  },
-  {
-    phase: 'III',
-    weeks: 'Weeks 10–14',
-    content: 'Reading and replicating papers, in track, off the reading list.',
-  },
-];
-
-const forList = [
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
-  'Vestibulum ac diam sit amet quam vehicula elementum.',
-  'Sed porttitor lectus nibh, praesent sapien massa.',
-  'Curabitur arcu erat, accumsan id imperdiet et.',
-];
-
-const notForList = [
-  'Vivamus magna justo, lacinia eget consectetur sed convallis.',
-  'Donec rutrum congue leo eget malesuada cras ultricies.',
-  'Nulla quis lorem ut libero malesuada feugiat.',
-  'Proin eget tortor risus vitae vestibulum ac diam.',
-];
 ---
 
 <Layout title="FuMES — Foundation Models for Engineering & Science">
   <div class="grid">
     <Masthead />
-    <SpectrumRule />
+    <Divider />
 
     <main id="main" class="contents">
-      <!-- Thesis -->
-      <section class="breakout thesis">
-        <h1>
-          <!-- COPY:START thesis -->
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          <!-- COPY:END thesis -->
-        </h1>
-      </section>
-
-      <SpectrumRule />
-
-      <!-- The statement -->
-      <section class="text-col statement">
-        <h2 class="visually-hidden">The statement</h2>
-        <!-- COPY:START statement -->
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus
-          lacinia odio vitae vestibulum vestibulum, cras venenatis euismod
-          malesuada, curabitur non nulla sit amet nisl tempus convallis quis
-          ac lectus.<Sidenote>Nulla porttitor accumsan tincidunt, vestibulum
-          ac diam sit amet quam.</Sidenote> Vestibulum ac diam sit amet quam
-          vehicula elementum sed sit amet dui, donec sollicitudin molestie
-          malesuada, curabitur aliquet quam id dui posuere blandit. Sed
-          porttitor lectus nibh, praesent sapien massa, convallis a
-          pellentesque nec, egestas non nisi, vivamus magna justo, lacinia
-          eget consectetur sed, convallis at tellus.<Sidenote>Nulla quis
-          lorem ut libero malesuada feugiat, curabitur arcu erat, accumsan id
-          imperdiet.</Sidenote> Nulla quis lorem ut libero malesuada feugiat,
-          curabitur arcu erat, accumsan id imperdiet et, porttitor at sem,
-          vestibulum ac diam sit amet quam vehicula elementum sed sit amet
-          dui, proin eget tortor risus, donec rutrum congue leo eget
-          malesuada, cras ultricies ligula sed magna dictum porta.
-        </p>
-        <p>
-          Aenean lacinia bibendum nulla sed consectetur, ut fermentum massa
-          justo sit amet risus, cum sociis natoque penatibus et magnis dis
-          parturient montes, nascetur ridiculus mus, donec ullamcorper nulla
-          non metus auctor fringilla.<Sidenote>Maecenas faucibus mollis
-          interdum, etiam porta sem malesuada magna mollis euismod.</Sidenote> Maecenas faucibus mollis interdum, etiam porta sem malesuada magna
-          mollis euismod, cras mattis consectetur purus sit amet fermentum,
-          donec id elit non mi porta gravida at eget metus, nullam quis
-          risus eget urna mollis ornare vel eu leo, aenean eu leo quam,
-          pellentesque ornare sem lacinia quam venenatis vestibulum, sed
-          posuere consectetur est at lobortis, cras justo odio, dapibus ac
-          facilisis in, egestas eget quam. Vestibulum id ligula porta felis
-          euismod semper, morbi leo risus, porta ac consectetur ac, vestibulum
-          at eros, integer posuere erat a ante venenatis dapibus posuere
-          velit aliquet.
-        </p>
-        <p>
-          Duis mollis, est non commodo luctus, nisi erat porttitor ligula,
-          eget lacinia odio sem nec elit, cras justo odio, dapibus ac
-          facilisis in, egestas eget quam, morbi leo risus, porta ac
-          consectetur ac, vestibulum at eros. Maecenas sed diam eget risus
-          varius blandit sit amet non magna, fusce dapibus tellus ac cursus
-          commodo, tortor mauris condimentum nibh, ut fermentum massa justo
-          sit amet risus, cum sociis natoque penatibus et magnis dis
-          parturient montes nascetur ridiculus mus.
-        </p>
-        <!-- COPY:END statement -->
-      </section>
-
-      <SpectrumRule />
-
-      <!-- What we do -->
-      <section class="breakout what-we-do">
-        <h2 class="visually-hidden">What we do</h2>
-        <!-- COPY:START whatwedo -->
-        <dl>
-          {
-            whatWeDo.map((item) => (
-              <div class="pair-row">
-                <dt class="pair-margin label">{item.label}</dt>
-                <dd class="pair-text">{item.body}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <!-- COPY:END whatwedo -->
-      </section>
-
-      <SpectrumRule />
-
-      <!-- First semester -->
-      <section class="breakout semester">
-        <h2 class="visually-hidden">First semester</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" class="label">Phase</th>
-              <th scope="col" class="label">Weeks</th>
-              <th scope="col" class="label">Content</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              semester.map((row) => (
-                <tr>
-                  <td class="semester-phase">{row.phase}</td>
-                  <td class="semester-weeks label">{row.weeks}</td>
-                  <td>{row.content}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </section>
-
-      <SpectrumRule />
-
-      <!-- Who this is for -->
-      <section class="text-col who-for">
-        <h2 class="visually-hidden">Who this is for</h2>
-        <div class="who-for-grid">
-          <div>
-            <h3 class="label">This is for</h3>
-            <!-- COPY:START whofor -->
-            <ul>
-              {forList.map((item) => <li>{item}</li>)}
-            </ul>
-            <!-- COPY:END whofor -->
-          </div>
-          <div>
-            <h3 class="label">This is not for</h3>
-            <!-- COPY:START whonotfor -->
-            <ul>
-              {notForList.map((item) => <li>{item}</li>)}
-            </ul>
-            <!-- COPY:END whonotfor -->
-          </div>
-        </div>
+      <section class="breakout landing-section thesis">
+        <h1>Papers are the input, not the output.</h1>
+        <HeroCurve />
       </section>
     </main>
 
-    <SpectrumRule />
+    <Divider />
     <Footer />
   </div>
 </Layout>
@@ -210,107 +26,32 @@ const notForList = [
 <style>
   .thesis {
     padding-top: 3.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 2rem;
   }
 
   .thesis h1 {
     font-size: var(--fs-display);
     line-height: 1.08;
     font-weight: 500;
-    max-width: 18ch;
   }
 
-  .statement {
-    font-size: var(--fs-body);
+  .thesis :global(.hero-curve) {
+    width: 12rem;
+    justify-self: end;
   }
 
-  .what-we-do dl {
-    display: contents;
-  }
-
-  .what-we-do .pair-row {
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  .what-we-do .pair-row:first-child {
-    border-top: none;
-  }
-
-  .what-we-do dd {
-    margin: 0;
-  }
-
-  .semester table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .semester th {
-    text-align: left;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--rule);
-    font-weight: 400;
-  }
-
-  .semester td {
-    padding-block: 0.9rem;
-    border-top: 1px solid var(--rule);
-    vertical-align: baseline;
-  }
-
-  .semester-phase {
-    font-family: var(--face-display);
-    font-size: 1.1rem;
-    color: var(--accent);
-    width: 3rem;
-  }
-
-  .semester-weeks {
-    white-space: nowrap;
-    width: 8rem;
-    color: var(--ink-soft);
-  }
-
-  .who-for-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .who-for-grid h3 {
-    margin-bottom: 0.8rem;
-    font-weight: 500;
-  }
-
-  .who-for-grid ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6em;
-  }
-
-  .who-for-grid li {
-    padding-left: 1rem;
-    border-left: 2px solid var(--rule);
-  }
-
-  @media (max-width: 640px) {
-    .who-for-grid {
+  @media (max-width: 1079px) {
+    .thesis {
       grid-template-columns: 1fr;
-      gap: 2.2rem;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .semester-phase,
-    .semester-weeks {
-      width: auto;
-      white-space: normal;
     }
 
-    .semester th,
-    .semester td {
-      padding-right: 0.6rem;
+    .thesis :global(.hero-curve) {
+      width: 8rem;
+      justify-self: start;
+      margin-top: 1.5rem;
     }
   }
 </style>

@@ -1,0 +1,22 @@
+---
+// The signature curve, traced from the same path as the logo mark
+// (scripts/logo-mark.svg): descends, flattens through a shallow minimum
+// marked by the accent dot, then rises steeply away. Appears once per
+// page, here, beside the thesis line.
+const CURVE_LEN = 340;
+---
+
+<svg
+  class="hero-curve"
+  viewBox="0 0 285 188"
+  preserveAspectRatio="xMidYMid meet"
+  role="img"
+  aria-label="A curve descending, flattening through a shallow minimum, then rising steeply away — the FuMES mark"
+  style={`--curve-len:${CURVE_LEN}`}
+>
+  <path
+    class="curve-path"
+    d="M16.8 155.4 C 71.4 155.4, 100.8 201.6, 138.6 155.4 C 163.8 121.8, 180.6 71.4, 277.2 8.4"
+  />
+  <circle class="curve-dot" cx="86.1" cy="173.25" r="9" />
+</svg>

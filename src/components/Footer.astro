@@ -1,13 +1,24 @@
 <footer class="breakout colophon">
-  <p class="label">
-    Special Interest Group under the Vivekananda Student Circle
+  <p class="label colophon-line">
+    A Special Interest Group under the Vivekananda Student Circle
     <span aria-hidden="true"> · </span>
-    advised by Prof. Parikshit Pareek
+    IIT Roorkee
     <span aria-hidden="true"> · </span>
-    meetings Sundays, 14:00
+    Advised by Prof. Parikshit Pareek
+    <span aria-hidden="true"> · </span>
+    Saturdays, 14:00
     <span aria-hidden="true"> · </span>
     <a href="mailto:fumes.iitr@gmail.com">fumes.iitr@gmail.com</a>
   </p>
+
+  <!--
+    TODO(content): §7.8 calls for the closing Mir Taqi Mir couplet from the
+    orientation deck's final slide, verbatim, in Devanagari, with the
+    attribution "— मीर". That text isn't available to me — supply it and
+    it drops in here as-is (lang="hi", right-aligned, Tiro Devanagari
+    Hindi, no translation/gloss per spec). Left empty rather than
+    fabricated placeholder text.
+  -->
 </footer>
 
 <style>
@@ -15,16 +26,16 @@
     padding-block: 2.4rem 3.2rem;
   }
 
-  .colophon .label {
+  .colophon-line {
     line-height: 1.9;
   }
 
-  .colophon a {
+  .colophon-line a {
     color: var(--ink-soft);
     text-decoration-color: var(--rule);
   }
 
-  .colophon a:hover {
+  .colophon-line a:hover {
     color: var(--accent);
     text-decoration-color: var(--accent);
   }
