@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+
+const allNotices = await getCollection('notices');
+
+const sorted = [...allNotices].sort((a, b) => {
+  if (a.data.pinned !== b.data.pinned) return a.data.pinned ? -1 : 1;
+  return b.data.date.getTime() - a.data.date.getTime();
+});
+
+const entries = sorted.slice(0, 3);
+
+const rendered = await Promise.all(
+  entries.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  }))
+);
+
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+---
+
+{
+  rendered.length > 0 && (
+    <div class="notices">
+      <p class="label notices-heading">What&rsquo;s on</p>
+      {rendered.map(({ entry, Content }) => {
+        const isPast = entry.data.date.getTime() < today.getTime();
+        return (
+          <div class:list={['notice', { 'is-past': isPast }]}>
+            <div class="notice-date">{fmt.format(entry.data.date)}</div>
+            <div>
+              <span class="notice-label">{entry.data.label}</span>
+              <p class="notice-title">{entry.data.title}</p>
+              <div class="notice-body">
+                <Content />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  )
+}

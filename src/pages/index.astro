@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Divider from '../components/Divider.astro';
 import HeroCurve from '../components/HeroCurve.astro';
+import Notices from '../components/Notices.astro';
+import Sidenote from '../components/Sidenote.astro';
 import Footer from '../components/Footer.astro';
 ---
 
@@ -12,10 +14,72 @@ import Footer from '../components/Footer.astro';
     <Divider />
 
     <main id="main" class="contents">
+      <!-- 2. Thesis -->
       <section class="breakout landing-section thesis">
         <h1>Papers are the input, not the output.</h1>
         <HeroCurve />
       </section>
+
+      <!-- 3. Notices -->
+      <section class="breakout landing-section notices-section">
+        <Notices />
+      </section>
+
+      <Divider />
+
+      <!-- 4. The statement -->
+      <section class="text-col landing-section statement">
+        <h2 class="visually-hidden">The statement</h2>
+
+        <p>
+          FuMES is a student-run group at IIT Roorkee that builds foundation
+          models for engineering and science.
+        </p>
+
+        <p>
+          The premise is that this is buildable by people in this room. That
+          is not encouragement; it is an observation about how the last five
+          years went. AlphaFold came from a team that cared about a
+          fifty-year-old problem in structural biology. GraphCast produces a
+          ten-day global forecast on a single machine in under a
+          minute.<Sidenote>GraphCast beat the leading operational forecast on
+          roughly 90% of the 1,380 targets tested.</Sidenote> TabPFN — a
+          foundation model for tabular data, published in Nature — came out
+          of a university machine learning lab in Freiburg, trained on
+          synthetic data, with no frontier compute and no proprietary
+          corpus.<Sidenote>Nature, January 2025. Pretrained on 100M synthetic
+          datasets; no training loop at inference, the dataset is the
+          prompt.</Sidenote> The methods are published. The weights are
+          downloadable tonight. What remains is the decision to try.
+        </p>
+
+        <p>
+          We are a build group. We train, fine-tune and evaluate models;
+          papers are the input, not the output. We work where the data is
+          physical — proteins, weather, materials, mechanics, chemistry,
+          power systems. And we are undergraduates, first through third
+          year, with no prior research record required, because the field
+          moves faster than a syllabus and because a group with no grant to
+          justify and no thesis riding on it is exactly the group that can
+          afford the unlikely attempt.
+        </p>
+
+        <p>
+          Faculty advise. Students run it, break it, and fix
+          it.<Sidenote>MIT's Building 20 was a temporary wooden shed whose
+          occupants cut holes through the walls to reach each other. It ran
+          for fifty-five years.</Sidenote> It survives only if each year
+          teaches the year below, and that is the whole succession plan.
+        </p>
+
+        <p>
+          The first weeks are linear algebra, then probability, then a
+          working account of what these models are — before anyone opens a
+          paper.
+        </p>
+      </section>
+
+      <Divider />
     </main>
 
     <Divider />
@@ -53,5 +117,13 @@ import Footer from '../components/Footer.astro';
       justify-self: start;
       margin-top: 1.5rem;
     }
+  }
+
+  .notices-section {
+    padding-top: 0;
+  }
+
+  .statement {
+    font-size: var(--fs-body);
   }
 </style>
