@@ -1,16 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Masthead from '../components/Masthead.astro';
+import SpectrumRule from '../components/SpectrumRule.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout title="FuMES — Foundation Models for Engineering & Science">
   <div class="grid">
-    <div class="rail"></div>
-    <main id="main" class="text-col">
-      <h1>Scaffold check</h1>
-      <p>
-        Grid, tokens and fonts are wired. Masthead, spectrum rule and the
-        rest of the landing page land in the next commit.
-      </p>
+    <Masthead />
+    <SpectrumRule />
+    <main id="main" class="contents">
+      <div class="text-col">
+        <h1>Landing page blocks land in the next commit.</h1>
+      </div>
     </main>
+    <SpectrumRule />
+    <Footer />
   </div>
 </Layout>

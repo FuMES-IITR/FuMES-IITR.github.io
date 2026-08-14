@@ -144,6 +144,7 @@ button:focus-visible,
 /* ---- grid ---- */
 
 .grid {
+  position: relative;
   display: grid;
   grid-template-columns:
     [rail-start] var(--col-rail)
@@ -157,18 +158,15 @@ button:focus-visible,
   width: calc(100% - clamp(1rem, 5vw, 6rem) - 1rem);
 }
 
-.rail {
-  grid-column: rail-start / rail-end;
-  position: relative;
-  align-self: stretch;
-}
-
-.rail::before {
+/* decorative tick rail running the full height of the page; a pseudo-
+   element rather than a grid item so it isn't bound by implicit row
+   spanning (grid-row: 1/-1 only resolves against an explicit grid) */
+.grid::before {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0.75rem;
+  left: calc(var(--col-rail) - 0.75rem - 1px);
   width: 2px;
   background-image: repeating-linear-gradient(
     to bottom,
@@ -177,6 +175,7 @@ button:focus-visible,
     transparent 2px,
     transparent 22px
   );
+  pointer-events: none;
 }
 
 .text-col {
@@ -246,6 +245,10 @@ button:focus-visible,
       [margin-end];
     margin-left: clamp(0.75rem, 4vw, 1.5rem);
     width: calc(100% - clamp(0.75rem, 4vw, 1.5rem) - 0.75rem);
+  }
+
+  .grid::before {
+    left: calc(2.25rem - 0.6rem - 1px);
   }
 
   .breakout {
