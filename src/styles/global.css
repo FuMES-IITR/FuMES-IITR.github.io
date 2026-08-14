@@ -269,20 +269,16 @@ button:focus-visible,
   width: var(--col-margin);
   margin-right: calc(-1 * (var(--col-gutter) + var(--col-margin)));
   margin-top: 0.15em;
-  font-family: var(--face-mono);
+  font-family: var(--face-body);
   font-size: var(--fs-margin);
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--ink-soft);
-  letter-spacing: 0.01em;
+  font-style: italic;
 }
 
-.sidenote-marker {
+.sidenote::before {
+  content: '— ';
   color: var(--accent);
-  font-family: var(--face-mono);
-  font-size: 0.7em;
-  vertical-align: super;
-  line-height: 0;
-  margin-left: 0.1em;
 }
 
 @media (max-width: 1079px) {
