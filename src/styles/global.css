@@ -1,0 +1,336 @@
+:root {
+  /* colour */
+  --paper: #FFFCF2;
+  --paper-deep: #F6EEDC;
+  --ink: #16305B;
+  --ink-soft: #4A5C7A;
+  --accent: #C8552A;
+  --accent-dim: #E0A183;
+  --rule: #D9CDB2;
+
+  /* type */
+  --face-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --face-body: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
+  --face-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-display: clamp(3.2rem, 8vw, 5.6rem);
+  --fs-h2: clamp(1.7rem, 3.4vw, 2.3rem);
+  --fs-h3: 1.32rem;
+  --fs-body: 1.3125rem; /* 21px at 16px root */
+  --fs-margin: 0.95rem;
+  --fs-label: 0.75rem;
+
+  /* grid */
+  --col-rail: 4rem;
+  --col-text: 34em;
+  --col-gutter: 3rem;
+  --col-margin: 17em;
+  --grid-max: calc(var(--col-rail) + var(--col-text) + var(--col-gutter) + var(--col-margin));
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+dt,
+figure,
+table,
+th,
+td {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--face-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.ground-deep {
+  background: var(--paper-deep);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--face-display);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+p {
+  margin-top: 1.1em;
+}
+
+p:first-child {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-dim);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.label {
+  font-family: var(--face-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.label--accent {
+  color: var(--accent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- grid ---- */
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    [rail-start] var(--col-rail)
+    [rail-end text-start] minmax(0, 1fr)
+    [text-end gutter-start] var(--col-gutter)
+    [gutter-end margin-start] var(--col-margin)
+    [margin-end];
+  margin-left: clamp(1rem, 5vw, 6rem);
+  margin-right: auto;
+  max-width: var(--grid-max);
+  width: calc(100% - clamp(1rem, 5vw, 6rem) - 1rem);
+}
+
+.rail {
+  grid-column: rail-start / rail-end;
+  position: relative;
+  align-self: stretch;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0.75rem;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--accent-dim) 0,
+    var(--accent-dim) 2px,
+    transparent 2px,
+    transparent 22px
+  );
+}
+
+.text-col {
+  grid-column: text-start / text-end;
+  max-width: var(--col-text);
+}
+
+.gutter {
+  grid-column: gutter-start / gutter-end;
+}
+
+.margin-col {
+  grid-column: margin-start / margin-end;
+  font-family: var(--face-mono);
+  font-size: var(--fs-margin);
+  color: var(--ink-soft);
+}
+
+.breakout {
+  grid-column: text-start / margin-end;
+}
+
+.contents {
+  display: contents;
+}
+
+/* a breakout-width row internally split into a text slot and a margin
+   slot, so label/description (or metadata/annotation) pairs land on the
+   same row without relying on cross-item grid auto-placement */
+.pair-row {
+  grid-column: text-start / margin-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--col-gutter) var(--col-margin);
+  column-gap: 0;
+  align-items: baseline;
+}
+
+.pair-text {
+  grid-column: 1;
+}
+
+.pair-margin {
+  grid-column: 3;
+  font-family: var(--face-mono);
+  font-size: var(--fs-margin);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1079px) {
+  .pair-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.4em;
+  }
+
+  .pair-margin {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 1079px) {
+  .grid {
+    grid-template-columns:
+      [rail-start] 2.25rem
+      [rail-end text-start] minmax(0, 1fr)
+      [text-end gutter-start] 0
+      [gutter-end margin-start] 0
+      [margin-end];
+    margin-left: clamp(0.75rem, 4vw, 1.5rem);
+    width: calc(100% - clamp(0.75rem, 4vw, 1.5rem) - 0.75rem);
+  }
+
+  .breakout {
+    grid-column: text-start / text-end;
+  }
+
+  .margin-col {
+    grid-column: text-start / text-end;
+    margin-top: 0.6em;
+  }
+}
+
+/* ---- sidenotes (inline, floated into the margin column on wide screens) ---- */
+
+.sidenote {
+  float: right;
+  clear: right;
+  width: var(--col-margin);
+  margin-right: calc(-1 * (var(--col-gutter) + var(--col-margin)));
+  margin-top: 0.15em;
+  font-family: var(--face-mono);
+  font-size: var(--fs-margin);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.sidenote-marker {
+  color: var(--accent);
+  font-family: var(--face-mono);
+  font-size: 0.7em;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+
+@media (max-width: 1079px) {
+  .sidenote {
+    float: none;
+    display: block;
+    width: auto;
+    margin-right: 0;
+    margin-top: 0.5em;
+    margin-bottom: 0.9em;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--accent-dim);
+  }
+}
+
+/* ---- spectrum rule ---- */
+
+.spectrum-rule {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin-block: 1.6rem;
+}
+
+.spectrum-rule .tick {
+  transform-origin: bottom;
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spectrum-rule .tick {
+    animation: tick-draw 500ms ease-out both;
+    animation-delay: calc(var(--i, 0) * 8ms);
+  }
+}
+
+@keyframes tick-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- section rhythm ---- */
+
+section {
+  padding-block: 3.2rem;
+}
+
+section:first-of-type {
+  padding-top: 0;
+}
