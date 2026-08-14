@@ -14,20 +14,20 @@ import Footer from '../components/Footer.astro';
     <Divider />
 
     <main id="main" class="contents">
-      <!-- 2. Thesis -->
-      <section class="breakout landing-section thesis">
-        <h1>Papers are the input, not the output.</h1>
-        <HeroCurve />
-      </section>
-
-      <!-- 3. Notices -->
-      <section class="breakout landing-section notices-section">
-        <Notices />
+      <!-- 2. Hero (name + curve) with notices tucked in the margin -->
+      <section class="pair-row landing-section hero-row">
+        <div class="pair-text hero-main">
+          <h1>FuMES</h1>
+          <HeroCurve />
+        </div>
+        <aside class="pair-margin hero-aside" aria-label="What's on">
+          <Notices />
+        </aside>
       </section>
 
       <Divider />
 
-      <!-- 4. The statement -->
+      <!-- 3. The statement -->
       <section class="text-col landing-section statement">
         <h2 class="visually-hidden">The statement</h2>
 
@@ -88,39 +88,40 @@ import Footer from '../components/Footer.astro';
 </Layout>
 
 <style>
-  .thesis {
+  .hero-row {
     padding-top: 3.4rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 2rem;
+    align-items: start;
   }
 
-  .thesis h1 {
+  .hero-main {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-main h1 {
     font-size: var(--fs-display);
     line-height: 1.08;
     font-weight: 500;
   }
 
-  .thesis :global(.hero-curve) {
-    width: 12rem;
-    justify-self: end;
+  .hero-main :global(.hero-curve) {
+    width: 9rem;
+    flex-shrink: 0;
   }
 
   @media (max-width: 1079px) {
-    .thesis {
-      grid-template-columns: 1fr;
-    }
-
-    .thesis :global(.hero-curve) {
-      width: 8rem;
-      justify-self: start;
-      margin-top: 1.5rem;
+    .hero-aside {
+      margin-top: 2rem;
     }
   }
 
-  .notices-section {
-    padding-top: 0;
+  @media (max-width: 640px) {
+    .hero-main {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
   }
 
   .statement {
