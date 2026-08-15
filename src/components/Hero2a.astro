@@ -1,0 +1,134 @@
+---
+import SiteNav from './SiteNav.astro';
+---
+
+<header class="hero-2a on-dark grain grain-dark">
+  <div class="hero-top-bar">
+    <SiteNav />
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="title-line">Foundation Models for</span>
+        <span class="title-line">Engineering and Science</span>
+      </h1>
+      <p class="hero-desc">
+        A student-run group at IIT Roorkee working towards foundation models for
+        engineering and science.
+      </p>
+    </div>
+    <div class="hero-logo-wrapper">
+      <img
+        src="/uploads/FuMES-logo-transparent-light.svg"
+        alt="FuMES Logo"
+        class="hero-logo"
+      />
+    </div>
+  </div>
+</header>
+
+<style>
+  .hero-2a {
+    background: var(--ink);
+    color: var(--ink-inverse);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    /* left padding matches Essay2a's, so the title and the essay below it
+       sit on one vertical spine */
+    padding: 22px 5vw 0 5vw;
+    box-sizing: border-box;
+  }
+
+  .hero-top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 28px;
+    align-items: center;
+    padding-block: 12px 52px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero-title {
+    font-family: var(--face-display);
+    font-size: clamp(2.9rem, 4.8vw, 5.3rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    margin: 0;
+    color: var(--ink-inverse);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-desc {
+    font-family: var(--face-body);
+    font-size: clamp(16px, 1.12vw, 18px);
+    line-height: 1.68;
+    color: var(--ink-inverse-soft);
+    max-width: 52ch;
+    margin: 22px 0 0;
+    text-wrap: pretty;
+  }
+
+  .hero-logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px;
+  }
+
+  .hero-logo {
+    width: clamp(250px, 21vw, 340px);
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* a hard shadow behind a light mark on navy just reads as a smudge —
+       keep it wide and faint so it only separates the mark from the ground */
+    filter: drop-shadow(0 14px 40px rgba(0, 0, 0, 0.22));
+  }
+
+  @media (max-width: 1200px) {
+    .title-line {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero-2a {
+      padding: 16px 20px 0;
+    }
+
+    .hero-body {
+      grid-template-columns: 1fr;
+      gap: 26px;
+      padding-block: 8px 34px;
+    }
+
+    .hero-logo-wrapper {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .hero-logo {
+      width: 220px;
+    }
+  }
+</style>

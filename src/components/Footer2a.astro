@@ -1,0 +1,51 @@
+---
+interface Props {
+  leftTag?: string;
+  motto?: string;
+}
+
+const {
+  leftTag = 'FuMES · Vivekananda Student Circle, IIT Roorkee',
+  motto = '',
+} = Astro.props;
+---
+
+<footer class="footer-2a on-dark grain grain-dark">
+  <span class="mono footer-tag">{leftTag}</span>
+  {motto && <span class="footer-tag motto">{motto}</span>}
+</footer>
+
+<style>
+  .footer-2a {
+    position: relative;
+    background: var(--ink);
+    color: var(--ink-inverse-soft);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 5vw;
+    border-top: 1px solid var(--rule-inverse);
+    box-sizing: border-box;
+  }
+
+  .footer-tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+
+  .motto {
+    color: var(--ink-inverse-faint);
+    font-style: italic;
+    font-family: var(--face-serif);
+    letter-spacing: 0.01em;
+    font-size: 12.5px;
+    text-transform: none;
+  }
+
+  @media (max-width: 640px) {
+    .footer-2a {
+      padding: 18px 20px;
+    }
+  }
+</style>

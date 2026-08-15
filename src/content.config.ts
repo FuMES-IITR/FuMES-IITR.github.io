@@ -7,7 +7,6 @@ const notices = defineCollection({
     date: z.date(),
     label: z.string(),
     title: z.string(),
-    pinned: z.boolean().default(false),
   }),
 });
 

@@ -1,0 +1,333 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Footer2a from '../components/Footer2a.astro';
+import GridPlate from '../components/plates/GridPlate.astro';
+import GaltonPlate from '../components/plates/GaltonPlate.astro';
+import ContourPlate from '../components/plates/ContourPlate.astro';
+---
+
+<Layout title="Sessions — FuMES">
+  <main id="main" class="site-main">
+    <PageHeader title="Sessions" current="sessions" />
+
+    <div class="page-body grain">
+      <div class="intro">
+        <div class="intro-content">
+          <p class="prose intro-schedule">Saturdays, 14:00</p>
+          <p class="prose intro-venue">Venue: EED-126 (Electrical Department)</p>
+        </div>
+      </div>
+
+      <article class="session session--next">
+        <div class="session-rail">
+          <h2 class="session-mark">Session 01</h2>
+        </div>
+
+        <div class="session-main">
+          <div class="session-plate">
+            <GridPlate />
+          </div>
+
+          <div class="session-text">
+            <p class="session-tag">Next session</p>
+
+            <h3 class="session-title">
+              Vectors, Basis, Transformation
+            </h3>
+
+            <dl class="facts">
+              <dt>Date</dt>
+              <dd>16 August</dd>
+              <dt>Time</dt>
+              <dd>14:00</dd>
+              <dt>Place</dt>
+              <dd>EED-126 (Electrical Department)</dd>
+              <dt>Track</dt>
+              <dd>Track 01</dd>
+            </dl>
+
+            <p class="session-body">
+              Where vectors live, what a transformation is. We work the first set by hand on the
+              board before anyone opens a laptop. Bring paper; bring a laptop too, for the second
+              half.
+            </p>
+            <p class="session-assumes">Assumes nothing.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="session session--pending">
+        <div class="session-rail">
+          <h2 class="session-mark">Session 02</h2>
+        </div>
+
+        <div class="session-main">
+          <div class="session-plate">
+            <GaltonPlate />
+          </div>
+
+          <div class="session-text">
+            <!-- Empty for now as requested -->
+          </div>
+        </div>
+      </article>
+
+      <article class="session session--pending">
+        <div class="session-rail">
+          <h2 class="session-mark">Session 03</h2>
+        </div>
+
+        <div class="session-main">
+          <div class="session-plate">
+            <ContourPlate />
+          </div>
+
+          <div class="session-text">
+            <!-- Empty for now as requested -->
+          </div>
+        </div>
+      </article>
+
+      <section class="past" aria-label="Past sessions">
+        <hr class="divider past-divider" />
+
+        <article class="session session--past">
+          <div class="session-rail">
+            <p class="mono past-label">Past</p>
+            <h2 class="session-mark">Orientation</h2>
+          </div>
+
+          <div class="session-main session-main--flat">
+            <div class="session-text">
+              <p class="session-meta">9 August</p>
+              <p class="session-body">
+                What a foundation model is, and three cases where one changed a field —
+                AlphaFold, GraphCast, TabPFN. Why the group is student-run, and what we expect
+                from each other. Slides in the group.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <Footer2a leftTag="FuMES · Vivekananda Student Circle, IIT Roorkee" />
+  </main>
+</Layout>
+
+<style>
+  .site-main {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-body {
+    flex: 1;
+    background: var(--paper);
+    padding: 60px 5vw 78px 5vw;
+    box-sizing: border-box;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
+    gap: 48px;
+    margin-bottom: 2rem;
+  }
+
+  .intro-content {
+    grid-column: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .intro-content .prose {
+    margin: 0 !important;
+    padding: 0;
+    line-height: 1.35;
+  }
+
+  .intro-schedule {
+    font-weight: 500;
+  }
+
+  .intro-venue {
+    color: var(--ink-soft);
+    font-size: clamp(15.5px, 1.1vw, 17px);
+  }
+
+  .prose {
+    font-family: var(--face-serif);
+    font-size: clamp(16.5px, 1.18vw, 18px);
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .session {
+    display: grid;
+    grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    padding-block: 3rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .session:first-of-type {
+    margin-top: 1.5rem;
+  }
+
+  .session-rail {
+    position: sticky;
+    top: 32px;
+  }
+
+  .session-mark {
+    font-family: var(--face-display);
+    font-size: clamp(26px, 2.2vw, 32px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .session-main {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 42em);
+    gap: 0 2.8rem;
+    align-items: start;
+  }
+
+  .session-main--flat {
+    grid-template-columns: minmax(0, 46em);
+  }
+
+  .session--next .session-main {
+    grid-template-columns: minmax(0, 360px) minmax(0, 42em);
+  }
+
+  .session-plate :global(.plate) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .session-tag {
+    font-family: var(--face-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin: 0 0 10px;
+  }
+
+  .session-title {
+    font-family: var(--face-display);
+    font-size: clamp(22px, 1.8vw, 28px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+    color: var(--ink);
+    margin: 0 0 1.2rem;
+    text-wrap: pretty;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 18px;
+    font-size: 13.5px;
+    margin: 0 0 1.4rem;
+    padding: 12px 16px;
+    background: rgba(235, 221, 197, 0.45);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  .facts dt {
+    font-family: var(--face-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .facts dd {
+    font-family: var(--face-serif);
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .session-body {
+    font-family: var(--face-serif);
+    font-size: clamp(16px, 1.12vw, 17.5px);
+    line-height: 1.72;
+    color: var(--ink);
+    margin: 0 0 1em;
+    text-wrap: pretty;
+  }
+
+  .session-assumes {
+    font-family: var(--face-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--accent-dark);
+    margin: 0;
+  }
+
+  .past-divider {
+    margin-block: 3.5rem;
+    border: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .past-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .session-meta {
+    font-family: var(--face-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .page-body {
+      padding: 40px 20px 52px;
+    }
+
+    .intro,
+    .session {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .intro-content {
+      grid-column: 1;
+    }
+
+    .session-rail {
+      position: static;
+    }
+
+    .session-main,
+    .session--next .session-main {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

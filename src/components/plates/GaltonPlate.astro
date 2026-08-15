@@ -1,0 +1,131 @@
+---
+// Plate 2 — a Galton board. Peg lattice, the binomial histogram it produces,
+// and the limiting curve drawn over the bins. Bar heights are the actual
+// binomial coefficients, not eyeballed.
+
+const W = 320;
+const H = 240;
+
+const ROWS = 8;
+const DX = 22;
+const DY = 17;
+const CX = 160;
+const TOP = 44;
+
+const BASE = 214;
+const BIN_TOP = 172;
+const MAX_BAR = 40;
+
+const f = (n: number) => Math.round(n * 100) / 100;
+
+const pegs: { cx: number; cy: number }[] = [];
+for (let row = 0; row < ROWS; row++) {
+  for (let k = 0; k <= row; k++) {
+    pegs.push({ cx: f(CX + (k - row / 2) * DX), cy: f(TOP + row * DY) });
+  }
+}
+
+// binomial coefficients for n = ROWS
+const binom = [1];
+for (let i = 1; i <= ROWS; i++) {
+  binom.push((binom[i - 1] * (ROWS - i + 1)) / i);
+}
+const peak = Math.max(...binom);
+
+const bins = binom.map((count, j) => {
+  const cx = CX + (j - ROWS / 2) * DX;
+  const h = (count / peak) * MAX_BAR;
+  return { x: f(cx - DX / 2), y: f(BASE - h), w: DX, h: f(h) };
+});
+
+// the normal curve the histogram approaches, scaled to the same peak
+const sigma = Math.sqrt(ROWS * 0.25) * DX;
+const curve: string[] = [];
+for (let x = CX - 5.2 * DX; x <= CX + 5.2 * DX; x += 2) {
+  const y = BASE - MAX_BAR * Math.exp(-((x - CX) ** 2) / (2 * sigma * sigma));
+  curve.push(`${f(x)},${f(y)}`);
+}
+
+// one ball's route through the lattice, ending in a bin right of centre
+const route = [1, -1, 1, 1, -1, 1, -1, 1];
+const path: string[] = [`${CX},${f(TOP - 16)}`];
+let px = CX;
+let py = TOP;
+path.push(`${f(px)},${f(py)}`);
+for (let i = 0; i < route.length; i++) {
+  px += (route[i] * DX) / 2;
+  py += DY;
+  path.push(`${f(px)},${f(py)}`);
+}
+path.push(`${f(px)},${f(BASE - 6)}`);
+
+const dividers = [];
+for (let j = 0; j <= binom.length; j++) {
+  const x = f(CX + (j - ROWS / 2 - 0.5) * DX);
+  dividers.push({ x1: x, y1: BIN_TOP, x2: x, y2: BASE });
+}
+---
+
+<svg
+  class="plate"
+  viewBox={`0 0 ${W} ${H}`}
+  role="img"
+  aria-label="A Galton board. Eight rows of pegs above nine collecting bins, with the binomial histogram they produce and the normal curve it approaches drawn over them. One ball's path through the lattice is traced."
+>
+  <rect width={W} height={H} fill="var(--paper-deep)"></rect>
+
+  <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.55">
+    <line x1={CX - 26} y1="22" x2={CX - 6} y2="36"></line>
+    <line x1={CX + 26} y1="22" x2={CX + 6} y2="36"></line>
+  </g>
+
+  <polyline
+    points={path.join(' ')}
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="1"
+    stroke-dasharray="3 3"
+    stroke-linejoin="round"
+    opacity="0.38"></polyline>
+
+  <g fill="var(--ink)" opacity="0.72">
+    {pegs.map((peg) => <circle cx={peg.cx} cy={peg.cy} r="2.3" />)}
+  </g>
+
+  <circle cx={CX} cy={TOP - 16} r="3.2" fill="var(--accent-dark)"></circle>
+
+  <g>
+    {
+      bins.map((b) => (
+        <rect
+          x={b.x}
+          y={b.y}
+          width={b.w}
+          height={b.h}
+          fill="var(--accent-dark)"
+          fill-opacity="0.16"
+          stroke="var(--ink)"
+          stroke-opacity="0.45"
+          stroke-width="0.7"
+        />
+      ))
+    }
+  </g>
+
+  <g stroke="var(--ink)" opacity="0.3" stroke-width="0.6">
+    {dividers.map((d) => <line {...d} />)}
+  </g>
+
+  <polyline
+    points={curve.join(' ')}
+    fill="none"
+    stroke="var(--accent-dark)"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    opacity="0.85"></polyline>
+
+  <line x1="52" y1={BASE} x2="268" y2={BASE} stroke="var(--ink)" stroke-width="1.1" opacity="0.7"
+  ></line>
+
+  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1"></rect>
+</svg>

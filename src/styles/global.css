@@ -1,23 +1,37 @@
 :root {
   /* colour */
-  --paper: #FFFCF2;
-  --paper-deep: #F6EEDC;
-  --ink: #16305B;
-  --ink-soft: #4A5C7A;
-  --accent: #C8552A;
-  --accent-dim: #E0A183;
-  --rule: #D9CDB2;
+  --paper: #F4ECDC;
+  --paper-deep: #EBDDC5;
+  --paper-light: #FDF8EA;
+  --ink: #1B3358;
+  --ink-soft: rgba(27, 51, 88, 0.72);
+  --accent: #C67139;
+  --accent-light: #F6A06B;
+  --accent-dark: #8C491A;
+  --accent-dim: rgba(198, 113, 57, 0.38);
+  --rule: rgba(27, 51, 88, 0.18);
 
-  /* type */
-  --face-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
-  --face-body: 'EB Garamond Variable', Garamond, 'Times New Roman', serif;
-  --face-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* on the navy ground */
+  --ink-inverse: #FDF8EA;
+  --ink-inverse-soft: rgba(253, 248, 234, 0.72);
+  --ink-inverse-faint: rgba(253, 248, 234, 0.5);
+  --rule-inverse: rgba(253, 248, 234, 0.16);
+
+  /* type — one display voice (Playfair), one reading serif (Lora),
+     one sans (Figtree), one mono (JetBrains). Cormorant is the drop cap only. */
+  --face-playfair: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --face-figtree: 'Figtree', system-ui, sans-serif;
+  --face-display: var(--face-playfair);
+  --face-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --face-body: var(--face-figtree);
+  --face-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --face-cap: 'Cormorant Garamond', Georgia, serif;
   --face-deva: 'Tiro Devanagari Hindi', serif;
 
   --fs-display: clamp(3.2rem, 8vw, 5.6rem);
   --fs-h2: clamp(1.7rem, 3.4vw, 2.3rem);
   --fs-h3: 1.32rem;
-  --fs-body: 1.3125rem; /* 21px at 16px root */
+  --fs-body: 1.03rem;
   --fs-margin: 0.95rem;
   --fs-label: 0.75rem;
 
@@ -26,9 +40,54 @@
   --col-text: 34em;
   --col-gutter: 3rem;
   --col-margin: 17em;
-  --grid-max: calc(var(--col-rail) + var(--col-text) + var(--col-gutter) + var(--col-margin));
+  --grid-max: 1180px;
 
   color-scheme: light;
+}
+
+/* ---- paper grain ----
+   The noise is desaturated (feColorMatrix saturate 0) so it reads as tooth in
+   the paper rather than chromatic speckle. Light and dark grounds need
+   opposite blends: multiply darkens into cream, screen lifts specks out of
+   navy — multiply on navy just smears it muddy. */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>');
+  background-size: 160px 160px;
+}
+
+/* on the navy ground */
+.grain-dark::after {
+  mix-blend-mode: screen;
+  opacity: 0.07;
+  background-size: 140px 140px;
+}
+
+.grain-heavy::after {
+  opacity: 0.22;
+}
+
+.dots {
+  background-image: radial-gradient(rgba(27, 51, 88, 0.5) 1.1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+.dots-lg {
+  background-image: radial-gradient(rgba(198, 113, 57, 0.75) 2.1px, transparent 2.2px);
+  background-size: 11px 11px;
+}
+
+.mono {
+  font-family: var(--face-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 *,
@@ -67,6 +126,14 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* light type on the navy ground renders too heavy without this */
+.on-dark {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body.ground-deep {

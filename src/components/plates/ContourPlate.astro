@@ -1,0 +1,267 @@
+---
+// Plate 3 — a loss surface as contour lines. The contours are traced with
+// marching squares over an actual two-basin function and stitched into
+// continuous curves, so they close and nest the way real level sets do.
+// A gradient descent trace runs from the top-left down into a basin.
+
+const W = 320;
+const H = 240;
+
+const NX = 96;
+const NY = 72;
+const X0 = -3.1;
+const X1 = 3.1;
+const Y0 = -2.3;
+const Y1 = 2.3;
+
+// a broad bowl with two Gaussian wells of unequal depth, giving two minima
+// and a saddle between them
+const fn = (x: number, y: number) =>
+  0.34 * (x * x + y * y) -
+  1.25 * Math.exp(-((x - 1.25) ** 2 + (y - 0.55) ** 2) / 0.62) -
+  0.95 * Math.exp(-((x + 1.35) ** 2 + (y + 0.85) ** 2) / 0.5);
+
+const gx = (i: number) => X0 + ((X1 - X0) * i) / (NX - 1);
+const gy = (j: number) => Y0 + ((Y1 - Y0) * j) / (NY - 1);
+const sx = (x: number) => ((x - X0) / (X1 - X0)) * W;
+const sy = (y: number) => H - ((y - Y0) / (Y1 - Y0)) * H;
+
+const grid: number[][] = [];
+let vmin = Infinity;
+for (let j = 0; j < NY; j++) {
+  grid[j] = [];
+  for (let i = 0; i < NX; i++) {
+    const v = fn(gx(i), gy(j));
+    grid[j][i] = v;
+    if (v < vmin) vmin = v;
+  }
+}
+
+type Seg = [number, number, number, number];
+
+function marchingSquares(level: number): Seg[] {
+  const segs: Seg[] = [];
+  const lerp = (xa: number, ya: number, va: number, xb: number, yb: number, vb: number) => {
+    const t = (level - va) / (vb - va);
+    return [xa + (xb - xa) * t, ya + (yb - ya) * t] as [number, number];
+  };
+
+  for (let j = 0; j < NY - 1; j++) {
+    for (let i = 0; i < NX - 1; i++) {
+      const v0 = grid[j][i];
+      const v1 = grid[j][i + 1];
+      const v2 = grid[j + 1][i + 1];
+      const v3 = grid[j + 1][i];
+
+      let idx = 0;
+      if (v0 > level) idx |= 1;
+      if (v1 > level) idx |= 2;
+      if (v2 > level) idx |= 4;
+      if (v3 > level) idx |= 8;
+      if (idx === 0 || idx === 15) continue;
+
+      const xa = gx(i);
+      const xb = gx(i + 1);
+      const ya = gy(j);
+      const yb = gy(j + 1);
+
+      const bottom = () => lerp(xa, ya, v0, xb, ya, v1);
+      const right = () => lerp(xb, ya, v1, xb, yb, v2);
+      const top = () => lerp(xb, yb, v2, xa, yb, v3);
+      const left = () => lerp(xa, yb, v3, xa, ya, v0);
+      const push = (a: [number, number], b: [number, number]) => segs.push([a[0], a[1], b[0], b[1]]);
+
+      switch (idx) {
+        case 1:
+        case 14:
+          push(left(), bottom());
+          break;
+        case 2:
+        case 13:
+          push(bottom(), right());
+          break;
+        case 3:
+        case 12:
+          push(left(), right());
+          break;
+        case 4:
+        case 11:
+          push(right(), top());
+          break;
+        case 5:
+          push(left(), top());
+          push(bottom(), right());
+          break;
+        case 6:
+        case 9:
+          push(bottom(), top());
+          break;
+        case 7:
+        case 8:
+          push(left(), top());
+          break;
+        case 10:
+          push(left(), bottom());
+          push(right(), top());
+          break;
+      }
+    }
+  }
+  return segs;
+}
+
+// walk the segment soup into continuous polylines by matching endpoints
+function stitch(segs: Seg[]): string[] {
+  const key = (x: number, y: number) => `${Math.round(x * 1e5)},${Math.round(y * 1e5)}`;
+  const at = new Map<string, number[]>();
+  segs.forEach((s, i) => {
+    for (const k of [key(s[0], s[1]), key(s[2], s[3])]) {
+      const list = at.get(k);
+      if (list) list.push(i);
+      else at.set(k, [i]);
+    }
+  });
+
+  const used = new Array(segs.length).fill(false);
+  const out: string[] = [];
+
+  const grow = (pts: [number, number][], backwards: boolean) => {
+    for (;;) {
+      const end = backwards ? pts[0] : pts[pts.length - 1];
+      const cands = at.get(key(end[0], end[1]));
+      if (!cands) return;
+      const next = cands.find((c) => !used[c]);
+      if (next === undefined) return;
+      used[next] = true;
+      const s = segs[next];
+      const a: [number, number] = [s[0], s[1]];
+      const b: [number, number] = [s[2], s[3]];
+      const step = key(a[0], a[1]) === key(end[0], end[1]) ? b : a;
+      if (backwards) pts.unshift(step);
+      else pts.push(step);
+    }
+  };
+
+  for (let i = 0; i < segs.length; i++) {
+    if (used[i]) continue;
+    used[i] = true;
+    const pts: [number, number][] = [
+      [segs[i][0], segs[i][1]],
+      [segs[i][2], segs[i][3]],
+    ];
+    grow(pts, false);
+    grow(pts, true);
+    if (pts.length < 4) continue;
+
+    // thin the polyline in screen space — keeps the file small and gives the
+    // curves a slightly drawn, printed quality
+    const screen = pts.map((q) => [sx(q[0]), sy(q[1])] as [number, number]);
+    const kept: [number, number][] = [screen[0]];
+    for (let k = 1; k < screen.length - 1; k++) {
+      const last = kept[kept.length - 1];
+      if (Math.hypot(screen[k][0] - last[0], screen[k][1] - last[1]) > 1.6) kept.push(screen[k]);
+    }
+    kept.push(screen[screen.length - 1]);
+    if (kept.length < 4) continue;
+
+    out.push(kept.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' '));
+  }
+  return out;
+}
+
+const LEVELS = 12;
+const levels = Array.from(
+  { length: LEVELS },
+  (_, i) => vmin + 0.07 + ((3.0 - vmin - 0.07) * i) / (LEVELS - 1)
+);
+
+const rings = levels.map((level, i) => ({
+  deep: i < 3,
+  paths: stitch(marchingSquares(level)),
+}));
+
+// gradient descent, numerically differentiated
+const grad = (x: number, y: number) => {
+  const h = 1e-4;
+  return [(fn(x + h, y) - fn(x - h, y)) / (2 * h), (fn(x, y + h) - fn(x, y - h)) / (2 * h)];
+};
+const walk: [number, number][] = [];
+let wx = -2.5;
+let wy = 1.75;
+for (let i = 0; i < 70; i++) {
+  walk.push([sx(wx), sy(wy)]);
+  const [dx, dy] = grad(wx, wy);
+  wx -= 0.22 * dx;
+  wy -= 0.22 * dy;
+}
+const walkPoints = walk.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
+
+// mark each basin with the lowest grid point on its side
+const basins = [-1, 1].map((side) => {
+  let best = Infinity;
+  let bx = 0;
+  let by = 0;
+  for (let j = 0; j < NY; j++) {
+    for (let i = 0; i < NX; i++) {
+      const x = gx(i);
+      if (side < 0 ? x > 0 : x < 0) continue;
+      if (grid[j][i] < best) {
+        best = grid[j][i];
+        bx = x;
+        by = gy(j);
+      }
+    }
+  }
+  return { x: sx(bx).toFixed(1), y: sy(by).toFixed(1) };
+});
+---
+
+<svg
+  class="plate"
+  viewBox={`0 0 ${W} ${H}`}
+  role="img"
+  aria-label="A loss surface drawn as nested contour lines around two basins of unequal depth, with a saddle between them. A dotted gradient descent path runs from the upper left down into one of the basins."
+>
+  <rect width={W} height={H} fill="var(--paper-deep)"></rect>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    {
+      rings.map((ring) =>
+        ring.paths.map((d) => (
+          <polyline
+            points={d}
+            stroke={ring.deep ? 'var(--accent-dark)' : 'var(--ink)'}
+            stroke-width={ring.deep ? 1.1 : 0.85}
+            opacity={ring.deep ? 0.8 : 0.34}
+          />
+        ))
+      )
+    }
+  </g>
+
+  <polyline
+    points={walkPoints}
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="1.2"
+    stroke-dasharray="2.5 3"
+    stroke-linejoin="round"
+    opacity="0.7"></polyline>
+
+  <g fill="var(--ink)" opacity="0.55">
+    {walk.filter((_, i) => i % 5 === 0).map((q) => <circle cx={q[0].toFixed(1)} cy={q[1].toFixed(1)} r="1.5" />)}
+  </g>
+
+  <g stroke="var(--accent-dark)" stroke-width="1.3" stroke-linecap="round">
+    {
+      basins.map((b) => (
+        <>
+          <line x1={Number(b.x) - 4} y1={b.y} x2={Number(b.x) + 4} y2={b.y} />
+          <line x1={b.x} y1={Number(b.y) - 4} x2={b.x} y2={Number(b.y) + 4} />
+        </>
+      ))
+    }
+  </g>
+
+  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1"></rect>
+</svg>

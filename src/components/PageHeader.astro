@@ -1,0 +1,89 @@
+---
+import SiteNav from './SiteNav.astro';
+
+interface Props {
+  title: string;
+  current?: 'library' | 'sessions';
+}
+
+const { title, current } = Astro.props;
+---
+
+<header class="page-head on-dark grain grain-dark">
+  <div class="page-head-bar">
+    <a class="mono wordmark" href="/">FuMES</a>
+    <SiteNav current={current} />
+  </div>
+
+  <h1 class="page-title">{title}</h1>
+</header>
+
+<style>
+  /* the interior counterpart to the landing hero: same navy ground, same
+     5vw spine, same nav — shorter, because there is no deck under it */
+  .page-head {
+    background: var(--ink);
+    color: var(--ink-inverse);
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 22px 5vw 0 5vw;
+    box-sizing: border-box;
+  }
+
+  .page-head-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* wraps rather than overflowing once the wordmark and three nav items
+       no longer fit on one line */
+    flex-wrap: wrap;
+    gap: 10px 24px;
+  }
+
+  .wordmark {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-inverse);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+
+  .wordmark:hover {
+    border-bottom-color: var(--accent-light);
+  }
+
+  .wordmark:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+  }
+
+  .page-title {
+    font-family: var(--face-display);
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+    color: var(--ink-inverse);
+    margin: 0;
+    padding-block: 34px 40px;
+  }
+
+  @media (max-width: 900px) {
+    .page-head {
+      padding: 16px 20px 0;
+    }
+
+    .page-title {
+      padding-block: 26px 30px;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .page-head-bar {
+      gap: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+---
+
+<article class="essay-2a">
+  <p class="essay-p lead-p">
+    <span class="drop-cap">F</span>uMES is run by undergraduates at IIT Roorkee. The aim is to build foundation
+    models for engineering and science — proteins, weather, materials, power
+    systems, the places where the data comes off something physical. We are not
+    there yet. This semester is linear algebra, then probability, then a working
+    account of what these models actually are. After that, papers.
+  </p>
+
+  <p class="essay-p body-p">
+    None of this needs a frontier lab. TabPFN, a foundation model for tabular
+    data, came out of a university group in Freiburg, trained on data they
+    generated themselves. GraphCast makes a ten-day global forecast on one
+    machine in under a minute. AlphaFold came from people who had decided to care
+    about a problem biologists had been stuck on for fifty years. The methods are
+    published and the weights are downloadable. What is scarce is people who
+    decide to try.
+  </p>
+
+  <div class="action-row">
+    <a href="mailto:fumes.iitr@gmail.com" class="mono btn-secondary">fumes.iitr@gmail.com</a>
+  </div>
+</article>
+
+<style>
+  .essay-2a {
+    padding: 60px 5vw 66px 5vw;
+    border-right: 1px solid var(--rule);
+    color: var(--ink);
+    background: var(--paper);
+    box-sizing: border-box;
+  }
+
+  .essay-p {
+    font-family: var(--face-serif);
+    font-size: clamp(16.5px, 1.18vw, 18px);
+    line-height: 1.75;
+    max-width: 44em;
+    margin: 0 0 1.15em;
+    text-wrap: pretty;
+  }
+
+  .drop-cap {
+    float: left;
+    font-family: var(--face-cap);
+    font-weight: 600;
+    font-size: clamp(5.4rem, 5vw, 6.4rem);
+    line-height: 0.68;
+    margin: 6px 16px 0 0;
+    padding: 0;
+    color: var(--accent-dark);
+  }
+
+  .body-p {
+    color: var(--ink);
+  }
+
+  .action-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 36px;
+    margin-bottom: 0;
+  }
+
+  .btn-primary {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 13px 26px;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: #2a4675;
+  }
+
+  .btn-secondary {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(27, 51, 88, 0.35);
+    padding-bottom: 4px;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent-dark);
+    color: var(--accent-dark);
+  }
+
+  @media (max-width: 720px) {
+    .essay-2a {
+      padding: 36px 20px 40px;
+      border-right: none;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+</style>

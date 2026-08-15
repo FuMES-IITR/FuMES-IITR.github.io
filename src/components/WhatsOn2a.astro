@@ -1,0 +1,114 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+type Notice = CollectionEntry<'notices'>;
+
+// The files in src/content/notices are the single source of truth for this
+// block — never hard-code a notice here. See README.
+const notices = (await getCollection('notices')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const now = new Date();
+const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+
+const isUpcoming = (notice: Notice) => notice.data.date.valueOf() >= today;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+// A session reads "next session" while its date is still ahead and plain
+// "session" once it has passed, derived at build time so nobody has to
+// remember to edit it weekly. Other labels are used as written.
+const labelFor = (notice: Notice) => {
+  const label = notice.data.label.toLowerCase();
+  if (label !== 'session') return label;
+  return isUpcoming(notice) ? 'next session' : 'session';
+};
+---
+
+<aside class="whats-on-2a">
+  <div class="mono section-tag">What's on</div>
+
+  {
+    notices.map((notice, i) => (
+      <div class:list={['event-item', { 'last-item': i === notices.length - 1 }]}>
+        <div class:list={['mono', 'meta-tag', { 'highlight-meta': isUpcoming(notice) }]}>
+          {formatDate(notice.data.date)} · {labelFor(notice)}
+        </div>
+        <h2 class="event-title">{notice.data.title}</h2>
+        <p class="event-desc">{notice.body?.trim()}</p>
+      </div>
+    ))
+  }
+</aside>
+
+<style>
+  .whats-on-2a {
+    padding: 60px 5vw 66px 4vw;
+    color: var(--ink);
+    background: var(--paper-deep);
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--accent-dark);
+    margin-bottom: 26px;
+  }
+
+  .event-item {
+    padding-block: 22px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .event-item:first-of-type {
+    padding-top: 0;
+  }
+
+  .last-item {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .meta-tag {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    margin-bottom: 11px;
+    color: var(--ink-soft);
+  }
+
+  /* only the next session gets colour; the rest are quiet, so the eye
+     lands on what's upcoming instead of scanning three equal items */
+  .highlight-meta {
+    color: var(--accent-dark);
+  }
+
+  .event-title {
+    font-family: var(--face-display);
+    font-size: clamp(19px, 1.35vw, 23px);
+    line-height: 1.28;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .event-desc {
+    font-family: var(--face-body);
+    font-size: clamp(13.5px, 0.92vw, 14.5px);
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin-top: 9px;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 720px) {
+    .whats-on-2a {
+      padding: 36px 20px 40px;
+    }
+  }
+</style>

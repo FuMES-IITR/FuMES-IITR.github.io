@@ -1,130 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Masthead from '../components/Masthead.astro';
-import Divider from '../components/Divider.astro';
-import HeroCurve from '../components/HeroCurve.astro';
-import Notices from '../components/Notices.astro';
-import Sidenote from '../components/Sidenote.astro';
-import Footer from '../components/Footer.astro';
+import Hero2a from '../components/Hero2a.astro';
+import Essay2a from '../components/Essay2a.astro';
+import WhatsOn2a from '../components/WhatsOn2a.astro';
+import Footer2a from '../components/Footer2a.astro';
 ---
 
 <Layout title="FuMES — Foundation Models for Engineering & Science">
-  <div class="grid">
-    <Masthead />
-    <Divider />
-
-    <main id="main" class="contents">
-      <!-- 2. Hero (name + curve) with notices tucked in the margin -->
-      <section class="pair-row landing-section hero-row">
-        <div class="pair-text hero-main">
-          <h1>FuMES</h1>
-          <HeroCurve />
-        </div>
-        <aside class="pair-margin hero-aside" aria-label="What's on">
-          <Notices />
-        </aside>
-      </section>
-
-      <Divider />
-
-      <!-- 3. The statement -->
-      <section class="text-col landing-section statement">
-        <h2 class="visually-hidden">The statement</h2>
-
-        <p>
-          FuMES is a student-run group at IIT Roorkee that builds foundation
-          models for engineering and science.
-        </p>
-
-        <p>
-          The premise is that this is buildable by people in this room. That
-          is not encouragement; it is an observation about how the last five
-          years went. AlphaFold came from a team that cared about a
-          fifty-year-old problem in structural biology. GraphCast produces a
-          ten-day global forecast on a single machine in under a
-          minute.<Sidenote>GraphCast beat the leading operational forecast on
-          roughly 90% of the 1,380 targets tested.</Sidenote> TabPFN — a
-          foundation model for tabular data, published in Nature — came out
-          of a university machine learning lab in Freiburg, trained on
-          synthetic data, with no frontier compute and no proprietary
-          corpus.<Sidenote>Nature, January 2025. Pretrained on 100M synthetic
-          datasets; no training loop at inference, the dataset is the
-          prompt.</Sidenote> The methods are published. The weights are
-          downloadable tonight. What remains is the decision to try.
-        </p>
-
-        <p>
-          We are a build group. We train, fine-tune and evaluate models;
-          papers are the input, not the output. We work where the data is
-          physical — proteins, weather, materials, mechanics, chemistry,
-          power systems. And we are undergraduates, first through third
-          year, with no prior research record required, because the field
-          moves faster than a syllabus and because a group with no grant to
-          justify and no thesis riding on it is exactly the group that can
-          afford the unlikely attempt.
-        </p>
-
-        <p>
-          Faculty advise. Students run it, break it, and fix
-          it.<Sidenote>MIT's Building 20 was a temporary wooden shed whose
-          occupants cut holes through the walls to reach each other. It ran
-          for fifty-five years.</Sidenote> It survives only if each year
-          teaches the year below, and that is the whole succession plan.
-        </p>
-
-        <p>
-          The first weeks are linear algebra, then probability, then a
-          working account of what these models are — before anyone opens a
-          paper.
-        </p>
-      </section>
-
-      <Divider />
-    </main>
-
-    <Divider />
-    <Footer />
-  </div>
+  <main id="main" class="site-main">
+    <Hero2a />
+    <div class="content-grid grain">
+      <Essay2a />
+      <WhatsOn2a />
+    </div>
+    <Footer2a />
+  </main>
 </Layout>
 
 <style>
-  .hero-row {
-    padding-top: 3.4rem;
-    align-items: start;
-  }
-
-  .hero-main {
+  .site-main {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
     display: flex;
-    align-items: center;
-    gap: 2rem;
+    flex-direction: column;
   }
 
-  .hero-main h1 {
-    font-size: var(--fs-display);
-    line-height: 1.08;
-    font-weight: 500;
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+    gap: 0;
+    align-items: stretch;
+    width: 100%;
+    flex: 1;
   }
 
-  .hero-main :global(.hero-curve) {
-    width: 9rem;
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 1079px) {
-    .hero-aside {
-      margin-top: 2rem;
+  @media (max-width: 768px) {
+    .content-grid {
+      grid-template-columns: 1fr;
     }
-  }
-
-  @media (max-width: 640px) {
-    .hero-main {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-  }
-
-  .statement {
-    font-size: var(--fs-body);
   }
 </style>
