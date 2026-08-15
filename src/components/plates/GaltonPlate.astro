@@ -1,23 +1,24 @@
 ---
-// Plate 2 — a Galton board. Peg lattice, the binomial histogram it produces,
-// and the limiting curve drawn over the bins. Bar heights are the actual
-// binomial coefficients, not eyeballed.
+// Plate 2 — Galton Board & Binomial-to-Gaussian Convergence
+// Academic textbook colored ink plate with peg matrix, traced collision trajectory,
+// spectrum histogram bins, and continuous normal probability density wash.
 
-const W = 320;
-const H = 240;
+const W = 360;
+const H = 260;
 
 const ROWS = 8;
-const DX = 22;
+const DX = 23;
 const DY = 17;
-const CX = 160;
-const TOP = 44;
+const CX = 180;
+const TOP = 48;
 
-const BASE = 214;
-const BIN_TOP = 172;
-const MAX_BAR = 40;
+const BASE = 224;
+const BIN_TOP = 176;
+const MAX_BAR = 44;
 
 const f = (n: number) => Math.round(n * 100) / 100;
 
+// Peg lattice
 const pegs: { cx: number; cy: number }[] = [];
 for (let row = 0; row < ROWS; row++) {
   for (let k = 0; k <= row; k++) {
@@ -25,40 +26,69 @@ for (let row = 0; row < ROWS; row++) {
   }
 }
 
-// binomial coefficients for n = ROWS
+// Binomial distribution counts for n = 8
 const binom = [1];
 for (let i = 1; i <= ROWS; i++) {
   binom.push((binom[i - 1] * (ROWS - i + 1)) / i);
 }
 const peak = Math.max(...binom);
 
+// Color palette for bins: spectrum from muted slate-indigo at tails to warm terracotta/plum at center
+const binColors = [
+  '#4A5B73', // tail
+  '#5C6B73',
+  '#7A7D63',
+  '#A37852',
+  '#C67139', // peak (terracotta)
+  '#A37852',
+  '#7A7D63',
+  '#5C6B73',
+  '#4A5B73', // tail
+];
+
 const bins = binom.map((count, j) => {
   const cx = CX + (j - ROWS / 2) * DX;
   const h = (count / peak) * MAX_BAR;
-  return { x: f(cx - DX / 2), y: f(BASE - h), w: DX, h: f(h) };
+  return {
+    x: f(cx - DX / 2 + 1),
+    y: f(BASE - h),
+    w: DX - 2,
+    h: f(h),
+    color: binColors[j],
+  };
 });
 
-// the normal curve the histogram approaches, scaled to the same peak
+// Normal Gaussian curve
 const sigma = Math.sqrt(ROWS * 0.25) * DX;
-const curve: string[] = [];
+const curvePts: [number, number][] = [];
 for (let x = CX - 5.2 * DX; x <= CX + 5.2 * DX; x += 2) {
   const y = BASE - MAX_BAR * Math.exp(-((x - CX) ** 2) / (2 * sigma * sigma));
-  curve.push(`${f(x)},${f(y)}`);
+  curvePts.push([f(x), f(y)]);
 }
+const curvePolyline = curvePts.map((q) => `${q[0]},${q[1]}`).join(' ');
 
-// one ball's route through the lattice, ending in a bin right of centre
+// Polygon for the shaded area under the normal curve
+const areaPolygon = [
+  `${curvePts[0][0]},${BASE}`,
+  ...curvePts.map((q) => `${q[0]},${q[1]}`),
+  `${curvePts[curvePts.length - 1][0]},${BASE}`,
+].join(' ');
+
+// Traced path of a bead through pegs
 const route = [1, -1, 1, 1, -1, 1, -1, 1];
-const path: string[] = [`${CX},${f(TOP - 16)}`];
+const path: [number, number][] = [[CX, f(TOP - 18)]];
 let px = CX;
 let py = TOP;
-path.push(`${f(px)},${f(py)}`);
+path.push([f(px), f(py)]);
 for (let i = 0; i < route.length; i++) {
   px += (route[i] * DX) / 2;
   py += DY;
-  path.push(`${f(px)},${f(py)}`);
+  path.push([f(px), f(py)]);
 }
-path.push(`${f(px)},${f(BASE - 6)}`);
+path.push([f(px), f(BASE - 4)]);
+const pathString = path.map((q) => `${q[0]},${q[1]}`).join(' ');
 
+// Bin dividers
 const dividers = [];
 for (let j = 0; j <= binom.length; j++) {
   const x = f(CX + (j - ROWS / 2 - 0.5) * DX);
@@ -70,62 +100,105 @@ for (let j = 0; j <= binom.length; j++) {
   class="plate"
   viewBox={`0 0 ${W} ${H}`}
   role="img"
-  aria-label="A Galton board. Eight rows of pegs above nine collecting bins, with the binomial histogram they produce and the normal curve it approaches drawn over them. One ball's path through the lattice is traced."
+  aria-label="Galton board probability apparatus with peg lattice, falling bead trajectory, discrete binomial histogram bins, and continuous normal distribution curve."
 >
-  <rect width={W} height={H} fill="var(--paper-deep)"></rect>
+  <defs>
+    <linearGradient id="galton-curve-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8C491A" stop-opacity="0.22" />
+      <stop offset="60%" stop-color="#C67139" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#F4ECDC" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="galton-funnel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B3358" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#1B3358" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#1B3358" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
 
-  <g stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="1.1" opacity="0.55">
-    <line x1={CX - 26} y1="22" x2={CX - 6} y2="36"></line>
-    <line x1={CX + 26} y1="22" x2={CX + 6} y2="36"></line>
-  </g>
+  <!-- Plate background -->
+  <rect width={W} height={H} fill="#EFE5D0" rx="3" />
+  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F4ECDC" stroke="#DFD3BE" stroke-width="0.8" rx="2" />
 
-  <polyline
-    points={path.join(' ')}
+  <!-- Funnel Chute at the Top -->
+  <path
+    d={`M ${CX - 24} 20 L ${CX - 6} 34 L ${CX - 6} 40 M ${CX + 24} 20 L ${CX + 6} 34 L ${CX + 6} 40`}
+    stroke="#1B3358"
+    stroke-width="1.2"
+    stroke-linecap="round"
     fill="none"
-    stroke="var(--ink)"
-    stroke-width="1"
-    stroke-dasharray="3 3"
+    opacity="0.65"
+  />
+
+  <!-- Shaded Area Under Normal Curve -->
+  <polygon points={areaPolygon} fill="url(#galton-curve-fill)" />
+
+  <!-- Peg Lattice Grid (Subtle dot connectors) -->
+  <g fill="#1B3358">
+    {pegs.map((peg) => (
+      <circle cx={peg.cx} cy={peg.cy} r="2.2" opacity="0.68" />
+    ))}
+  </g>
+
+  <!-- Traced Bead Route (Coral Terracotta Dashed Line) -->
+  <polyline
+    points={pathString}
+    fill="none"
+    stroke="#C67139"
+    stroke-width="1.3"
+    stroke-dasharray="3 2"
     stroke-linejoin="round"
-    opacity="0.38"></polyline>
+    opacity="0.85"
+  />
 
-  <g fill="var(--ink)" opacity="0.72">
-    {pegs.map((peg) => <circle cx={peg.cx} cy={peg.cy} r="2.3" />)}
-  </g>
+  <!-- Collision Beads on Pegs -->
+  {path.slice(1, -1).map((pt) => (
+    <circle cx={pt[0]} cy={pt[1]} r="1.6" fill="#8C491A" opacity="0.75" />
+  ))}
 
-  <circle cx={CX} cy={TOP - 16} r="3.2" fill="var(--accent-dark)"></circle>
+  <!-- Dropping Ball at Funnel Top -->
+  <circle cx={CX} cy={TOP - 18} r="3.4" fill="#C67139" stroke="#8C491A" stroke-width="0.8" />
 
+  <!-- Landed Bead in Bin -->
+  <circle cx={path[path.length - 1][0]} cy={path[path.length - 1][1]} r="3" fill="#C67139" stroke="#8C491A" stroke-width="0.6" />
+
+  <!-- Histogram Bins with Color Spectrum -->
   <g>
-    {
-      bins.map((b) => (
-        <rect
-          x={b.x}
-          y={b.y}
-          width={b.w}
-          height={b.h}
-          fill="var(--accent-dark)"
-          fill-opacity="0.16"
-          stroke="var(--ink)"
-          stroke-opacity="0.45"
-          stroke-width="0.7"
-        />
-      ))
-    }
+    {bins.map((b) => (
+      <rect
+        x={b.x}
+        y={b.y}
+        width={b.w}
+        height={b.h}
+        fill={b.color}
+        fill-opacity="0.28"
+        stroke={b.color}
+        stroke-opacity="0.65"
+        stroke-width="0.85"
+        rx="1"
+      />
+    ))}
   </g>
 
-  <g stroke="var(--ink)" opacity="0.3" stroke-width="0.6">
+  <!-- Bin Dividers -->
+  <g stroke="#1B3358" opacity="0.32" stroke-width="0.7">
     {dividers.map((d) => <line {...d} />)}
   </g>
 
+  <!-- Continuous Gaussian Normal Distribution Envelope -->
   <polyline
-    points={curve.join(' ')}
+    points={curvePolyline}
     fill="none"
-    stroke="var(--accent-dark)"
-    stroke-width="1.5"
+    stroke="#8C491A"
+    stroke-width="1.6"
     stroke-linecap="round"
-    opacity="0.85"></polyline>
+    opacity="0.9"
+  />
 
-  <line x1="52" y1={BASE} x2="268" y2={BASE} stroke="var(--ink)" stroke-width="1.1" opacity="0.7"
-  ></line>
+  <!-- Baseline -->
+  <line x1="56" y1={BASE} x2="304" y2={BASE} stroke="#1B3358" stroke-width="1.2" opacity="0.7" />
 
-  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1"></rect>
+
+
+  <!-- Outer frame -->
+  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1" rx="3" />
 </svg>

@@ -17,6 +17,30 @@ const rabbitHoles = [
     note: 'Five years inside DeepMind, ending at the protein folding problem and the Nobel that came out of it. This is the AlphaFold film.',
   },
 ];
+
+const linearAlgebraResources = [
+  {
+    tag: 'Start here',
+    title: 'Essence of Linear Algebra',
+    href: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab',
+    meta: '3Blue1Brown · 15 short videos',
+    note: 'What a matrix does to space, why a determinant is an area. About four hours in total.',
+  },
+  {
+    tag: 'Start here',
+    title: 'Linear Algebra Review and Reference',
+    href: 'https://cs229.stanford.edu/section/cs229-linalg.pdf',
+    meta: 'Zico Kolter, updated by Chuong Do · CS229 · ~30 pages',
+    note: 'The notation papers assume you already have. Work through the section on differentiating a quadratic form.',
+  },
+  {
+    tag: 'Optional',
+    title: '18.06 Linear Algebra',
+    href: 'https://youtube.com/playlist?list=PLUl4u3cNGP63oMNUHXqIUcrkS2PivhN3k',
+    meta: 'Gilbert Strang · MIT OpenCourseWare · 35 lectures',
+    note: 'The full MIT course. Longer than the other two put together, and worth it if you want the subject properly.',
+  },
+];
 ---
 
 <Layout title="Library — FuMES">
@@ -24,13 +48,150 @@ const rabbitHoles = [
     <PageHeader title="Library" current="library" />
 
     <div class="page-body grain">
-      <section class="section" aria-labelledby="rabbit-holes">
+      <!-- 1. PROJECTS -->
+      <section id="projects" class="section">
         <div class="section-rail">
-          <h2 class="section-heading" id="rabbit-holes">Rabbit Holes</h2>
+          <h2 class="section-mark">Projects</h2>
+          <nav class="rail-nav mono" aria-label="Library sections">
+            <a href="#projects" class="rail-link active">01 Projects</a>
+            <a href="#resources" class="rail-link">02 Resources</a>
+            <a href="#rabbit-holes" class="rail-link">03 Rabbit Holes</a>
+          </nav>
         </div>
 
         <div class="section-main">
-          <p class="prose">
+          <p class="prose lead-prose">
+            What the group is building. The reproduction track is open to anyone.
+          </p>
+
+          <article id="reproduction-track" class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">Reproduction Track</h3>
+              <p class="project-meta">Teams of three or four · reports back 22 August</p>
+            </header>
+
+            <p class="prose repro-desc">
+              Read both papers below, then implement them. One branch per team, work in <code class="mono-code">teams/&lt;name&gt;/</code>. Report back on 22 August with a pull request to <a href="https://github.com/FuMES-IITR/repro" target="_blank" rel="noopener">github.com/FuMES-IITR/repro ↗</a>.
+            </p>
+
+            <div class="papers">
+              <!-- Paper A -->
+              <div class="paper-item">
+                <p class="mono paper-label">Paper A</p>
+                <h4 class="paper-title">
+                  <a href="https://arxiv.org/abs/2112.10510" target="_blank" rel="noopener">
+                    Transformers Can Do Bayesian Inference ↗
+                  </a>
+                </h4>
+                <p class="entry-meta">Müller, Hollmann, Pineda Arango, Grabocka, Hutter · ICLR 2022</p>
+
+                <p class="code-line mono">
+                  Code: <a href="https://github.com/automl/TransformersCanDoBayesianInference" target="_blank" rel="noopener">github.com/automl/TransformersCanDoBayesianInference ↗</a>
+                </p>
+                <p class="code-note">
+                  The authors maintain a newer codebase at
+                  <a href="https://github.com/automl/PFNs" target="_blank" rel="noopener">github.com/automl/PFNs</a>.
+                  Use the original for the reproduction.
+                </p>
+
+                <p class="entry-note">
+                  The paper TabPFN came out of. Train a transformer on samples from a prior and it
+                  approximates Bayesian inference in a single forward pass.
+                </p>
+
+                <p class="aim-note">
+                  <span class="mono aim-tag">Where to aim:</span> Section 5.1. Train a small PFN on a GP prior and compare your predictive distribution against the exact GP posterior.
+                </p>
+              </div>
+
+              <!-- Paper B -->
+              <div class="paper-item">
+                <p class="mono paper-label">Paper B</p>
+                <h4 class="paper-title">
+                  <a href="https://arxiv.org/abs/2301.05217" target="_blank" rel="noopener">
+                    Progress Measures for Grokking via Mechanistic Interpretability ↗
+                  </a>
+                </h4>
+                <p class="entry-meta">Nanda, Chan, Lieberum, Smith, Steinhardt · ICLR 2023</p>
+
+                <p class="code-line mono">
+                  Code: <a href="https://github.com/mechanistic-interpretability-grokking/progress-measures-paper" target="_blank" rel="noopener">github.com/mechanistic-interpretability-grokking/progress-measures-paper ↗</a>
+                </p>
+                <p class="code-note">
+                  An annotated Colab with checkpoint downloads is at
+                  <a href="https://neelnanda.io/grokking-paper" target="_blank" rel="noopener">neelnanda.io/grokking-paper</a>.
+                  Open it after you have tried.
+                </p>
+
+                <p class="entry-note">
+                  A one-layer transformer memorises modular addition for thousands of steps and then
+                  generalises. The paper takes the weights apart and finds discrete Fourier transforms.
+                </p>
+
+                <p class="aim-note">
+                  <span class="mono aim-tag">Where to aim:</span> The training curve, then Section 4: the Fourier decomposition of the embeddings, and the three phases.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. RESOURCES -->
+      <section id="resources" class="section">
+        <div class="section-rail">
+          <h2 class="section-mark">Resources</h2>
+          <nav class="rail-nav mono" aria-label="Library sections">
+            <a href="#projects" class="rail-link">01 Projects</a>
+            <a href="#resources" class="rail-link active">02 Resources</a>
+            <a href="#rabbit-holes" class="rail-link">03 Rabbit Holes</a>
+          </nav>
+        </div>
+
+        <div class="section-main">
+          <p class="prose lead-prose">
+            What you need to read the papers. Not a syllabus, and nobody is checking.
+          </p>
+
+          <div id="linear-algebra" class="subsection">
+            <h3 class="subsection-mark">Linear Algebra</h3>
+            <p class="prose subsection-desc">
+              Do the first two, one for the intuition and one for the notation. Strang is the full course.
+            </p>
+
+            <ul class="entries">
+              {
+                linearAlgebraResources.map((item) => (
+                  <li class="entry">
+                    <span class="mono resource-tag">{item.tag}</span>
+                    <h4 class="entry-title">
+                      <a href={item.href} target="_blank" rel="noopener">
+                        {item.title} ↗
+                      </a>
+                    </h4>
+                    <p class="entry-meta">{item.meta}</p>
+                    <p class="entry-note">{item.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RABBIT HOLES -->
+      <section id="rabbit-holes" class="section">
+        <div class="section-rail">
+          <h2 class="section-mark">Rabbit Holes</h2>
+          <nav class="rail-nav mono" aria-label="Library sections">
+            <a href="#projects" class="rail-link">01 Projects</a>
+            <a href="#resources" class="rail-link">02 Resources</a>
+            <a href="#rabbit-holes" class="rail-link active">03 Rabbit Holes</a>
+          </nav>
+        </div>
+
+        <div class="section-main">
+          <p class="prose lead-prose">
             Things worth your evening that are not on any syllabus. Documentaries, blog posts,
             papers, whatever someone found and could not stop thinking about.
           </p>
@@ -52,25 +213,20 @@ const rabbitHoles = [
           </ul>
         </div>
       </section>
-
-      <hr class="divider section-divider" />
-
-      <section class="section" aria-labelledby="resources">
-        <div class="section-rail">
-          <h2 class="section-heading" id="resources">Resources</h2>
-        </div>
-
-        <div class="section-main">
-          <!-- Empty for now as requested -->
-        </div>
-      </section>
     </div>
 
-    <Footer2a leftTag="FuMES · IIT Roorkee" motto="" />
+    <Footer2a
+      leftTag="FuMES · IIT Roorkee"
+      motto="What is scarce is people who decide to try."
+    />
   </main>
 </Layout>
 
 <style>
+  html {
+    scroll-behavior: smooth;
+  }
+
   .site-main {
     width: 100%;
     min-height: 100vh;
@@ -88,23 +244,31 @@ const rabbitHoles = [
     box-sizing: border-box;
   }
 
+  /* 2-Column Section Grid: Left Rail Heading/Nav + Right Content */
   .section {
     display: grid;
     grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 24px;
+  }
+
+  .section:first-of-type {
+    border-top: none;
+    padding-top: 0;
   }
 
   .section-rail {
     position: sticky;
     top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
   }
 
-  .section-main {
-    max-width: 52em;
-  }
-
-  .section-heading {
+  .section-mark {
     font-family: var(--face-display);
     font-size: clamp(26px, 2.2vw, 32px);
     font-weight: 500;
@@ -115,10 +279,32 @@ const rabbitHoles = [
     text-wrap: balance;
   }
 
-  .page-body .section-divider {
-    margin-block: 4rem;
-    border: none;
-    border-top: 1px solid var(--rule);
+  /* Quiet Margin Section Navigation */
+  .rail-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .rail-link {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .rail-link:hover {
+    color: var(--accent-dark);
+  }
+
+  .rail-link.active {
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  .section-main {
+    max-width: 48em;
   }
 
   .prose {
@@ -126,18 +312,230 @@ const rabbitHoles = [
     font-size: clamp(16.5px, 1.18vw, 18px);
     line-height: 1.75;
     color: var(--ink);
-    margin: 0 0 1.15em;
-    max-width: 46em;
+    margin: 0 0 1.2em;
     text-wrap: pretty;
   }
 
-  .prose:last-child {
-    margin-bottom: 0;
+  .lead-prose {
+    margin-bottom: 2rem;
   }
 
+  .dimmed-p {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .mono-code {
+    font-family: var(--face-mono);
+    font-size: 0.88em;
+    background: rgba(235, 221, 197, 0.55);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  .repro-desc a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--accent-dim);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  .repro-desc a:hover {
+    color: var(--accent-dark);
+    text-decoration-color: var(--accent-dark);
+  }
+
+  /* Project Block */
+  .project-block {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project-header {
+    margin-bottom: 1.2rem;
+  }
+
+  .track-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+
+  .project-title {
+    font-family: var(--face-display);
+    font-size: clamp(24px, 1.9vw, 28px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 0 0 6px;
+  }
+
+  .project-meta {
+    font-family: var(--face-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* Guidelines Card */
+  .guidelines {
+    background: rgba(235, 221, 197, 0.45);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 1.8rem 0 2.5rem;
+  }
+
+  .guidelines-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+
+  .guidelines-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--face-serif);
+    font-size: clamp(14.5px, 1.05vw, 16px);
+    line-height: 1.62;
+    color: var(--ink);
+  }
+
+  .guidelines-list li::marker {
+    color: var(--accent-dark);
+  }
+
+  /* Papers List */
+  .papers {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .paper-item {
+    padding-block: 24px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .paper-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin: 0 0 6px;
+  }
+
+  .paper-title {
+    font-family: var(--face-display);
+    font-size: clamp(21px, 1.65vw, 25px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 4px;
+  }
+
+  .paper-title a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-dim);
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .paper-title a:hover {
+    color: var(--accent-dark);
+    border-bottom-color: var(--accent-dark);
+  }
+
+  .code-line {
+    font-size: 12px;
+    margin: 0.8rem 0 4px;
+    color: var(--ink-soft);
+  }
+
+  .code-line a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .code-note {
+    font-family: var(--face-serif);
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 0.8rem;
+  }
+
+  .code-note a {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+
+  .aim-note {
+    font-family: var(--face-serif);
+    font-size: clamp(14.5px, 1.02vw, 15.5px);
+    line-height: 1.6;
+    color: var(--ink);
+    margin: 1rem 0 0;
+    padding: 10px 14px;
+    background: rgba(235, 221, 197, 0.45);
+    border-left: 2px solid var(--accent-dark);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .aim-tag {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+
+  /* Subsections in Resources */
+  .subsection {
+    margin-top: 1.5rem;
+  }
+
+  .subsection-mark {
+    font-family: var(--face-display);
+    font-size: clamp(22px, 1.7vw, 26px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  .subsection-desc {
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-bottom: 1.8rem;
+  }
+
+  .resource-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+
+  /* Standard Entries */
   .entries {
     list-style: none;
-    margin: 2.4rem 0 0;
+    margin: 1.2rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -145,7 +543,7 @@ const rabbitHoles = [
   }
 
   .entry {
-    padding-block: 24px;
+    padding-block: 22px;
     border-top: 1px solid var(--rule);
   }
 
@@ -159,7 +557,7 @@ const rabbitHoles = [
 
   .entry-title {
     font-family: var(--face-display);
-    font-size: clamp(22px, 1.75vw, 26px);
+    font-size: clamp(21px, 1.65vw, 25px);
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.012em;
@@ -187,7 +585,7 @@ const rabbitHoles = [
     letter-spacing: 0.04em;
     line-height: 1.5;
     color: var(--ink-soft);
-    margin: 0.5rem 0 0;
+    margin: 0.4rem 0 0;
   }
 
   .entry-note {
@@ -196,11 +594,10 @@ const rabbitHoles = [
     line-height: 1.72;
     color: var(--ink);
     margin: 0.8rem 0 0;
-    max-width: 48em;
     text-wrap: pretty;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 900px) {
     .page-body {
       padding: 40px 20px 52px;
     }
@@ -208,15 +605,18 @@ const rabbitHoles = [
     .section {
       grid-template-columns: 1fr;
       gap: 20px;
+      padding-block: 2.5rem;
     }
 
     .section-rail {
       position: static;
-      margin-bottom: 0;
+      gap: 8px;
     }
 
-    .page-body .section-divider {
-      margin-block: 2.8rem;
+    .rail-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   }
 </style>

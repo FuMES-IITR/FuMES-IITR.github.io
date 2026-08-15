@@ -1,20 +1,19 @@
 ---
-// Plate 1 — a unit grid deforming under a matrix, original and transformed
-// axes overlaid. Geometry is computed here at build time from the actual
-// matrix, so the figure is correct rather than approximated by hand.
+// Plate 1 — Vectors, Basis & Linear Transformation
+// Academic textbook colored ink plate with original Cartesian & transformed basis grids,
+// determinant area shading, vector projections, and scientific annotations.
 
-const W = 320;
-const H = 240;
-const OX = 58;
-const OY = 198;
-const S = 40;
+const W = 360;
+const H = 260;
+const OX = 60;
+const OY = 216;
+const S = 35;
 const N = 3;
 
-// a shear with a mild rotation and det > 1, so the unit square visibly
-// changes both shape and area
+// Transformation matrix A with shear and area expansion
 const A = [
-  [1.28, 0.72],
-  [0.38, 1.12],
+  [1.32, 0.72],
+  [0.42, 1.18],
 ];
 
 type Pt = readonly [number, number];
@@ -33,16 +32,21 @@ const tp = (x: number, y: number): Pt => {
 const seg = (a: Pt, b: Pt) => ({ x1: f(a[0]), y1: f(a[1]), x2: f(b[0]), y2: f(b[1]) });
 const poly = (pts: Pt[]) => pts.map((q) => `${f(q[0])},${f(q[1])}`).join(' ');
 
+// Original Cartesian Grid Lines
 const gridOriginal = [];
-const gridImage = [];
 for (let k = 0; k <= N; k++) {
   gridOriginal.push(seg(p(k, 0), p(k, N)));
   gridOriginal.push(seg(p(0, k), p(N, k)));
+}
+
+// Transformed Grid Lines
+const gridImage = [];
+for (let k = 0; k <= N; k++) {
   gridImage.push(seg(tp(k, 0), tp(k, N)));
   gridImage.push(seg(tp(0, k), tp(N, k)));
 }
 
-// solid triangular arrowhead, built from the vector's own direction
+// Solid vector arrowhead
 const head = (from: Pt, to: Pt, size = 7.5) => {
   const dx = to[0] - from[0];
   const dy = to[1] - from[1];
@@ -51,7 +55,7 @@ const head = (from: Pt, to: Pt, size = 7.5) => {
   const uy = dy / len;
   const bx = to[0] - ux * size;
   const by = to[1] - uy * size;
-  const w = size * 0.4;
+  const w = size * 0.42;
   return poly([to, [bx - uy * w, by + ux * w], [bx + uy * w, by - ux * w]]);
 };
 
@@ -63,64 +67,103 @@ const Ae2 = tp(0, 1);
 
 const unitSquare = poly([p(0, 0), p(1, 0), p(1, 1), p(0, 1)]);
 const imageSquare = poly([tp(0, 0), tp(1, 0), tp(1, 1), tp(0, 1)]);
+const fullImagePatch = poly([tp(0, 0), tp(N, 0), tp(N, N), tp(0, N)]);
 
 const ticksX = [1, 2, 3, 4, 5, 6].map((k) => seg([OX + k * S, OY - 3], [OX + k * S, OY + 3]));
-const ticksY = [1, 2, 3, 4].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY - k * S]));
+const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY - k * S]));
 ---
 
 <svg
   class="plate"
   viewBox={`0 0 ${W} ${H}`}
   role="img"
-  aria-label="A unit grid deformed by a matrix. The original square grid and its two basis arrows are overlaid with the sheared image grid and the transformed basis arrows."
+  aria-label="Linear transformation of coordinate basis. Standard basis (i, j) deformed into transformed vectors (Au, Av) with shaded determinant parallelogram area."
 >
-  <rect width={W} height={H} fill="var(--paper-deep)"></rect>
+  <defs>
+    <linearGradient id="grid-det-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C67139" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#E89B6C" stop-opacity="0.16" />
+    </linearGradient>
+    <linearGradient id="grid-mesh-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#728157" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#C67139" stop-opacity="0.06" />
+    </linearGradient>
+    <pattern id="grid-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#8C491A" stroke-width="0.7" opacity="0.25" />
+    </pattern>
+  </defs>
 
-  <g stroke="var(--ink)" fill="none" stroke-linecap="round">
-    <g stroke-width="0.6" opacity="0.2">
-      {gridOriginal.map((l) => <line {...l} />)}
-    </g>
+  <!-- Plate background -->
+  <rect width={W} height={H} fill="#EFE5D0" rx="3" />
+  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F4ECDC" stroke="#DFD3BE" stroke-width="0.8" rx="2" />
 
-    <g stroke-width="0.85" opacity="0.42">
-      {gridImage.map((l) => <line {...l} />)}
-    </g>
+  <!-- Transformed grid overall area tint -->
+  <polygon points={fullImagePatch} fill="url(#grid-mesh-grad)" />
 
-    <g stroke-width="1" opacity="0.6">
-      <line {...seg(p(-0.5, 0), p(6.2, 0))} />
-      <line {...seg(p(0, -0.35), p(0, 4.55))} />
-    </g>
-
-    <g stroke-width="0.8" opacity="0.45">
-      {ticksX.map((l) => <line {...l} />)}
-      {ticksY.map((l) => <line {...l} />)}
-    </g>
+  <!-- Standard Cartesian Grid (Soft Prussian Blue) -->
+  <g stroke="#3B5B88" stroke-width="0.65" opacity="0.28" stroke-dasharray="2 2" fill="none">
+    {gridOriginal.map((l) => <line {...l} />)}
   </g>
 
-  <polygon points={unitSquare} fill="var(--ink)" opacity="0.07"></polygon>
-  <polygon points={imageSquare} fill="var(--accent-dark)" opacity="0.11"></polygon>
-
-  <g stroke="var(--accent-dark)" fill="none" stroke-width="0.8" opacity="0.4">
-    <line {...seg(O, tp(3.5, 0))} />
-    <line {...seg(O, tp(0, 3.3))} />
+  <!-- Transformed Basis Grid (Warm Ochre / Terracotta) -->
+  <g stroke="#8C491A" stroke-width="0.9" opacity="0.45" fill="none">
+    {gridImage.map((l) => <line {...l} />)}
   </g>
 
-  <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" opacity="0.85">
+  <!-- Canonical Unit Square -->
+  <polygon points={unitSquare} fill="#3B5B88" opacity="0.09" stroke="#3B5B88" stroke-width="0.75" stroke-dasharray="2 2" />
+
+  <!-- Transformed Determinant Area (det A) -->
+  <polygon points={imageSquare} fill="url(#grid-det-grad)" />
+  <polygon points={imageSquare} fill="url(#grid-hatch)" stroke="#C67139" stroke-width="1.2" />
+
+  <!-- Coordinate Axes -->
+  <g stroke="#1B3358" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.65">
+    <line {...seg(p(-0.4, 0), p(6.8, 0))} />
+    <line {...seg(p(0, -0.3), p(0, 5.2))} />
+  </g>
+
+  <!-- Axis Ticks -->
+  <g stroke="#1B3358" stroke-width="0.8" opacity="0.45">
+    {ticksX.map((l) => <line {...l} />)}
+    {ticksY.map((l) => <line {...l} />)}
+  </g>
+
+  <!-- Shear / Angle Guide Arcs -->
+  <path
+    d={`M ${e1[0]} ${e1[1]} Q ${f((e1[0] + Ae1[0]) / 2 + 3)} ${f((e1[1] + Ae1[1]) / 2 - 2)} ${Ae1[0]} ${Ae1[1]}`}
+    fill="none"
+    stroke="#C67139"
+    stroke-width="0.85"
+    stroke-dasharray="2 2"
+    opacity="0.6"
+  />
+
+  <!-- Standard Basis Vectors (e1, e2) in Deep Navy -->
+  <g stroke="#1B3358" stroke-width="1.8" stroke-linecap="round">
     <line {...seg(O, e1)} />
     <line {...seg(O, e2)} />
   </g>
-  <g fill="var(--ink)" opacity="0.85">
-    <polygon points={head(O, e1)}></polygon>
-    <polygon points={head(O, e2)}></polygon>
+  <g fill="#1B3358">
+    <polygon points={head(O, e1, 7.5)} />
+    <polygon points={head(O, e2, 7.5)} />
   </g>
 
-  <g stroke="var(--accent-dark)" stroke-width="1.9" stroke-linecap="round">
+  <!-- Transformed Basis Vectors (Ae1, Ae2) in Terracotta -->
+  <g stroke="#C67139" stroke-width="2.2" stroke-linecap="round">
     <line {...seg(O, Ae1)} />
     <line {...seg(O, Ae2)} />
   </g>
-  <g fill="var(--accent-dark)">
-    <polygon points={head(O, Ae1, 8)}></polygon>
-    <polygon points={head(O, Ae2, 8)}></polygon>
+  <g fill="#C67139">
+    <polygon points={head(O, Ae1, 8.5)} />
+    <polygon points={head(O, Ae2, 8.5)} />
   </g>
 
-  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1"></rect>
+  <!-- Origin dot -->
+  <circle cx={O[0]} cy={O[1]} r="2.4" fill="#1B3358" />
+
+
+
+  <!-- Outer frame -->
+  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1" rx="3" />
 </svg>

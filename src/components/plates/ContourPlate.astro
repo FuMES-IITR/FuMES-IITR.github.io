@@ -1,267 +1,244 @@
 ---
-// Plate 3 — a loss surface as contour lines. The contours are traced with
-// marching squares over an actual two-basin function and stitched into
-// continuous curves, so they close and nest the way real level sets do.
-// A gradient descent trace runs from the top-left down into a basin.
+// Plate 3 — 3D Topological Loss Manifold & Optimization Trajectory
+// Academic textbook colored plate with isometric 3D surface mesh,
+// shaded lavender-to-midnight purple elevation bands, contour level projections,
+// and gradient descent descent trajectory.
 
-const W = 320;
-const H = 240;
+const W = 360;
+const H = 260;
 
-const NX = 96;
-const NY = 72;
-const X0 = -3.1;
-const X1 = 3.1;
-const Y0 = -2.3;
-const Y1 = 2.3;
+// Loss surface function with two unequal minima and an intermediate saddle
+const fn = (x: number, y: number) => {
+  const bowl = 0.22 * (x * x + y * y);
+  const well1 = -1.45 * Math.exp(-((x - 1.1) ** 2 + (y - 0.4) ** 2) / 0.55); // Global Min
+  const well2 = -0.95 * Math.exp(-((x + 1.2) ** 2 + (y + 0.6) ** 2) / 0.45); // Local Min
+  return bowl + well1 + well2;
+};
 
-// a broad bowl with two Gaussian wells of unequal depth, giving two minima
-// and a saddle between them
-const fn = (x: number, y: number) =>
-  0.34 * (x * x + y * y) -
-  1.25 * Math.exp(-((x - 1.25) ** 2 + (y - 0.55) ** 2) / 0.62) -
-  0.95 * Math.exp(-((x + 1.35) ** 2 + (y + 0.85) ** 2) / 0.5);
+// 3D Isometric / Oblique Projection
+const OX = 180;
+const OY = 142;
+const scaleX = 32;
+const scaleY = 17;
+const scaleZ = 22;
 
-const gx = (i: number) => X0 + ((X1 - X0) * i) / (NX - 1);
-const gy = (j: number) => Y0 + ((Y1 - Y0) * j) / (NY - 1);
-const sx = (x: number) => ((x - X0) / (X1 - X0)) * W;
-const sy = (y: number) => H - ((y - Y0) / (Y1 - Y0)) * H;
+// Convert (x, y, z) in math space to 2D screen coordinates (px, py)
+const project = (x: number, y: number, z: number): [number, number] => {
+  const px = OX + (x - y) * scaleX * 0.88;
+  const py = OY + (x + y) * scaleY * 0.72 - z * scaleZ;
+  return [Math.round(px * 10) / 10, Math.round(py * 10) / 10];
+};
 
-const grid: number[][] = [];
-let vmin = Infinity;
-for (let j = 0; j < NY; j++) {
-  grid[j] = [];
-  for (let i = 0; i < NX; i++) {
-    const v = fn(gx(i), gy(j));
-    grid[j][i] = v;
-    if (v < vmin) vmin = v;
+const GRID_X = 26;
+const GRID_Y = 22;
+const xMin = -2.4, xMax = 2.4;
+const yMin = -2.2, yMax = 2.2;
+
+const stepX = (xMax - xMin) / (GRID_X - 1);
+const stepY = (yMax - yMin) / (GRID_Y - 1);
+
+// Generate 3D grid vertices and compute z values
+const vertices: { x: number; y: number; z: number; pt: [number, number] }[][] = [];
+let zMin = Infinity;
+let zMax = -Infinity;
+
+for (let j = 0; j < GRID_Y; j++) {
+  vertices[j] = [];
+  const y = yMin + j * stepY;
+  for (let i = 0; i < GRID_X; i++) {
+    const x = xMin + i * stepX;
+    const z = fn(x, y);
+    if (z < zMin) zMin = z;
+    if (z > zMax) zMax = z;
+    vertices[j][i] = { x, y, z, pt: project(x, y, z) };
   }
 }
 
-type Seg = [number, number, number, number];
+// Generate quads with depth sorting (back to front by row+col sum)
+type MeshQuad = {
+  pts: [number, number][];
+  avgZ: number;
+  row: number;
+  col: number;
+  color: string;
+};
 
-function marchingSquares(level: number): Seg[] {
-  const segs: Seg[] = [];
-  const lerp = (xa: number, ya: number, va: number, xb: number, yb: number, vb: number) => {
-    const t = (level - va) / (vb - va);
-    return [xa + (xb - xa) * t, ya + (yb - ya) * t] as [number, number];
-  };
+const quads: MeshQuad[] = [];
 
-  for (let j = 0; j < NY - 1; j++) {
-    for (let i = 0; i < NX - 1; i++) {
-      const v0 = grid[j][i];
-      const v1 = grid[j][i + 1];
-      const v2 = grid[j + 1][i + 1];
-      const v3 = grid[j + 1][i];
+// Palette for elevation: deep midnight purple at minima -> dusty lavender -> muted lilac at peaks
+const getElevationColor = (zNorm: number) => {
+  // zNorm in [0, 1]
+  if (zNorm < 0.25) return '#4A3B66'; // deep plum/violet
+  if (zNorm < 0.5) return '#65527A';  // slate purple
+  if (zNorm < 0.75) return '#86729C'; // muted lavender
+  return '#A996BE';                   // soft lilac ridge
+};
 
-      let idx = 0;
-      if (v0 > level) idx |= 1;
-      if (v1 > level) idx |= 2;
-      if (v2 > level) idx |= 4;
-      if (v3 > level) idx |= 8;
-      if (idx === 0 || idx === 15) continue;
+for (let j = 0; j < GRID_Y - 1; j++) {
+  for (let i = 0; i < GRID_X - 1; i++) {
+    const v00 = vertices[j][i];
+    const v10 = vertices[j][i + 1];
+    const v11 = vertices[j + 1][i + 1];
+    const v01 = vertices[j + 1][i];
 
-      const xa = gx(i);
-      const xb = gx(i + 1);
-      const ya = gy(j);
-      const yb = gy(j + 1);
+    const avgZ = (v00.z + v10.z + v11.z + v01.z) / 4;
+    const zNorm = (avgZ - zMin) / (zMax - zMin);
 
-      const bottom = () => lerp(xa, ya, v0, xb, ya, v1);
-      const right = () => lerp(xb, ya, v1, xb, yb, v2);
-      const top = () => lerp(xb, yb, v2, xa, yb, v3);
-      const left = () => lerp(xa, yb, v3, xa, ya, v0);
-      const push = (a: [number, number], b: [number, number]) => segs.push([a[0], a[1], b[0], b[1]]);
-
-      switch (idx) {
-        case 1:
-        case 14:
-          push(left(), bottom());
-          break;
-        case 2:
-        case 13:
-          push(bottom(), right());
-          break;
-        case 3:
-        case 12:
-          push(left(), right());
-          break;
-        case 4:
-        case 11:
-          push(right(), top());
-          break;
-        case 5:
-          push(left(), top());
-          push(bottom(), right());
-          break;
-        case 6:
-        case 9:
-          push(bottom(), top());
-          break;
-        case 7:
-        case 8:
-          push(left(), top());
-          break;
-        case 10:
-          push(left(), bottom());
-          push(right(), top());
-          break;
-      }
-    }
+    quads.push({
+      pts: [v00.pt, v10.pt, v11.pt, v01.pt],
+      avgZ,
+      row: j,
+      col: i,
+      color: getElevationColor(zNorm),
+    });
   }
-  return segs;
 }
 
-// walk the segment soup into continuous polylines by matching endpoints
-function stitch(segs: Seg[]): string[] {
-  const key = (x: number, y: number) => `${Math.round(x * 1e5)},${Math.round(y * 1e5)}`;
-  const at = new Map<string, number[]>();
-  segs.forEach((s, i) => {
-    for (const k of [key(s[0], s[1]), key(s[2], s[3])]) {
-      const list = at.get(k);
-      if (list) list.push(i);
-      else at.set(k, [i]);
-    }
-  });
-
-  const used = new Array(segs.length).fill(false);
-  const out: string[] = [];
-
-  const grow = (pts: [number, number][], backwards: boolean) => {
-    for (;;) {
-      const end = backwards ? pts[0] : pts[pts.length - 1];
-      const cands = at.get(key(end[0], end[1]));
-      if (!cands) return;
-      const next = cands.find((c) => !used[c]);
-      if (next === undefined) return;
-      used[next] = true;
-      const s = segs[next];
-      const a: [number, number] = [s[0], s[1]];
-      const b: [number, number] = [s[2], s[3]];
-      const step = key(a[0], a[1]) === key(end[0], end[1]) ? b : a;
-      if (backwards) pts.unshift(step);
-      else pts.push(step);
-    }
-  };
-
-  for (let i = 0; i < segs.length; i++) {
-    if (used[i]) continue;
-    used[i] = true;
-    const pts: [number, number][] = [
-      [segs[i][0], segs[i][1]],
-      [segs[i][2], segs[i][3]],
-    ];
-    grow(pts, false);
-    grow(pts, true);
-    if (pts.length < 4) continue;
-
-    // thin the polyline in screen space — keeps the file small and gives the
-    // curves a slightly drawn, printed quality
-    const screen = pts.map((q) => [sx(q[0]), sy(q[1])] as [number, number]);
-    const kept: [number, number][] = [screen[0]];
-    for (let k = 1; k < screen.length - 1; k++) {
-      const last = kept[kept.length - 1];
-      if (Math.hypot(screen[k][0] - last[0], screen[k][1] - last[1]) > 1.6) kept.push(screen[k]);
-    }
-    kept.push(screen[screen.length - 1]);
-    if (kept.length < 4) continue;
-
-    out.push(kept.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' '));
+// Isometric Iso-Contour Rings around the Global Minimum
+const contourRings: [number, number][][] = [];
+const numRings = 5;
+for (let r = 1; r <= numRings; r++) {
+  const radius = r * 0.28;
+  const ringPts: [number, number][] = [];
+  const cx = 1.1, cy = 0.4;
+  for (let theta = 0; theta <= Math.PI * 2; theta += Math.PI / 16) {
+    const rx = cx + radius * Math.cos(theta);
+    const ry = cy + radius * 0.75 * Math.sin(theta);
+    const rz = fn(rx, ry);
+    ringPts.push(project(rx, ry, rz));
   }
-  return out;
+  contourRings.push(ringPts);
 }
 
-const LEVELS = 12;
-const levels = Array.from(
-  { length: LEVELS },
-  (_, i) => vmin + 0.07 + ((3.0 - vmin - 0.07) * i) / (LEVELS - 1)
-);
+// Projected Floor Base Grid
+const floorOrigin = project(0, 0, zMin - 0.4);
+const floorCorner1 = project(xMin, yMin, zMin - 0.4);
+const floorCorner2 = project(xMax, yMin, zMin - 0.4);
+const floorCorner3 = project(xMax, yMax, zMin - 0.4);
+const floorCorner4 = project(xMin, yMax, zMin - 0.4);
+const floorPolygon = [floorCorner1, floorCorner2, floorCorner3, floorCorner4]
+  .map((q) => `${q[0]},${q[1]}`)
+  .join(' ');
 
-const rings = levels.map((level, i) => ({
-  deep: i < 3,
-  paths: stitch(marchingSquares(level)),
-}));
-
-// gradient descent, numerically differentiated
+// Gradient descent trajectory starting from top-left ridge winding into the global basin
 const grad = (x: number, y: number) => {
   const h = 1e-4;
   return [(fn(x + h, y) - fn(x - h, y)) / (2 * h), (fn(x, y + h) - fn(x, y - h)) / (2 * h)];
 };
-const walk: [number, number][] = [];
-let wx = -2.5;
-let wy = 1.75;
-for (let i = 0; i < 70; i++) {
-  walk.push([sx(wx), sy(wy)]);
-  const [dx, dy] = grad(wx, wy);
-  wx -= 0.22 * dx;
-  wy -= 0.22 * dy;
-}
-const walkPoints = walk.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
 
-// mark each basin with the lowest grid point on its side
-const basins = [-1, 1].map((side) => {
-  let best = Infinity;
-  let bx = 0;
-  let by = 0;
-  for (let j = 0; j < NY; j++) {
-    for (let i = 0; i < NX; i++) {
-      const x = gx(i);
-      if (side < 0 ? x > 0 : x < 0) continue;
-      if (grid[j][i] < best) {
-        best = grid[j][i];
-        bx = x;
-        by = gy(j);
-      }
-    }
-  }
-  return { x: sx(bx).toFixed(1), y: sy(by).toFixed(1) };
-});
+const gdPath: [number, number][] = [];
+let wx = -1.8;
+let wy = 1.6;
+for (let step = 0; step < 42; step++) {
+  const wz = fn(wx, wy);
+  gdPath.push(project(wx, wy, wz));
+  const [gx, gy] = grad(wx, wy);
+  const lr = 0.18;
+  wx -= lr * gx;
+  wy -= lr * gy;
+}
+const gdPathString = gdPath.map((q) => `${q[0]},${q[1]}`).join(' ');
+
+// Key critical point markers
+const globalMinPt = project(1.1, 0.4, fn(1.1, 0.4));
+const localMinPt = project(-1.2, -0.6, fn(-1.2, -0.6));
+const saddlePt = project(0.0, 0.1, fn(0.0, 0.1));
 ---
 
 <svg
   class="plate"
   viewBox={`0 0 ${W} ${H}`}
   role="img"
-  aria-label="A loss surface drawn as nested contour lines around two basins of unequal depth, with a saddle between them. A dotted gradient descent path runs from the upper left down into one of the basins."
+  aria-label="3D topological loss manifold rendered as an isometric elevation surface with muted purple gradient bands, contour level curves, and a gradient descent path converging to the global minimum."
 >
-  <rect width={W} height={H} fill="var(--paper-deep)"></rect>
+  <defs>
+    <linearGradient id="loss-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4ECDC" />
+      <stop offset="100%" stop-color="#EBE0C8" />
+    </linearGradient>
+    <linearGradient id="loss-plane-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D3054" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#5E4E75" stop-opacity="0.04" />
+    </linearGradient>
+    <linearGradient id="gd-path-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E88B52" />
+      <stop offset="100%" stop-color="#C67139" />
+    </linearGradient>
+  </defs>
 
-  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    {
-      rings.map((ring) =>
-        ring.paths.map((d) => (
-          <polyline
-            points={d}
-            stroke={ring.deep ? 'var(--accent-dark)' : 'var(--ink)'}
-            stroke-width={ring.deep ? 1.1 : 0.85}
-            opacity={ring.deep ? 0.8 : 0.34}
-          />
-        ))
-      )
-    }
+  <!-- Plate background -->
+  <rect width={W} height={H} fill="#EFE5D0" rx="3" />
+  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F4ECDC" stroke="#DFD3BE" stroke-width="0.8" rx="2" />
+
+  <!-- Projected Floor Bounding Box -->
+  <polygon points={floorPolygon} fill="url(#loss-plane-grad)" stroke="#1B3358" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.35" />
+
+  <!-- 3D Shaded Surface Mesh Quads -->
+  <g stroke="#3D2D56" stroke-width="0.5" stroke-opacity="0.4">
+    {quads.map((q) => (
+      <polygon
+        points={q.pts.map((p) => `${p[0]},${p[1]}`).join(' ')}
+        fill={q.color}
+        fill-opacity="0.32"
+      />
+    ))}
   </g>
 
+  <!-- Latitude Surface Curve Highlights (Along X) -->
+  <g stroke="#6A5882" stroke-width="0.75" fill="none" opacity="0.55">
+    {vertices.map((row) => (
+      <polyline points={row.map((v) => `${v.pt[0]},${v.pt[1]}`).join(' ')} />
+    ))}
+  </g>
+
+  <!-- Longitude Surface Curve Highlights (Along Y) -->
+  <g stroke="#4F3E66" stroke-width="0.65" fill="none" opacity="0.45">
+    {Array.from({ length: GRID_X }, (_, colIdx) => (
+      <polyline points={vertices.map((row) => `${row[colIdx].pt[0]},${row[colIdx].pt[1]}`).join(' ')} />
+    ))}
+  </g>
+
+  <!-- Nested Iso-Contour Level Curves on Surface -->
+  <g stroke="#C67139" stroke-width="0.9" fill="none" opacity="0.65" stroke-dasharray="2 1.5">
+    {contourRings.map((ring) => (
+      <polyline points={ring.map((p) => `${p[0]},${p[1]}`).join(' ')} />
+    ))}
+  </g>
+
+  <!-- Gradient Descent Optimization Trajectory (Warm Terracotta / Amber) -->
   <polyline
-    points={walkPoints}
+    points={gdPathString}
     fill="none"
-    stroke="var(--ink)"
-    stroke-width="1.2"
-    stroke-dasharray="2.5 3"
+    stroke="url(#gd-path-grad)"
+    stroke-width="1.8"
+    stroke-linecap="round"
     stroke-linejoin="round"
-    opacity="0.7"></polyline>
+  />
 
-  <g fill="var(--ink)" opacity="0.55">
-    {walk.filter((_, i) => i % 5 === 0).map((q) => <circle cx={q[0].toFixed(1)} cy={q[1].toFixed(1)} r="1.5" />)}
+  <!-- Trajectory Step Iteration Beads -->
+  <g fill="#C67139">
+    {gdPath.filter((_, i) => i % 5 === 0).map((pt, idx) => (
+      <circle
+        cx={pt[0]}
+        cy={pt[1]}
+        r={idx === 0 ? 3.2 : 2.0}
+        fill={idx === 0 ? '#8C491A' : '#C67139'}
+        stroke="#F4ECDC"
+        stroke-width="0.6"
+      />
+    ))}
   </g>
 
-  <g stroke="var(--accent-dark)" stroke-width="1.3" stroke-linecap="round">
-    {
-      basins.map((b) => (
-        <>
-          <line x1={Number(b.x) - 4} y1={b.y} x2={Number(b.x) + 4} y2={b.y} />
-          <line x1={b.x} y1={Number(b.y) - 4} x2={b.x} y2={Number(b.y) + 4} />
-        </>
-      ))
-    }
-  </g>
+  <!-- Critical Points Annotation Markers -->
+  <!-- Global Minimum (θ*) -->
+  <circle cx={globalMinPt[0]} cy={globalMinPt[1]} r="3" fill="#8C491A" stroke="#F4ECDC" stroke-width="0.75" />
 
-  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1"></rect>
+  <!-- Local Minimum -->
+  <circle cx={localMinPt[0]} cy={localMinPt[1]} r="2.2" fill="#5E4E75" opacity="0.8" />
+
+  <!-- Saddle Point -->
+  <circle cx={saddlePt[0]} cy={saddlePt[1]} r="2" fill="#6A5882" opacity="0.7" />
+
+  <!-- Outer frame -->
+  <rect width={W} height={H} fill="none" stroke="var(--rule)" stroke-width="1" rx="3" />
 </svg>

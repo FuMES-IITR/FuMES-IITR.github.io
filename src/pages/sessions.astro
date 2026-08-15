@@ -5,6 +5,7 @@ import Footer2a from '../components/Footer2a.astro';
 import GridPlate from '../components/plates/GridPlate.astro';
 import GaltonPlate from '../components/plates/GaltonPlate.astro';
 import ContourPlate from '../components/plates/ContourPlate.astro';
+import OrientationPlate from '../components/plates/OrientationPlate.astro';
 ---
 
 <Layout title="Sessions — FuMES">
@@ -19,92 +20,127 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
         </div>
       </div>
 
-      <article class="session session--next">
-        <div class="session-rail">
-          <h2 class="session-mark">Session 01</h2>
-        </div>
-
-        <div class="session-main">
-          <div class="session-plate">
-            <GridPlate />
-          </div>
-
-          <div class="session-text">
-            <p class="session-tag">Next session</p>
-
-            <h3 class="session-title">
-              Vectors, Basis, Transformation
-            </h3>
-
-            <dl class="facts">
-              <dt>Date</dt>
-              <dd>16 August</dd>
-              <dt>Time</dt>
-              <dd>14:00</dd>
-              <dt>Place</dt>
-              <dd>EED-126 (Electrical Department)</dd>
-              <dt>Track</dt>
-              <dd>Track 01</dd>
-            </dl>
-
-            <p class="session-body">
-              Where vectors live, what a transformation is. We work the first set by hand on the
-              board before anyone opens a laptop. Bring paper; bring a laptop too, for the second
-              half.
-            </p>
-            <p class="session-assumes">Assumes nothing.</p>
+      <!-- UPCOMING SESSIONS -->
+      <section class="sessions-group">
+        <div class="group-header">
+          <h2 class="group-title">Upcoming</h2>
+          <div class="group-divider-wrap">
+            <hr class="divider group-divider" />
           </div>
         </div>
-      </article>
 
-      <article class="session session--pending">
-        <div class="session-rail">
-          <h2 class="session-mark">Session 02</h2>
-        </div>
-
-        <div class="session-main">
-          <div class="session-plate">
-            <GaltonPlate />
+        <!-- SESSION 02 (NEXT / ACTIVE SESSION) -->
+        <article class="session session--next">
+          <div class="session-rail">
+            <h3 class="session-mark">Session 02</h3>
           </div>
 
-          <div class="session-text">
-            <!-- Empty for now as requested -->
+          <div class="session-main">
+            <div class="session-plate">
+              <GaltonPlate />
+            </div>
+
+            <div class="session-text">
+              <p class="session-tag">Next session</p>
+
+              <h4 class="session-title">
+                Probability, as Used in ML
+              </h4>
+
+              <dl class="facts">
+                <dt>Date</dt>
+                <dd>22 August</dd>
+                <dt>Time</dt>
+                <dd>14:00</dd>
+                <dt>Place</dt>
+                <dd>EED-126 (Electrical Department)</dd>
+              </dl>
+
+              <p class="session-body">
+                Random variables, distributions, expectation, conditioning, and Bayes' rule, stated the
+                way you will meet them in a methods section rather than the way you met them at school.
+              </p>
+              <p class="session-assumes">
+                Assumes Session 01, or the linear algebra resources in the library.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SESSION 03 (FUTURE PLACEHOLDER) -->
+        <article class="session session--pending">
+          <div class="session-rail">
+            <h3 class="session-mark">Session 03</h3>
+          </div>
+
+          <div class="session-main">
+            <div class="session-plate">
+              <ContourPlate />
+            </div>
+
+            <div class="session-text">
+              <p class="session-tag-pending">Upcoming</p>
+              <h4 class="session-title">Deep Learning 101</h4>
+              <p class="session-body dimmed-p">
+                Announced after Session 02.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- PAST SESSIONS ARCHIVE -->
+      <section class="sessions-group past-group" aria-label="Past sessions">
+        <div class="group-header">
+          <h2 class="group-title">Past</h2>
+          <div class="group-divider-wrap">
+            <hr class="divider group-divider" />
           </div>
         </div>
-      </article>
 
-      <article class="session session--pending">
-        <div class="session-rail">
-          <h2 class="session-mark">Session 03</h2>
-        </div>
-
-        <div class="session-main">
-          <div class="session-plate">
-            <ContourPlate />
-          </div>
-
-          <div class="session-text">
-            <!-- Empty for now as requested -->
-          </div>
-        </div>
-      </article>
-
-      <section class="past" aria-label="Past sessions">
-        <hr class="divider past-divider" />
-
+        <!-- PAST ENTRY 1: SESSION 01 -->
         <article class="session session--past">
           <div class="session-rail">
             <p class="mono past-label">Past</p>
-            <h2 class="session-mark">Orientation</h2>
+            <h3 class="session-mark">Session 01</h3>
           </div>
 
-          <div class="session-main session-main--flat">
+          <div class="session-main">
+            <div class="session-plate">
+              <GridPlate />
+            </div>
+
+            <div class="session-text">
+              <p class="session-meta">15 August</p>
+              <h4 class="session-title-past">Vectors, Basis, Transformation</h4>
+              <p class="session-body">
+                Where vectors live, and what a transformation actually does to the space it acts on.
+                We worked the first set by hand on the board before anyone opened a laptop. Resources
+                for catching up, or for going further, are in the library under Resources.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- PAST ENTRY 2: ORIENTATION -->
+        <article class="session session--past">
+          <div class="session-rail">
+            <p class="mono past-label">Past</p>
+            <h3 class="session-mark">Orientation</h3>
+          </div>
+
+          <div class="session-main">
+            <div class="session-plate">
+              <OrientationPlate />
+            </div>
+
             <div class="session-text">
               <p class="session-meta">9 August</p>
+              <h4 class="session-title-past">Orientation</h4>
               <p class="session-body">
-                What a foundation model is, and three cases where one changed a field —
+                What a foundation model is, and three cases where one changed a field:
                 AlphaFold, GraphCast, TabPFN. Why the group is student-run, and what we expect
-                from each other. Slides in the group.
+                from each other.
               </p>
             </div>
           </div>
@@ -112,7 +148,10 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
       </section>
     </div>
 
-    <Footer2a leftTag="FuMES · Vivekananda Student Circle, IIT Roorkee" />
+    <Footer2a
+      leftTag="FuMES · Vivekananda Student Circle, IIT Roorkee"
+      motto="What is scarce is people who decide to try."
+    />
   </main>
 </Layout>
 
@@ -146,12 +185,13 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     display: flex;
     flex-direction: column;
     gap: 4px;
+    max-width: 48em;
   }
 
   .intro-content .prose {
     margin: 0 !important;
     padding: 0;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .intro-schedule {
@@ -163,6 +203,39 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     font-size: clamp(15.5px, 1.1vw, 17px);
   }
 
+  /* Section Group Header */
+  .sessions-group {
+    margin-top: 1rem;
+  }
+
+  .past-group {
+    margin-top: 3.5rem;
+  }
+
+  .group-header {
+    display: grid;
+    grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .group-title {
+    font-family: var(--face-display);
+    font-size: clamp(28px, 2.4vw, 36px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .group-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+
   .prose {
     font-family: var(--face-serif);
     font-size: clamp(16.5px, 1.18vw, 18px);
@@ -170,17 +243,22 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     text-wrap: pretty;
   }
 
+  .dimmed-p {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
   .session {
     display: grid;
     grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
-    padding-block: 3rem;
+    padding-block: 2.8rem;
     border-top: 1px solid var(--rule);
   }
 
-  .session:first-of-type {
-    margin-top: 1.5rem;
+  .sessions-group > .session:first-of-type {
+    border-top: 1px solid var(--rule);
   }
 
   .session-rail {
@@ -190,7 +268,7 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
 
   .session-mark {
     font-family: var(--face-display);
-    font-size: clamp(26px, 2.2vw, 32px);
+    font-size: clamp(24px, 1.9vw, 28px);
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.015em;
@@ -201,17 +279,14 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
 
   .session-main {
     display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 42em);
+    grid-template-columns: 320px minmax(0, 42em);
     gap: 0 2.8rem;
     align-items: start;
   }
 
-  .session-main--flat {
-    grid-template-columns: minmax(0, 46em);
-  }
-
-  .session--next .session-main {
-    grid-template-columns: minmax(0, 360px) minmax(0, 42em);
+  .session-plate {
+    width: 320px;
+    max-width: 320px;
   }
 
   .session-plate :global(.plate) {
@@ -229,6 +304,15 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     margin: 0 0 10px;
   }
 
+  .session-tag-pending {
+    font-family: var(--face-mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 10px;
+  }
+
   .session-title {
     font-family: var(--face-display);
     font-size: clamp(22px, 1.8vw, 28px);
@@ -238,6 +322,20 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     color: var(--ink);
     margin: 0 0 1.2rem;
     text-wrap: pretty;
+  }
+
+  .session-title--dimmed {
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  .session-title-past {
+    font-family: var(--face-display);
+    font-size: clamp(20px, 1.6vw, 24px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+    margin: 0 0 0.8rem;
   }
 
   .facts {
@@ -272,6 +370,7 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     line-height: 1.72;
     color: var(--ink);
     margin: 0 0 1em;
+    max-width: 46em;
     text-wrap: pretty;
   }
 
@@ -283,18 +382,12 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     margin: 0;
   }
 
-  .past-divider {
-    margin-block: 3.5rem;
-    border: none;
-    border-top: 1px solid var(--rule);
-  }
-
   .past-label {
     font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ink-soft);
-    margin-bottom: 6px;
+    margin: 0 0 4px;
   }
 
   .session-meta {
@@ -311,6 +404,7 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
     }
 
     .intro,
+    .group-header,
     .session {
       grid-template-columns: 1fr;
       gap: 20px;
@@ -324,10 +418,14 @@ import ContourPlate from '../components/plates/ContourPlate.astro';
       position: static;
     }
 
-    .session-main,
-    .session--next .session-main {
+    .session-main {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+
+    .session-plate {
+      width: 100%;
+      max-width: 100%;
     }
   }
 </style>
