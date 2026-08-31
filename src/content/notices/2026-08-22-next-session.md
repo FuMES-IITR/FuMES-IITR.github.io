@@ -1,6 +1,6 @@
 ---
 date: 2026-08-22
-label: Next session
+label: Session
 title: Probability, as used in ML
 ---
 

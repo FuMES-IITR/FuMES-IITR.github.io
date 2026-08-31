@@ -41,6 +41,16 @@ const linearAlgebraResources = [
     note: 'The full MIT course. Longer than the other two put together, and worth it if you want the subject properly.',
   },
 ];
+
+const probabilityResources = [
+  {
+    tag: 'Handout',
+    title: 'Probability for Machine Learning — Handout',
+    href: '/assets/probability_handout.pdf',
+    meta: 'FuMES · Session 02 Handout · PDF',
+    note: 'Random variables, probability distributions, expectation, joint and conditional distributions, and Bayes\' rule stated in methods notation.',
+  },
+];
 ---
 
 <Layout title="Library — FuMES">
@@ -162,6 +172,30 @@ const linearAlgebraResources = [
             <ul class="entries">
               {
                 linearAlgebraResources.map((item) => (
+                  <li class="entry">
+                    <span class="mono resource-tag">{item.tag}</span>
+                    <h4 class="entry-title">
+                      <a href={item.href} target="_blank" rel="noopener">
+                        {item.title} ↗
+                      </a>
+                    </h4>
+                    <p class="entry-meta">{item.meta}</p>
+                    <p class="entry-note">{item.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div id="probability" class="subsection">
+            <h3 class="subsection-mark">Probability</h3>
+            <p class="prose subsection-desc">
+              Foundational probability and distribution concepts as used in modern ML.
+            </p>
+
+            <ul class="entries">
+              {
+                probabilityResources.map((item) => (
                   <li class="entry">
                     <span class="mono resource-tag">{item.tag}</span>
                     <h4 class="entry-title">
@@ -507,6 +541,10 @@ const linearAlgebraResources = [
   /* Subsections in Resources */
   .subsection {
     margin-top: 1.5rem;
+  }
+
+  .subsection + .subsection {
+    margin-top: 3.2rem;
   }
 
   .subsection-mark {

@@ -5,9 +5,9 @@ type Notice = CollectionEntry<'notices'>;
 
 // The files in src/content/notices are the single source of truth for this
 // block — never hard-code a notice here. See README.
-const notices = (await getCollection('notices')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const notices = (await getCollection('notices'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
 
 const now = new Date();
 const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
