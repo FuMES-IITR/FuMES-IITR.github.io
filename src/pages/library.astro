@@ -42,6 +42,25 @@ const linearAlgebraResources = [
   },
 ];
 
+const deepLearningResources = [
+  {
+    tag: 'Session notes',
+    title: 'Fundamentals of Deep Learning (DL-0)',
+    href: '/resources/dl-0',
+    meta: 'FuMES Handout · Optimizers, Regularization, Overparameterization, Ensembles',
+    note: 'The complete session notes from Session 03 written out properly. Covers why gradient descent struggles, momentum, Adam vs AdamW, double descent, and dropout as an ensemble.',
+    isInternal: true,
+  },
+  {
+    tag: 'Reference course',
+    title: 'Deep Learning for Computer Vision',
+    href: 'https://youtube.com/playlist?list=PL5-TkQAfAZFbzxjBHtzdVCWE0Zbhomg7r',
+    meta: 'Justin Johnson · University of Michigan (EECS 498-007 / 598-005)',
+    note: 'Covers backpropagation, optimization algorithms, neural network architectures, and training dynamics from first principles with full derivations.',
+    isInternal: false,
+  },
+];
+
 const probabilityResources = [
   {
     tag: 'Handout',
@@ -210,7 +229,35 @@ const probabilityResources = [
               }
             </ul>
           </div>
-        </div>
+        
+          <div id="deep-learning" class="subsection">
+            <h3 class="subsection-mark">Deep Learning</h3>
+            <p class="prose subsection-desc">
+              Optimization, generalization, and architectures from first principles.
+            </p>
+
+            <ul class="entries">
+              {
+                deepLearningResources.map((item) => (
+                  <li class="entry">
+                    <span class="mono resource-tag">{item.tag}</span>
+                    <h4 class="entry-title">
+                      <a
+                        href={item.href}
+                        target={item.isInternal ? undefined : '_blank'}
+                        rel={item.isInternal ? undefined : 'noopener'}
+                      >
+                        {item.title} {item.isInternal ? '→' : '↗'}
+                      </a>
+                    </h4>
+                    <p class="entry-meta">{item.meta}</p>
+                    <p class="entry-note">{item.note}</p>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+</div>
       </section>
 
       <!-- 3. RABBIT HOLES -->

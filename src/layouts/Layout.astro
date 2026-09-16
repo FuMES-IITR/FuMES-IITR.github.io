@@ -26,6 +26,7 @@ const {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500..700&family=Figtree:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400..600&family=Lora:ital,wght@0,400..600;1,400..600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
     <title>{title}</title>
+      <slot name="head" />
   </head>
   <body class:list={{ 'ground-deep': groundDeep }}>
     <a class="visually-hidden" href="#main">Skip to content</a>
