@@ -48,13 +48,6 @@ import Footer2a from '../../components/Footer2a.astro';
               <a href="#sec-10" class="toc-link" data-target="sec-10"><span class="tnum">10</span> Double Descent</a>
               <a href="#sec-11" class="toc-link" data-target="sec-11"><span class="tnum">11</span> Flat & Sharp Minima</a>
             </div>
-
-            <div class="toc-group">
-              <span class="toc-part-title">IV · Ensembles</span>
-              <a href="#sec-12" class="toc-link" data-target="sec-12"><span class="tnum">12</span> Why Ensembles Work</a>
-              <a href="#sec-13" class="toc-link" data-target="sec-13"><span class="tnum">13</span> Dropout as Ensemble</a>
-              <a href="#sec-14" class="toc-link" data-target="sec-14"><span class="tnum">14</span> Uncertainty & Variants</a>
-            </div>
           </nav>
         </div>
       </aside>
@@ -563,7 +556,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     nn.Linear(128, 10),
 )</code></pre>
 
-<p><strong>Why it works.</strong> Three answers, all partly true. It prevents co-adaptation, since a neuron cannot rely on a specific partner always being present and must learn features that stand on their own. It acts as an implicit ensemble, which is Part IV. And it injects noise in representation space, something like data augmentation applied to hidden activations.</p>
+<p><strong>Why it works.</strong> Three answers, all partly true. It prevents co-adaptation, since a neuron cannot rely on a specific partner always being present and must learn features that stand on their own. It acts as an implicit ensemble, as detailed below. And it injects noise in representation space, something like data augmentation applied to hidden activations.</p>
 
 <p><strong>Scaling at test time.</strong> At inference nothing is dropped, so the expected activation is larger than during training by a factor of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span></span></span></span>. Two equivalent fixes:</p>
 
@@ -597,111 +590,13 @@ def dropout(x, p, train):
 
 <p>Dropout and BatchNorm interact badly: dropout injects variance at training time that BatchNorm's running statistics never see at inference. If you need both, put dropout after all BatchNorm layers and tune carefully. Many modern architectures use stochastic depth instead.</p>
 
-<div class="lecture">
-  <span class="tag">Go deeper</span>
-  <p>UMich <strong>L10: Training Neural Networks I</strong> covers activations, initialization and regularization together.</p>
-</div>
 
-<div id="part-iii" class="part-rule"><div class="pnum">Part III</div><h2>Overparameterization</h2>
-  <p class="psub">Why massive models do not simply overfit</p>
-</div>
-
-<h3 id="sec-10"><span class="sn">10</span> Double descent</h3>
-
-<p>The classical story says more parameters means more variance means worse generalisation, so you should regularise hard and stay left of the U. Deep networks with more parameters than training points ought to be hopeless. They are not, and this observation is what the modern field is built on.</p>
-
-<figure>
-<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <rect x="70" y="30" width="220" height="180" fill="#F8F6F0"/>
-  <rect x="290" y="30" width="262" height="180" fill="#F1F4F1"/>
-  <line x1="70" y1="210" x2="566" y2="210" stroke="#20242A" stroke-width="1"/>
-  <line x1="70" y1="210" x2="70" y2="30" stroke="#20242A" stroke-width="1"/>
-  <line x1="290" y1="26" x2="290" y2="210" stroke="#7A6A45" stroke-width="1.1" stroke-dasharray="4,3"/>
-  <path d="M70,112 C104,134 128,150 152,152 C186,155 214,132 240,100 C262,73 278,50 290,40"
-        fill="none" stroke="#3D5C6B" stroke-width="2"/>
-  <path d="M290,40 C302,62 316,96 336,120 C368,158 414,170 462,174 C506,178 536,179 552,179"
-        fill="none" stroke="#3D5C6B" stroke-width="2"/>
-  <path d="M70,160 C118,176 176,192 234,201 C258,205 276,208 290,208.5 L552,208.5"
-        fill="none" stroke="#9BA0A7" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <circle cx="152" cy="152" r="3.2" fill="#3D5C6B"/>
-  <line x1="152" y1="152" x2="152" y2="210" stroke="#C6CBD0" stroke-width="0.8" stroke-dasharray="2,2.5"/>
-  <line x1="70" y1="179" x2="552" y2="179" stroke="#C6CBD0" stroke-width="0.7" stroke-dasharray="2,2.5"/>
-  <g font-size="10.5" font-family="Liberation Sans, sans-serif">
-    <text x="176" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">CLASSICAL</text>
-    <text x="424" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">MODERN</text>
-    <text x="290" y="18" fill="#7A6A45" text-anchor="middle">interpolation threshold</text>
-    <text x="470" y="164" fill="#3D5C6B">test error</text>
-    <text x="470" y="204" fill="#9BA0A7">train error</text>
-    <text x="152" y="224" fill="#767B83" text-anchor="middle" font-size="9.5">classical optimum</text>
-    <text x="316" y="252" fill="#767B83" text-anchor="middle">number of parameters &#8594;</text>
-  </g>
-  <text x="30" y="120" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 30 120)" text-anchor="middle">error</text>
-</svg>
-<figcaption><b>Fig 6</b> Test error follows the classical U, spikes where the model has just barely enough capacity to fit the training set exactly, and then descends again. Past that peak, bigger keeps getting better.</figcaption>
-</figure>
-
-<p>Three partial explanations, none of them complete:</p>
-
-<ul>
-  <li><strong>Implicit regularisation from SGD.</strong> Among all parameter settings that fit the training data perfectly, SGD does not pick one at random. Small batches and moderate learning rates bias it toward flat minima.</li>
-  <li><strong>Function-space smoothness.</strong> More parameters means more interpolating functions exist, and the ones SGD finds are empirically smooth relative to what the architecture <em>could</em> express.</li>
-  <li><strong>Effective dimensionality.</strong> The true degrees of freedom of the learned function can be far smaller than the raw parameter count, particularly with weight sharing, normalization and skip connections.</li>
-</ul>
-
-<h3 id="sec-11"><span class="sn">11</span> Flat and sharp minima</h3>
-
-<figure>
-<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <line x1="50" y1="175" x2="510" y2="175" stroke="#20242A" stroke-width="1"/>
-  <line x1="50" y1="175" x2="50" y2="28" stroke="#20242A" stroke-width="1"/>
-  <path d="M70,52 C110,58 130,120 175,128 C205,133 235,130 262,124 C300,116 320,58 356,46"
-        fill="none" stroke="#5F6E5A" stroke-width="2"/>
-  <path d="M356,46 C372,40 386,128 400,128 C414,128 428,40 444,46"
-        fill="none" stroke="#7A6A45" stroke-width="2"/>
-  <line x1="175" y1="128" x2="262" y2="128" stroke="#5F6E5A" stroke-width="0.9" stroke-dasharray="3,2.5"/>
-  <line x1="386" y1="128" x2="414" y2="128" stroke="#7A6A45" stroke-width="0.9" stroke-dasharray="3,2.5"/>
-  <line x1="120" y1="128" x2="460" y2="128" stroke="#C9CDD2" stroke-width="0.8"/>
-  <circle cx="218" cy="128" r="4" fill="#5F6E5A"/>
-  <circle cx="400" cy="128" r="4" fill="#7A6A45"/>
-  <g font-size="10.5" font-family="Liberation Sans, sans-serif">
-    <text x="218" y="150" fill="#5F6E5A" text-anchor="middle">flat</text>
-    <text x="400" y="150" fill="#7A6A45" text-anchor="middle">sharp</text>
-    <text x="474" y="126" fill="#9BA0A7">same loss</text>
-    <text x="280" y="200" fill="#767B83" text-anchor="middle">parameter θ →</text>
-  </g>
-  <text x="18" y="100" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 18 100)" text-anchor="middle">loss</text>
-</svg>
-<figcaption><b>Fig 7</b> Two minima at identical training loss. Perturb the parameters slightly and the sharp one's loss spikes while the flat one barely moves.</figcaption>
-</figure>
-
-<p>The argument is that test data effectively perturbs the loss surface, so a solution robust to perturbation generalises better. This correlates well empirically and is worth knowing.</p>
-
-<div class="note">
-  <span class="tag">But not settled</span>
-  <p>Dinh et al. (2017) showed that for ReLU networks you can rescale the parameters to make a minimum arbitrarily sharp without changing the function at all. So sharpness as usually measured is not a well-defined property of the solution, and any argument that leans on it needs to say which measure it means.</p>
-</div>
-
-<div class="keypoint">
-  <p><strong>What to take from this.</strong> Do not fear large models: within your compute budget, more capacity is usually fine, and you should regularise with weight decay, dropout and augmentation rather than by shrinking the architecture. Architecture beats raw size, since inductive bias that matches your data is worth more than the same parameter count in a dense MLP. And double descent also happens over training time, so do not set early stopping so aggressively that you never find out.</p>
-</div>
-
-<div class="lecture">
-  <span class="tag">Read</span>
-  <p>Belkin et al. (2019) introduced the curve; Nakkiran et al. (2019), <a href="https://arxiv.org/abs/1912.02292">Deep Double Descent</a>, demonstrated it across CNNs, ResNets and transformers, and showed the epoch-wise version.</p>
-</div>
-
-<div id="part-iv" class="part-rule"><div class="pnum">Part IV</div><h2>Subnetwork Ensembles</h2>
-  <p class="psub">Dropout as an ensemble you get for free</p>
-</div>
-
-<h3 id="sec-12"><span class="sn">12</span> Why ensembles work</h3>
-
+<p><strong>Why ensembles work.</strong></p>
 <p>Train <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> models whose errors are zero-mean and uncorrelated, average their predictions, and the variance of the averaged error falls by a factor of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span>.</p>
 
 <p>The condition that matters is <strong>uncorrelated</strong>. Average <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span></span></span></span> copies of the same model and you gain nothing. Random forests engineer diversity deliberately, giving each tree a bootstrap sample of rows and a random subset of features. The catch is cost: ten neural networks is ten times the compute. Can we get the effect for free?</p>
 
-<h3 id="sec-13"><span class="sn">13</span> Dropout is an ensemble</h3>
-
+<p><strong>Dropout as an implicit ensemble.</strong></p>
 <figure>
 <svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
   <g id="lbl" font-size="9.5" fill="#767B83" font-family="Liberation Sans, sans-serif" text-anchor="middle" letter-spacing="0.06em">
@@ -755,40 +650,103 @@ def dropout(x, p, train):
     <circle cx="569" cy="80" r="8"/><circle cx="569" cy="120" r="8"/>
   </g>
 </svg>
-<figcaption><b>Fig 8</b> Each training step samples a binary mask and trains one subnetwork. With <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> units there are <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> of them, and crucially they all share parameters, so training any one also trains its overlapping neighbours.</figcaption>
+<figcaption><b>Fig 6</b> Each training step samples a binary mask and trains one subnetwork. With <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> units there are <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> of them, and crucially they all share parameters, so training any one also trains its overlapping neighbours.</figcaption>
 </figure>
 
 <p>At test time, running the full network with appropriately scaled weights approximates the geometric mean of all <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> subnetworks' predictions. The approximation is exact for linear and softmax networks and works well enough in practice for deep ones. That is the whole trick: one training run, ensemble-like behaviour, no extra cost.</p>
 
-<h3 id="sec-14"><span class="sn">14</span> Uncertainty, and cheap variants</h3>
-
-<p>Gal and Ghahramani (2016) observed that keeping dropout active at inference gives an approximate Bayesian posterior over the weights. Run <span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span> stochastic forward passes, and the variance across them is a usable uncertainty estimate.</p>
-
-<pre><code><span class="cm"># enable dropout only. model.train() would also switch BatchNorm
-# to batch statistics, which is not what you want here</span>
-for m in model.modules():
-    if isinstance(m, nn.Dropout):
-        m.train()
-
-preds = torch.stack([model(x) for _ in range(50)])
-mean, uncertainty = preds.mean(0), preds.var(0)</code></pre>
-
-<p>Uncertainty comes out high near decision boundaries and far from the training distribution. It is less principled than full Bayesian inference or a deep ensemble, and it costs nothing extra to train.</p>
-
-<table>
-  <thead><tr><th style="width:27%">Method</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td class="k">DropConnect</td><td>Drops individual weights rather than whole neurons. Finer grained, slightly more expensive.</td></tr>
-    <tr><td class="k">Stochastic depth</td><td>Randomly skips entire residual blocks during training, scaling by survival probability at test. Scales better than dropout in deep residual networks.</td></tr>
-    <tr><td class="k">Test-time augmentation</td><td>Runs inference on several augmented copies of the input and averages. Zero training cost, typically worth a point or two.</td></tr>
-    <tr><td class="k">Snapshot ensembling</td><td>Saves checkpoints at the minima of a cyclic learning rate schedule and ensembles them. Several models from one run.</td></tr>
-    <tr><td class="k">Weight averaging (SWA)</td><td>Averages the weights themselves over the late part of training. Finds wider minima. <code>torch.optim.swa_utils.AveragedModel</code></td></tr>
-  </tbody>
-</table>
 
 <div class="lecture">
   <span class="tag">Go deeper</span>
-  <p>UMich <strong>L11: Training Neural Networks II</strong> covers ensembles, schedules and transfer learning.</p>
+  <p>UMich <strong>L10: Training Neural Networks I</strong> covers activations, initialization and regularization together.</p>
+</div>
+
+<div id="part-iii" class="part-rule"><div class="pnum">Part III</div><h2>Overparameterization</h2>
+  <p class="psub">Why massive models do not simply overfit</p>
+</div>
+
+<h3 id="sec-10"><span class="sn">10</span> Double descent</h3>
+
+<p>The classical story says more parameters means more variance means worse generalisation, so you should regularise hard and stay left of the U. Deep networks with more parameters than training points ought to be hopeless. They are not, and this observation is what the modern field is built on.</p>
+
+<figure>
+<svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
+  <rect x="70" y="30" width="220" height="180" fill="#F8F6F0"/>
+  <rect x="290" y="30" width="262" height="180" fill="#F1F4F1"/>
+  <line x1="70" y1="210" x2="566" y2="210" stroke="#20242A" stroke-width="1"/>
+  <line x1="70" y1="210" x2="70" y2="30" stroke="#20242A" stroke-width="1"/>
+  <line x1="290" y1="26" x2="290" y2="210" stroke="#7A6A45" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <path d="M70,112 C104,134 128,150 152,152 C186,155 214,132 240,100 C262,73 278,50 290,40"
+        fill="none" stroke="#3D5C6B" stroke-width="2"/>
+  <path d="M290,40 C302,62 316,96 336,120 C368,158 414,170 462,174 C506,178 536,179 552,179"
+        fill="none" stroke="#3D5C6B" stroke-width="2"/>
+  <path d="M70,160 C118,176 176,192 234,201 C258,205 276,208 290,208.5 L552,208.5"
+        fill="none" stroke="#9BA0A7" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="152" cy="152" r="3.2" fill="#3D5C6B"/>
+  <line x1="152" y1="152" x2="152" y2="210" stroke="#C6CBD0" stroke-width="0.8" stroke-dasharray="2,2.5"/>
+  <line x1="70" y1="179" x2="552" y2="179" stroke="#C6CBD0" stroke-width="0.7" stroke-dasharray="2,2.5"/>
+  <g font-size="10.5" font-family="Liberation Sans, sans-serif">
+    <text x="176" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">CLASSICAL</text>
+    <text x="424" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">MODERN</text>
+    <text x="290" y="18" fill="#7A6A45" text-anchor="middle">interpolation threshold</text>
+    <text x="470" y="164" fill="#3D5C6B">test error</text>
+    <text x="470" y="204" fill="#9BA0A7">train error</text>
+    <text x="152" y="224" fill="#767B83" text-anchor="middle" font-size="9.5">classical optimum</text>
+    <text x="316" y="252" fill="#767B83" text-anchor="middle">number of parameters &#8594;</text>
+  </g>
+  <text x="30" y="120" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 30 120)" text-anchor="middle">error</text>
+</svg>
+<figcaption><b>Fig 7</b> Test error follows the classical U, spikes where the model has just barely enough capacity to fit the training set exactly, and then descends again. Past that peak, bigger keeps getting better.</figcaption>
+</figure>
+
+<p>Three partial explanations, none of them complete:</p>
+
+<ul>
+  <li><strong>Implicit regularisation from SGD.</strong> Among all parameter settings that fit the training data perfectly, SGD does not pick one at random. Small batches and moderate learning rates bias it toward flat minima.</li>
+  <li><strong>Function-space smoothness.</strong> More parameters means more interpolating functions exist, and the ones SGD finds are empirically smooth relative to what the architecture <em>could</em> express.</li>
+  <li><strong>Effective dimensionality.</strong> The true degrees of freedom of the learned function can be far smaller than the raw parameter count, particularly with weight sharing, normalization and skip connections.</li>
+</ul>
+
+<h3 id="sec-11"><span class="sn">11</span> Flat and sharp minima</h3>
+
+<figure>
+<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
+  <line x1="50" y1="175" x2="510" y2="175" stroke="#20242A" stroke-width="1"/>
+  <line x1="50" y1="175" x2="50" y2="28" stroke="#20242A" stroke-width="1"/>
+  <path d="M70,52 C110,58 130,120 175,128 C205,133 235,130 262,124 C300,116 320,58 356,46"
+        fill="none" stroke="#5F6E5A" stroke-width="2"/>
+  <path d="M356,46 C372,40 386,128 400,128 C414,128 428,40 444,46"
+        fill="none" stroke="#7A6A45" stroke-width="2"/>
+  <line x1="175" y1="128" x2="262" y2="128" stroke="#5F6E5A" stroke-width="0.9" stroke-dasharray="3,2.5"/>
+  <line x1="386" y1="128" x2="414" y2="128" stroke="#7A6A45" stroke-width="0.9" stroke-dasharray="3,2.5"/>
+  <line x1="120" y1="128" x2="460" y2="128" stroke="#C9CDD2" stroke-width="0.8"/>
+  <circle cx="218" cy="128" r="4" fill="#5F6E5A"/>
+  <circle cx="400" cy="128" r="4" fill="#7A6A45"/>
+  <g font-size="10.5" font-family="Liberation Sans, sans-serif">
+    <text x="218" y="150" fill="#5F6E5A" text-anchor="middle">flat</text>
+    <text x="400" y="150" fill="#7A6A45" text-anchor="middle">sharp</text>
+    <text x="474" y="126" fill="#9BA0A7">same loss</text>
+    <text x="280" y="200" fill="#767B83" text-anchor="middle">parameter θ →</text>
+  </g>
+  <text x="18" y="100" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 18 100)" text-anchor="middle">loss</text>
+</svg>
+<figcaption><b>Fig 8</b> Two minima at identical training loss. Perturb the parameters slightly and the sharp one's loss spikes while the flat one barely moves.</figcaption>
+</figure>
+
+<p>The argument is that test data effectively perturbs the loss surface, so a solution robust to perturbation generalises better. This correlates well empirically and is worth knowing.</p>
+
+<div class="note">
+  <span class="tag">But not settled</span>
+  <p>Dinh et al. (2017) showed that for ReLU networks you can rescale the parameters to make a minimum arbitrarily sharp without changing the function at all. So sharpness as usually measured is not a well-defined property of the solution, and any argument that leans on it needs to say which measure it means.</p>
+</div>
+
+<div class="keypoint">
+  <p><strong>What to take from this.</strong> Do not fear large models: within your compute budget, more capacity is usually fine, and you should regularise with weight decay, dropout and augmentation rather than by shrinking the architecture. Architecture beats raw size, since inductive bias that matches your data is worth more than the same parameter count in a dense MLP. And double descent also happens over training time, so do not set early stopping so aggressively that you never find out.</p>
+</div>
+
+<div class="lecture">
+  <span class="tag">Read</span>
+  <p>Belkin et al. (2019) introduced the curve; Nakkiran et al. (2019), <a href="https://arxiv.org/abs/1912.02292">Deep Double Descent</a>, demonstrated it across CNNs, ResNets and transformers, and showed the epoch-wise version.</p>
 </div>
 
 <div class="colophon">FuMES · DL-0 · Session notes</div>
@@ -930,57 +888,6 @@ mean, uncertainty = preds.mean(0), preds.var(0)</code></pre>
 
   .rail-back-link:hover {
     color: var(--accent);
-  }
-
-  .pdf-btn {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 5px 12px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.15s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-  }
-
-  .pdf-btn:hover {
-    background: var(--accent-dark);
-    color: #fff;
-    transform: translateY(-1px);
-  }
-
-  .doc-meta-badge {
-    background: rgba(235, 221, 197, 0.45);
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 10px;
-    line-height: 1.3;
-  }
-
-  .badge-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .badge-label {
-    color: var(--ink-soft);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-  }
-
-  .badge-val {
-    color: var(--ink);
-    font-weight: 600;
-    letter-spacing: 0.04em;
   }
 
   /* TABLE OF CONTENTS LIST */
