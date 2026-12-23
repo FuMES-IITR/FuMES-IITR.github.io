@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Hero2a from '../components/Hero2a.astro';
 import Essay2a from '../components/Essay2a.astro';
+import Art from '../components/Art.astro';
 import WhatsOn2a from '../components/WhatsOn2a.astro';
 import Footer2a from '../components/Footer2a.astro';
 ---
@@ -10,7 +11,13 @@ import Footer2a from '../components/Footer2a.astro';
   <main id="main" class="site-main">
     <Hero2a />
     <div class="content-grid grain">
-      <Essay2a />
+      <div class="lead-col">
+        <Essay2a />
+        <div class="lead-art">
+          <Art name="engine" alt="Engraving of a section of Babbage's difference engine" caption="Babbage, difference engine, 1853" />
+          <Art name="cells" alt="Cajal's ink drawing of two Purkinje cells" caption="Cajal, Purkinje cells, 1899" />
+        </div>
+      </div>
       <WhatsOn2a />
     </div>
     <Footer2a
@@ -40,7 +47,30 @@ import Footer2a from '../components/Footer2a.astro';
     flex: 1;
   }
 
+  .lead-col {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--rule);
+  }
+
+  .lead-art {
+    --art-min: clamp(220px, 29vw, 430px);
+    flex: 1;
+    display: flex;
+    gap: 16px;
+    padding: 0 5vw 40px;
+  }
+
   @media (max-width: 768px) {
+    .lead-col {
+      border-right: none;
+    }
+
+    .lead-art {
+      --art-min: 190px;
+      padding: 0 20px 32px;
+    }
+
     .content-grid {
       grid-template-columns: 1fr;
     }

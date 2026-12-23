@@ -81,21 +81,21 @@ const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY 
 >
   <defs>
     <linearGradient id="grid-det-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C67139" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#E89B6C" stop-opacity="0.16" />
+      <stop offset="0%" stop-color="#2F5FA8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#7FA0D4" stop-opacity="0.16" />
     </linearGradient>
     <linearGradient id="grid-mesh-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#728157" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#C67139" stop-opacity="0.06" />
+      <stop offset="0%" stop-color="#5B7A9E" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#2F5FA8" stop-opacity="0.06" />
     </linearGradient>
     <pattern id="grid-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#8C491A" stroke-width="0.7" opacity="0.25" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#234A87" stroke-width="0.7" opacity="0.25" />
     </pattern>
   </defs>
 
   <!-- Plate background -->
-  <rect width={W} height={H} fill="#EFE5D0" rx="3" />
-  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F4ECDC" stroke="#DFD3BE" stroke-width="0.8" rx="2" />
+  <rect width={W} height={H} fill="#EEEEEB" rx="3" />
+  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F5F5F2" stroke="#D9D9D7" stroke-width="0.8" rx="2" />
 
   <!-- Transformed grid overall area tint -->
   <polygon points={fullImagePatch} fill="url(#grid-mesh-grad)" />
@@ -106,7 +106,7 @@ const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY 
   </g>
 
   <!-- Transformed Basis Grid (Warm Ochre / Terracotta) -->
-  <g stroke="#8C491A" stroke-width="0.9" opacity="0.45" fill="none">
+  <g stroke="#234A87" stroke-width="0.9" opacity="0.45" fill="none">
     {gridImage.map((l) => <line {...l} />)}
   </g>
 
@@ -115,7 +115,7 @@ const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY 
 
   <!-- Transformed Determinant Area (det A) -->
   <polygon points={imageSquare} fill="url(#grid-det-grad)" />
-  <polygon points={imageSquare} fill="url(#grid-hatch)" stroke="#C67139" stroke-width="1.2" />
+  <polygon points={imageSquare} fill="url(#grid-hatch)" stroke="#2F5FA8" stroke-width="1.2" />
 
   <!-- Coordinate Axes -->
   <g stroke="#1B3358" stroke-width="1.1" stroke-linecap="round" fill="none" opacity="0.65">
@@ -133,7 +133,7 @@ const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY 
   <path
     d={`M ${e1[0]} ${e1[1]} Q ${f((e1[0] + Ae1[0]) / 2 + 3)} ${f((e1[1] + Ae1[1]) / 2 - 2)} ${Ae1[0]} ${Ae1[1]}`}
     fill="none"
-    stroke="#C67139"
+    stroke="#2F5FA8"
     stroke-width="0.85"
     stroke-dasharray="2 2"
     opacity="0.6"
@@ -150,11 +150,11 @@ const ticksY = [1, 2, 3, 4, 5].map((k) => seg([OX - 3, OY - k * S], [OX + 3, OY 
   </g>
 
   <!-- Transformed Basis Vectors (Ae1, Ae2) in Terracotta -->
-  <g stroke="#C67139" stroke-width="2.2" stroke-linecap="round">
+  <g stroke="#2F5FA8" stroke-width="2.2" stroke-linecap="round">
     <line {...seg(O, Ae1)} />
     <line {...seg(O, Ae2)} />
   </g>
-  <g fill="#C67139">
+  <g fill="#2F5FA8">
     <polygon points={head(O, Ae1, 8.5)} />
     <polygon points={head(O, Ae2, 8.5)} />
   </g>

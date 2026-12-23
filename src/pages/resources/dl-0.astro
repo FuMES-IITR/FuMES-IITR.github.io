@@ -99,34 +99,34 @@ import Footer2a from '../../components/Footer2a.astro';
 <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
   <defs>
     <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 z" fill="#5A6069"/>
+      <path d="M0,0 L6,3 L0,6 z" fill="#5F5F5F"/>
     </marker>
   </defs>
-  <g font-size="13" fill="#20242A">
-    <circle cx="42" cy="40" r="15" fill="#FFF" stroke="#9BA0A7" stroke-width="1"/><text x="42" y="45" text-anchor="middle">x₁</text>
-    <circle cx="42" cy="100" r="15" fill="#FFF" stroke="#9BA0A7" stroke-width="1"/><text x="42" y="105" text-anchor="middle">x₂</text>
-    <circle cx="42" cy="160" r="15" fill="#FFF" stroke="#9BA0A7" stroke-width="1"/><text x="42" y="165" text-anchor="middle">x₃</text>
+  <g font-size="13" fill="#222222">
+    <circle cx="42" cy="40" r="15" fill="#FFF" stroke="#9F9F9F" stroke-width="1"/><text x="42" y="45" text-anchor="middle">x₁</text>
+    <circle cx="42" cy="100" r="15" fill="#FFF" stroke="#9F9F9F" stroke-width="1"/><text x="42" y="105" text-anchor="middle">x₂</text>
+    <circle cx="42" cy="160" r="15" fill="#FFF" stroke="#9F9F9F" stroke-width="1"/><text x="42" y="165" text-anchor="middle">x₃</text>
   </g>
-  <g stroke="#5A6069" stroke-width="1.1" fill="none" marker-end="url(#ar)">
+  <g stroke="#5F5F5F" stroke-width="1.1" fill="none" marker-end="url(#ar)">
     <path d="M59,42 L233,95"/>
     <path d="M59,100 L233,100"/>
     <path d="M59,158 L233,106"/>
   </g>
-  <g font-size="10.5" fill="#3D5C6B" font-style="italic">
+  <g font-size="10.5" fill="#48665A" font-style="italic">
     <text x="130" y="57">w₁</text><text x="130" y="93">w₂</text><text x="130" y="152">w₃</text>
   </g>
-  <circle cx="258" cy="100" r="23" fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.3"/>
-  <text x="258" y="107" text-anchor="middle" font-size="19" fill="#2C434F">Σ</text>
-  <line x1="258" y1="152" x2="258" y2="128" stroke="#5A6069" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="258" y="170" text-anchor="middle" font-size="13" fill="#20242A">b</text>
-  <line x1="282" y1="100" x2="332" y2="100" stroke="#5A6069" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="307" y="90" text-anchor="middle" font-size="11" fill="#767B83" font-style="italic">z</text>
-  <rect x="340" y="76" width="96" height="48" rx="3" fill="#FFF" stroke="#3D5C6B" stroke-width="1.3"/>
-  <text x="388" y="106" text-anchor="middle" font-size="15" fill="#20242A">σ( · )</text>
-  <line x1="436" y1="100" x2="500" y2="100" stroke="#5A6069" stroke-width="1.1" marker-end="url(#ar)"/>
-  <text x="522" y="106" text-anchor="middle" font-size="15" fill="#20242A">a</text>
-  <line x1="60" y1="185" x2="560" y2="185" stroke="#E3E0D8" stroke-width="0.8"/>
-  <text x="310" y="199" text-anchor="middle" font-size="10.5" fill="#767B83" font-style="italic">weighted sum, then a nonlinearity</text>
+  <circle cx="258" cy="100" r="23" fill="#ECF1EE" stroke="#48665A" stroke-width="1.3"/>
+  <text x="258" y="107" text-anchor="middle" font-size="19" fill="#2F443B">Σ</text>
+  <line x1="258" y1="152" x2="258" y2="128" stroke="#5F5F5F" stroke-width="1.1" marker-end="url(#ar)"/>
+  <text x="258" y="170" text-anchor="middle" font-size="13" fill="#222222">b</text>
+  <line x1="282" y1="100" x2="332" y2="100" stroke="#5F5F5F" stroke-width="1.1" marker-end="url(#ar)"/>
+  <text x="307" y="90" text-anchor="middle" font-size="11" fill="#7A7A7A" font-style="italic">z</text>
+  <rect x="340" y="76" width="96" height="48" rx="3" fill="#FFF" stroke="#48665A" stroke-width="1.3"/>
+  <text x="388" y="106" text-anchor="middle" font-size="15" fill="#222222">σ( · )</text>
+  <line x1="436" y1="100" x2="500" y2="100" stroke="#5F5F5F" stroke-width="1.1" marker-end="url(#ar)"/>
+  <text x="522" y="106" text-anchor="middle" font-size="15" fill="#222222">a</text>
+  <line x1="60" y1="185" x2="560" y2="185" stroke="#E0E0E0" stroke-width="0.8"/>
+  <text x="310" y="199" text-anchor="middle" font-size="10.5" fill="#7A7A7A" font-style="italic">weighted sum, then a nonlinearity</text>
 </svg>
 <figcaption><b>Fig 1</b> A single unit. The weights and bias are learned; the activation function is chosen.</figcaption>
 </figure>
@@ -141,7 +141,7 @@ import Footer2a from '../../components/Footer2a.astro';
 
 <figure>
 <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <g stroke="#C9CDD2" stroke-width="0.6" opacity="0.85">
+  <g stroke="#CCCCCC" stroke-width="0.6" opacity="0.85">
     <path d="M105,70 L215,45 M105,70 L215,100 M105,70 L215,155 M105,70 L215,210"/>
     <path d="M105,125 L215,45 M105,125 L215,100 M105,125 L215,155 M105,125 L215,210"/>
     <path d="M105,180 L215,45 M105,180 L215,100 M105,180 L215,155 M105,180 L215,210"/>
@@ -152,23 +152,23 @@ import Footer2a from '../../components/Footer2a.astro';
     <path d="M355,45 L490,95 M355,45 L490,160 M355,100 L490,95 M355,100 L490,160"/>
     <path d="M355,155 L490,95 M355,155 L490,160 M355,210 L490,95 M355,210 L490,160"/>
   </g>
-  <g fill="#FFF" stroke="#767B83" stroke-width="1.1">
+  <g fill="#FFF" stroke="#7A7A7A" stroke-width="1.1">
     <circle cx="105" cy="70" r="11"/><circle cx="105" cy="125" r="11"/><circle cx="105" cy="180" r="11"/>
   </g>
-  <g fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.2">
+  <g fill="#ECF1EE" stroke="#48665A" stroke-width="1.2">
     <circle cx="215" cy="45" r="11"/><circle cx="215" cy="100" r="11"/><circle cx="215" cy="155" r="11"/><circle cx="215" cy="210" r="11"/>
     <circle cx="355" cy="45" r="11"/><circle cx="355" cy="100" r="11"/><circle cx="355" cy="155" r="11"/><circle cx="355" cy="210" r="11"/>
   </g>
   <g fill="#EEF1EC" stroke="#5F6E5A" stroke-width="1.2">
     <circle cx="490" cy="95" r="11"/><circle cx="490" cy="160" r="11"/>
   </g>
-  <g font-size="9.5" fill="#767B83" text-anchor="middle" font-family="Liberation Sans, sans-serif" letter-spacing="0.08em">
+  <g font-size="9.5" fill="#7A7A7A" text-anchor="middle" font-family="Liberation Sans, sans-serif" letter-spacing="0.08em">
     <text x="105" y="232">INPUT</text>
     <text x="215" y="232">HIDDEN 1</text>
     <text x="355" y="232">HIDDEN 2</text>
     <text x="490" y="232">OUTPUT</text>
   </g>
-  <g font-size="10.5" fill="#3D5C6B" text-anchor="middle" font-style="italic">
+  <g font-size="10.5" fill="#48665A" text-anchor="middle" font-style="italic">
     <text x="160" y="22">W⁽¹⁾, b⁽¹⁾</text>
     <text x="285" y="22">W⁽²⁾, b⁽²⁾</text>
     <text x="422" y="22">W⁽³⁾, b⁽³⁾</text>
@@ -239,36 +239,36 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 <figure>
 <svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
   <defs>
-    <marker id="af" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#3D5C6B"/></marker>
-    <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7A6A45"/></marker>
+    <marker id="af" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#48665A"/></marker>
+    <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#6B5A72"/></marker>
   </defs>
-  <text x="40" y="20" font-size="9.5" fill="#3D5C6B" font-family="Liberation Sans, sans-serif" letter-spacing="0.12em">FORWARD</text>
-  <g stroke="#3D5C6B" stroke-width="1.2" fill="none" marker-end="url(#af)">
+  <text x="40" y="20" font-size="9.5" fill="#48665A" font-family="Liberation Sans, sans-serif" letter-spacing="0.12em">FORWARD</text>
+  <g stroke="#48665A" stroke-width="1.2" fill="none" marker-end="url(#af)">
     <path d="M62,78 L112,78"/><path d="M198,78 L250,78"/><path d="M336,78 L388,78"/><path d="M474,78 L530,78"/>
   </g>
-  <g fill="#FFF" stroke="#20242A" stroke-width="1.2">
+  <g fill="#FFF" stroke="#222222" stroke-width="1.2">
     <rect x="114" y="57" width="84" height="42" rx="3"/>
     <rect x="252" y="57" width="84" height="42" rx="3"/>
     <rect x="390" y="57" width="84" height="42" rx="3"/>
   </g>
-  <g font-size="14" fill="#20242A" text-anchor="middle">
+  <g font-size="14" fill="#222222" text-anchor="middle">
     <text x="156" y="84">f</text><text x="294" y="84">g</text><text x="432" y="83" font-size="11.5">loss</text>
   </g>
-  <g font-size="13" fill="#20242A" text-anchor="middle">
+  <g font-size="13" fill="#222222" text-anchor="middle">
     <text x="45" y="83">x</text><text x="225" y="83">y</text><text x="363" y="83">z</text><text x="548" y="83">L</text>
   </g>
-  <g stroke="#7A6A45" stroke-width="1.2" fill="none" marker-end="url(#ab)" stroke-dasharray="4,2.5">
+  <g stroke="#6B5A72" stroke-width="1.2" fill="none" marker-end="url(#ab)" stroke-dasharray="4,2.5">
     <path d="M530,140 L476,140"/><path d="M388,140 L338,140"/><path d="M250,140 L200,140"/><path d="M112,140 L62,140"/>
   </g>
-  <g font-size="11" fill="#7A6A45" text-anchor="middle">
+  <g font-size="11" fill="#6B5A72" text-anchor="middle">
     <text x="503" y="132">1</text>
     <text x="432" y="132">∂L/∂z</text>
     <text x="294" y="132">∂L/∂y</text>
     <text x="156" y="132">∂L/∂x</text>
   </g>
-  <text x="583" y="145" font-size="9.5" fill="#7A6A45" text-anchor="end" font-family="Liberation Sans, sans-serif" letter-spacing="0.12em">BACKWARD</text>
-  <line x1="40" y1="165" x2="580" y2="165" stroke="#E3E0D8" stroke-width="0.8"/>
-  <text x="310" y="184" text-anchor="middle" font-size="10.5" fill="#767B83" font-style="italic">each node needs only its own local derivative and what arrived from the right</text>
+  <text x="583" y="145" font-size="9.5" fill="#6B5A72" text-anchor="end" font-family="Liberation Sans, sans-serif" letter-spacing="0.12em">BACKWARD</text>
+  <line x1="40" y1="165" x2="580" y2="165" stroke="#E0E0E0" stroke-width="0.8"/>
+  <text x="310" y="184" text-anchor="middle" font-size="10.5" fill="#7A7A7A" font-style="italic">each node needs only its own local derivative and what arrived from the right</text>
 </svg>
 <figcaption><b>Fig 3</b> Forward pass computes and caches; backward pass multiplies local derivatives by upstream gradients.</figcaption>
 </figure>
@@ -300,7 +300,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
 
 <figure>
 <svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <g fill="none" stroke="#C9D5DA" stroke-width="1">
+  <g fill="none" stroke="#C9D6CE" stroke-width="1">
     <ellipse cx="300" cy="125" rx="230" ry="46"/>
     <ellipse cx="300" cy="125" rx="186" ry="37"/>
     <ellipse cx="300" cy="125" rx="142" ry="28"/>
@@ -308,18 +308,18 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
     <ellipse cx="300" cy="125" rx="54" ry="11"/>
   </g>
   <path d="M82,104 L104,148 L130,101 L158,150 L188,103 L220,147 L254,107 L285,141 L312,113 L332,134 L348,120"
-        fill="none" stroke="#7A6A45" stroke-width="1.5"/>
-  <circle cx="82" cy="104" r="4" fill="#7A6A45"/>
-  <path d="M82,104 C170,60 260,70 348,113" fill="none" stroke="#3D5C6B" stroke-width="1.6" stroke-dasharray="5,3"/>
-  <g font-size="16" fill="#20242A"><text x="296" y="131">★</text></g>
+        fill="none" stroke="#6B5A72" stroke-width="1.5"/>
+  <circle cx="82" cy="104" r="4" fill="#6B5A72"/>
+  <path d="M82,104 C170,60 260,70 348,113" fill="none" stroke="#48665A" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <g font-size="16" fill="#222222"><text x="296" y="131">★</text></g>
   <g font-size="10.5" font-family="Liberation Sans, sans-serif">
-    <text x="62" y="96" fill="#7A6A45">start</text>
-    <text x="100" y="196" fill="#7A6A45">SGD</text>
-    <text x="196" y="58" fill="#3D5C6B">with momentum</text>
-    <text x="318" y="152" fill="#20242A">minimum</text>
+    <text x="62" y="96" fill="#6B5A72">start</text>
+    <text x="100" y="196" fill="#6B5A72">SGD</text>
+    <text x="196" y="58" fill="#48665A">with momentum</text>
+    <text x="318" y="152" fill="#222222">minimum</text>
   </g>
-  <line x1="40" y1="218" x2="520" y2="218" stroke="#E3E0D8" stroke-width="0.8"/>
-  <text x="280" y="236" text-anchor="middle" font-size="10.5" fill="#767B83" font-style="italic">high curvature across, low curvature along</text>
+  <line x1="40" y1="218" x2="520" y2="218" stroke="#E0E0E0" stroke-width="0.8"/>
+  <text x="280" y="236" text-anchor="middle" font-size="10.5" fill="#7A7A7A" font-style="italic">high curvature across, low curvature along</text>
 </svg>
 <figcaption><b>Fig 4</b> An anisotropic valley. Plain SGD spends most of its steps crossing the narrow direction; momentum cancels those and keeps the component that points down the valley.</figcaption>
 </figure>
@@ -452,35 +452,35 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
   <g transform="translate(0,0)">
   <clipPath id="cl0"><rect x="8" y="26" width="284" height="196"/></clipPath>
   <g clip-path="url(#cl0)">
-  <line x1="18" y1="140" x2="286" y2="140" stroke="#C9CDD2" stroke-width="0.8"/>
-  <line x1="110" y1="34" x2="110" y2="216" stroke="#C9CDD2" stroke-width="0.8"/>
-  <ellipse cx="258" cy="74" rx="112.6" ry="52.9" transform="rotate(-20 258 74)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="258" cy="74" rx="164.4" ry="77.3" transform="rotate(-20 258 74)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="258" cy="74" rx="218.5" ry="102.7" transform="rotate(-20 258 74)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="258" cy="74" rx="274.8" ry="129.2" transform="rotate(-20 258 74)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <circle cx="110" cy="140" r="52" fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.6"/>
+  <line x1="18" y1="140" x2="286" y2="140" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="110" y1="34" x2="110" y2="216" stroke="#CCCCCC" stroke-width="0.8"/>
+  <ellipse cx="258" cy="74" rx="112.6" ry="52.9" transform="rotate(-20 258 74)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="258" cy="74" rx="164.4" ry="77.3" transform="rotate(-20 258 74)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="258" cy="74" rx="218.5" ry="102.7" transform="rotate(-20 258 74)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="258" cy="74" rx="274.8" ry="129.2" transform="rotate(-20 258 74)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <circle cx="110" cy="140" r="52" fill="#ECF1EE" stroke="#48665A" stroke-width="1.6"/>
   </g>
-  <circle cx="150.97655918754953" cy="107.98560328306577" r="4.4" fill="#20242A"/>
-  <text x="156" y="96" font-size="10" fill="#20242A" font-family="Liberation Sans, sans-serif">solution</text>
-  <text x="110" y="238" font-size="10.5" fill="#3D5C6B" text-anchor="middle" font-family="Liberation Sans, sans-serif" letter-spacing="0.06em">L2 &#183; &#8214;w&#8214;₂ ≤ r</text>
-  <text x="110" y="22" font-size="10" fill="#767B83" text-anchor="middle" font-style="italic">no corners</text>
+  <circle cx="150.97655918754953" cy="107.98560328306577" r="4.4" fill="#222222"/>
+  <text x="156" y="96" font-size="10" fill="#222222" font-family="Liberation Sans, sans-serif">solution</text>
+  <text x="110" y="238" font-size="10.5" fill="#48665A" text-anchor="middle" font-family="Liberation Sans, sans-serif" letter-spacing="0.06em">L2 &#183; &#8214;w&#8214;₂ ≤ r</text>
+  <text x="110" y="22" font-size="10" fill="#7A7A7A" text-anchor="middle" font-style="italic">no corners</text>
   </g>
-  <line x1="306" y1="26" x2="306" y2="222" stroke="#E3E0D8" stroke-width="0.9"/>
+  <line x1="306" y1="26" x2="306" y2="222" stroke="#E0E0E0" stroke-width="0.9"/>
   <g transform="translate(320,0)">
   <clipPath id="cl320"><rect x="8" y="26" width="284" height="196"/></clipPath>
   <g clip-path="url(#cl320)">
-  <line x1="18" y1="140" x2="286" y2="140" stroke="#C9CDD2" stroke-width="0.8"/>
-  <line x1="110" y1="34" x2="110" y2="216" stroke="#C9CDD2" stroke-width="0.8"/>
-  <ellipse cx="262" cy="86" rx="117.8" ry="55.4" transform="rotate(-20 262 86)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="262" cy="86" rx="172.0" ry="80.8" transform="rotate(-20 262 86)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="262" cy="86" rx="228.6" ry="107.4" transform="rotate(-20 262 86)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
-  <ellipse cx="262" cy="86" rx="287.5" ry="135.1" transform="rotate(-20 262 86)" fill="none" stroke="#C6CBD0" stroke-width="1"/>
+  <line x1="18" y1="140" x2="286" y2="140" stroke="#CCCCCC" stroke-width="0.8"/>
+  <line x1="110" y1="34" x2="110" y2="216" stroke="#CCCCCC" stroke-width="0.8"/>
+  <ellipse cx="262" cy="86" rx="117.8" ry="55.4" transform="rotate(-20 262 86)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="262" cy="86" rx="172.0" ry="80.8" transform="rotate(-20 262 86)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="262" cy="86" rx="228.6" ry="107.4" transform="rotate(-20 262 86)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
+  <ellipse cx="262" cy="86" rx="287.5" ry="135.1" transform="rotate(-20 262 86)" fill="none" stroke="#C9C9C9" stroke-width="1"/>
   <path d="M110,88 L162,140 L110,192 L58,140 Z" fill="#EEF1EC" stroke="#5F6E5A" stroke-width="1.6"/>
   </g>
-  <circle cx="162" cy="140" r="4.4" fill="#20242A"/>
-  <text x="172" y="136" font-size="10" fill="#20242A" font-family="Liberation Sans, sans-serif">w₂ = 0</text>
+  <circle cx="162" cy="140" r="4.4" fill="#222222"/>
+  <text x="172" y="136" font-size="10" fill="#222222" font-family="Liberation Sans, sans-serif">w₂ = 0</text>
   <text x="110" y="238" font-size="10.5" fill="#5F6E5A" text-anchor="middle" font-family="Liberation Sans, sans-serif" letter-spacing="0.06em">L1 &#183; &#8214;w&#8214;₁ ≤ r</text>
-  <text x="110" y="22" font-size="10" fill="#767B83" text-anchor="middle" font-style="italic">corners on the axes</text>
+  <text x="110" y="22" font-size="10" fill="#7A7A7A" text-anchor="middle" font-style="italic">corners on the axes</text>
   </g>
 </svg>
 <figcaption><b>Fig 5</b> The constrained view. Loss contours meet the feasible region at the solution. The diamond's corners sit on the axes, so contact frequently lands with a coordinate exactly zero. A ball has no corners, so it almost never does.</figcaption>
@@ -599,54 +599,54 @@ def dropout(x, p, train):
 <p><strong>Dropout as an implicit ensemble.</strong></p>
 <figure>
 <svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <g id="lbl" font-size="9.5" fill="#767B83" font-family="Liberation Sans, sans-serif" text-anchor="middle" letter-spacing="0.06em">
+  <g id="lbl" font-size="9.5" fill="#7A7A7A" font-family="Liberation Sans, sans-serif" text-anchor="middle" letter-spacing="0.06em">
     <text x="78" y="212">FULL NETWORK</text>
     <text x="255" y="212">MASK 1</text>
     <text x="393" y="212">MASK 2</text>
     <text x="531" y="212">MASK 3</text>
   </g>
   <!-- full -->
-  <g stroke="#C9CDD2" stroke-width="0.55">
+  <g stroke="#CCCCCC" stroke-width="0.55">
     <path d="M40,60 L116,40 M40,60 L116,80 M40,60 L116,120 M40,60 L116,160
              M40,120 L116,40 M40,120 L116,80 M40,120 L116,120 M40,120 L116,160
              M40,170 L116,40 M40,170 L116,80 M40,170 L116,120 M40,170 L116,160"/>
   </g>
-  <g fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.1">
+  <g fill="#ECF1EE" stroke="#48665A" stroke-width="1.1">
     <circle cx="40" cy="60" r="8"/><circle cx="40" cy="120" r="8"/><circle cx="40" cy="170" r="8"/>
     <circle cx="116" cy="40" r="8"/><circle cx="116" cy="80" r="8"/><circle cx="116" cy="120" r="8"/><circle cx="116" cy="160" r="8"/>
   </g>
-  <line x1="178" y1="28" x2="178" y2="190" stroke="#E3E0D8" stroke-width="0.8"/>
+  <line x1="178" y1="28" x2="178" y2="190" stroke="#E0E0E0" stroke-width="0.8"/>
   <!-- mask 1: drop h2, h4 -->
-  <g stroke="#C9CDD2" stroke-width="0.55">
+  <g stroke="#CCCCCC" stroke-width="0.55">
     <path d="M217,60 L293,40 M217,60 L293,120 M217,120 L293,40 M217,120 L293,120 M217,170 L293,40 M217,170 L293,120"/>
   </g>
-  <g fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.1">
+  <g fill="#ECF1EE" stroke="#48665A" stroke-width="1.1">
     <circle cx="217" cy="60" r="8"/><circle cx="217" cy="120" r="8"/><circle cx="217" cy="170" r="8"/>
     <circle cx="293" cy="40" r="8"/><circle cx="293" cy="120" r="8"/>
   </g>
-  <g fill="#F4F2EB" stroke="#D6D2C6" stroke-width="1" stroke-dasharray="2.5,2">
+  <g fill="#F2F2F2" stroke="#D2D2D2" stroke-width="1" stroke-dasharray="2.5,2">
     <circle cx="293" cy="80" r="8"/><circle cx="293" cy="160" r="8"/>
   </g>
   <!-- mask 2 -->
-  <g stroke="#C9CDD2" stroke-width="0.55">
+  <g stroke="#CCCCCC" stroke-width="0.55">
     <path d="M355,60 L431,80 M355,60 L431,160 M355,120 L431,80 M355,120 L431,160 M355,170 L431,80 M355,170 L431,160"/>
   </g>
-  <g fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.1">
+  <g fill="#ECF1EE" stroke="#48665A" stroke-width="1.1">
     <circle cx="355" cy="60" r="8"/><circle cx="355" cy="120" r="8"/><circle cx="355" cy="170" r="8"/>
     <circle cx="431" cy="80" r="8"/><circle cx="431" cy="160" r="8"/>
   </g>
-  <g fill="#F4F2EB" stroke="#D6D2C6" stroke-width="1" stroke-dasharray="2.5,2">
+  <g fill="#F2F2F2" stroke="#D2D2D2" stroke-width="1" stroke-dasharray="2.5,2">
     <circle cx="431" cy="40" r="8"/><circle cx="431" cy="120" r="8"/>
   </g>
   <!-- mask 3 -->
-  <g stroke="#C9CDD2" stroke-width="0.55">
+  <g stroke="#CCCCCC" stroke-width="0.55">
     <path d="M493,60 L569,40 M493,60 L569,160 M493,120 L569,40 M493,120 L569,160 M493,170 L569,40 M493,170 L569,160"/>
   </g>
-  <g fill="#EDF2F3" stroke="#3D5C6B" stroke-width="1.1">
+  <g fill="#ECF1EE" stroke="#48665A" stroke-width="1.1">
     <circle cx="493" cy="60" r="8"/><circle cx="493" cy="120" r="8"/><circle cx="493" cy="170" r="8"/>
     <circle cx="569" cy="40" r="8"/><circle cx="569" cy="160" r="8"/>
   </g>
-  <g fill="#F4F2EB" stroke="#D6D2C6" stroke-width="1" stroke-dasharray="2.5,2">
+  <g fill="#F2F2F2" stroke="#D2D2D2" stroke-width="1" stroke-dasharray="2.5,2">
     <circle cx="569" cy="80" r="8"/><circle cx="569" cy="120" r="8"/>
   </g>
 </svg>
@@ -671,30 +671,30 @@ def dropout(x, p, train):
 
 <figure>
 <svg viewBox="0 0 620 270" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <rect x="70" y="30" width="220" height="180" fill="#F8F6F0"/>
+  <rect x="70" y="30" width="220" height="180" fill="#F6F6F6"/>
   <rect x="290" y="30" width="262" height="180" fill="#F1F4F1"/>
-  <line x1="70" y1="210" x2="566" y2="210" stroke="#20242A" stroke-width="1"/>
-  <line x1="70" y1="210" x2="70" y2="30" stroke="#20242A" stroke-width="1"/>
-  <line x1="290" y1="26" x2="290" y2="210" stroke="#7A6A45" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <line x1="70" y1="210" x2="566" y2="210" stroke="#222222" stroke-width="1"/>
+  <line x1="70" y1="210" x2="70" y2="30" stroke="#222222" stroke-width="1"/>
+  <line x1="290" y1="26" x2="290" y2="210" stroke="#6B5A72" stroke-width="1.1" stroke-dasharray="4,3"/>
   <path d="M70,112 C104,134 128,150 152,152 C186,155 214,132 240,100 C262,73 278,50 290,40"
-        fill="none" stroke="#3D5C6B" stroke-width="2"/>
+        fill="none" stroke="#48665A" stroke-width="2"/>
   <path d="M290,40 C302,62 316,96 336,120 C368,158 414,170 462,174 C506,178 536,179 552,179"
-        fill="none" stroke="#3D5C6B" stroke-width="2"/>
+        fill="none" stroke="#48665A" stroke-width="2"/>
   <path d="M70,160 C118,176 176,192 234,201 C258,205 276,208 290,208.5 L552,208.5"
-        fill="none" stroke="#9BA0A7" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <circle cx="152" cy="152" r="3.2" fill="#3D5C6B"/>
-  <line x1="152" y1="152" x2="152" y2="210" stroke="#C6CBD0" stroke-width="0.8" stroke-dasharray="2,2.5"/>
-  <line x1="70" y1="179" x2="552" y2="179" stroke="#C6CBD0" stroke-width="0.7" stroke-dasharray="2,2.5"/>
+        fill="none" stroke="#9F9F9F" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="152" cy="152" r="3.2" fill="#48665A"/>
+  <line x1="152" y1="152" x2="152" y2="210" stroke="#C9C9C9" stroke-width="0.8" stroke-dasharray="2,2.5"/>
+  <line x1="70" y1="179" x2="552" y2="179" stroke="#C9C9C9" stroke-width="0.7" stroke-dasharray="2,2.5"/>
   <g font-size="10.5" font-family="Liberation Sans, sans-serif">
-    <text x="176" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">CLASSICAL</text>
-    <text x="424" y="48" fill="#9BA0A7" text-anchor="middle" letter-spacing="0.09em">MODERN</text>
-    <text x="290" y="18" fill="#7A6A45" text-anchor="middle">interpolation threshold</text>
-    <text x="470" y="164" fill="#3D5C6B">test error</text>
-    <text x="470" y="204" fill="#9BA0A7">train error</text>
-    <text x="152" y="224" fill="#767B83" text-anchor="middle" font-size="9.5">classical optimum</text>
-    <text x="316" y="252" fill="#767B83" text-anchor="middle">number of parameters &#8594;</text>
+    <text x="176" y="48" fill="#9F9F9F" text-anchor="middle" letter-spacing="0.09em">CLASSICAL</text>
+    <text x="424" y="48" fill="#9F9F9F" text-anchor="middle" letter-spacing="0.09em">MODERN</text>
+    <text x="290" y="18" fill="#6B5A72" text-anchor="middle">interpolation threshold</text>
+    <text x="470" y="164" fill="#48665A">test error</text>
+    <text x="470" y="204" fill="#9F9F9F">train error</text>
+    <text x="152" y="224" fill="#7A7A7A" text-anchor="middle" font-size="9.5">classical optimum</text>
+    <text x="316" y="252" fill="#7A7A7A" text-anchor="middle">number of parameters &#8594;</text>
   </g>
-  <text x="30" y="120" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 30 120)" text-anchor="middle">error</text>
+  <text x="30" y="120" font-size="10" fill="#7A7A7A" font-family="Liberation Sans, sans-serif" transform="rotate(-90 30 120)" text-anchor="middle">error</text>
 </svg>
 <figcaption><b>Fig 7</b> Test error follows the classical U, spikes where the model has just barely enough capacity to fit the training set exactly, and then descends again. Past that peak, bigger keeps getting better.</figcaption>
 </figure>
@@ -711,24 +711,24 @@ def dropout(x, p, train):
 
 <figure>
 <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" font-family="Bitstream Charter, serif">
-  <line x1="50" y1="175" x2="510" y2="175" stroke="#20242A" stroke-width="1"/>
-  <line x1="50" y1="175" x2="50" y2="28" stroke="#20242A" stroke-width="1"/>
+  <line x1="50" y1="175" x2="510" y2="175" stroke="#222222" stroke-width="1"/>
+  <line x1="50" y1="175" x2="50" y2="28" stroke="#222222" stroke-width="1"/>
   <path d="M70,52 C110,58 130,120 175,128 C205,133 235,130 262,124 C300,116 320,58 356,46"
         fill="none" stroke="#5F6E5A" stroke-width="2"/>
   <path d="M356,46 C372,40 386,128 400,128 C414,128 428,40 444,46"
-        fill="none" stroke="#7A6A45" stroke-width="2"/>
+        fill="none" stroke="#6B5A72" stroke-width="2"/>
   <line x1="175" y1="128" x2="262" y2="128" stroke="#5F6E5A" stroke-width="0.9" stroke-dasharray="3,2.5"/>
-  <line x1="386" y1="128" x2="414" y2="128" stroke="#7A6A45" stroke-width="0.9" stroke-dasharray="3,2.5"/>
-  <line x1="120" y1="128" x2="460" y2="128" stroke="#C9CDD2" stroke-width="0.8"/>
+  <line x1="386" y1="128" x2="414" y2="128" stroke="#6B5A72" stroke-width="0.9" stroke-dasharray="3,2.5"/>
+  <line x1="120" y1="128" x2="460" y2="128" stroke="#CCCCCC" stroke-width="0.8"/>
   <circle cx="218" cy="128" r="4" fill="#5F6E5A"/>
-  <circle cx="400" cy="128" r="4" fill="#7A6A45"/>
+  <circle cx="400" cy="128" r="4" fill="#6B5A72"/>
   <g font-size="10.5" font-family="Liberation Sans, sans-serif">
     <text x="218" y="150" fill="#5F6E5A" text-anchor="middle">flat</text>
-    <text x="400" y="150" fill="#7A6A45" text-anchor="middle">sharp</text>
-    <text x="474" y="126" fill="#9BA0A7">same loss</text>
-    <text x="280" y="200" fill="#767B83" text-anchor="middle">parameter θ →</text>
+    <text x="400" y="150" fill="#6B5A72" text-anchor="middle">sharp</text>
+    <text x="474" y="126" fill="#9F9F9F">same loss</text>
+    <text x="280" y="200" fill="#7A7A7A" text-anchor="middle">parameter θ →</text>
   </g>
-  <text x="18" y="100" font-size="10" fill="#767B83" font-family="Liberation Sans, sans-serif" transform="rotate(-90 18 100)" text-anchor="middle">loss</text>
+  <text x="18" y="100" font-size="10" fill="#7A7A7A" font-family="Liberation Sans, sans-serif" transform="rotate(-90 18 100)" text-anchor="middle">loss</text>
 </svg>
 <figcaption><b>Fig 8</b> Two minima at identical training loss. Perturb the parameters slightly and the sharp one's loss spikes while the flat one barely moves.</figcaption>
 </figure>
@@ -850,14 +850,14 @@ def dropout(x, p, train):
     max-height: calc(100vh - 48px);
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(44, 67, 79, 0.15) transparent;
+    scrollbar-color: rgba(47, 68, 59, 0.15) transparent;
   }
 
   .dl-rail::-webkit-scrollbar {
     width: 4px;
   }
   .dl-rail::-webkit-scrollbar-thumb {
-    background: rgba(44, 67, 79, 0.15);
+    background: rgba(47, 68, 59, 0.15);
     border-radius: 4px;
   }
 
@@ -932,14 +932,14 @@ def dropout(x, p, train):
 
   .toc-link:hover {
     color: var(--ink);
-    background: rgba(44, 67, 79, 0.04);
+    background: rgba(47, 68, 59, 0.04);
   }
 
   /* DYNAMIC ACTIVE STATE */
   .toc-link.active {
     color: var(--ink);
     font-weight: 600;
-    background: rgba(184, 80, 52, 0.09);
+    background: rgba(22, 22, 22, 0.09);
     border-left-color: var(--accent-dark);
     padding-left: 10px;
   }
@@ -1079,8 +1079,8 @@ def dropout(x, p, train):
 
   /* Callout Boxes */
   .dl-content .lecture {
-    border-left: 3px solid #3D5C6B;
-    background: #EDF2F3;
+    border-left: 3px solid #48665A;
+    background: #ECF1EE;
     padding: 18px 22px;
     margin: 26px 0 30px 0;
     font-size: 16px;
@@ -1094,14 +1094,14 @@ def dropout(x, p, train):
     font-size: 10.5px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #2C434F;
+    color: #2F443B;
     font-weight: 700;
     margin-bottom: 6px;
   }
 
   .dl-content .note {
     border-left: 3px solid var(--accent-dark);
-    background: rgba(235, 221, 197, 0.45);
+    background: rgba(221, 221, 221, 0.45);
     border-radius: 0 6px 6px 0;
     padding: 18px 22px;
     margin: 26px 0 30px 0;
@@ -1141,7 +1141,7 @@ def dropout(x, p, train):
     margin: 34px 0 40px 0;
     text-align: center;
     padding: 24px 28px;
-    background: rgba(253, 248, 234, 0.65);
+    background: rgba(250, 250, 250, 0.65);
     border: 1px solid var(--rule);
     border-radius: 6px;
   }
@@ -1214,7 +1214,7 @@ def dropout(x, p, train):
   .dl-content code {
     font-family: var(--face-mono);
     font-size: 0.88em;
-    background: rgba(235, 221, 197, 0.55);
+    background: rgba(221, 221, 221, 0.55);
     padding: 2px 6px;
     border-radius: 3px;
     border: 1px solid var(--rule);
@@ -1222,7 +1222,7 @@ def dropout(x, p, train):
   }
 
   .dl-content pre {
-    background: #F4F2EB;
+    background: #F2F2F2;
     border-left: 3px solid var(--ink);
     padding: 20px 24px;
     margin: 22px 0 30px 0;
@@ -1231,7 +1231,7 @@ def dropout(x, p, train):
     line-height: 1.6;
     overflow-x: auto;
     border-radius: 0 6px 6px 0;
-    color: #2F3A40;
+    color: #333333;
   }
 
   .dl-content pre code {
@@ -1243,7 +1243,7 @@ def dropout(x, p, train):
   }
 
   .dl-content pre .cm {
-    color: #8A8778;
+    color: #858585;
     font-style: italic;
   }
 

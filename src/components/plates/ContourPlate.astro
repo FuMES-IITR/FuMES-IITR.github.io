@@ -153,22 +153,22 @@ const saddlePt = project(0.0, 0.1, fn(0.0, 0.1));
 >
   <defs>
     <linearGradient id="loss-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F4ECDC" />
-      <stop offset="100%" stop-color="#EBE0C8" />
+      <stop offset="0%" stop-color="#F5F5F2" />
+      <stop offset="100%" stop-color="#E8E8E5" />
     </linearGradient>
     <linearGradient id="loss-plane-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3D3054" stop-opacity="0.08" />
       <stop offset="100%" stop-color="#5E4E75" stop-opacity="0.04" />
     </linearGradient>
     <linearGradient id="gd-path-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E88B52" />
-      <stop offset="100%" stop-color="#C67139" />
+      <stop offset="0%" stop-color="#4A7AC0" />
+      <stop offset="100%" stop-color="#2F5FA8" />
     </linearGradient>
   </defs>
 
   <!-- Plate background -->
-  <rect width={W} height={H} fill="#EFE5D0" rx="3" />
-  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F4ECDC" stroke="#DFD3BE" stroke-width="0.8" rx="2" />
+  <rect width={W} height={H} fill="#EEEEEB" rx="3" />
+  <rect width={W - 12} height={H - 12} x="6" y="6" fill="#F5F5F2" stroke="#D9D9D7" stroke-width="0.8" rx="2" />
 
   <!-- Projected Floor Bounding Box -->
   <polygon points={floorPolygon} fill="url(#loss-plane-grad)" stroke="#1B3358" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.35" />
@@ -199,7 +199,7 @@ const saddlePt = project(0.0, 0.1, fn(0.0, 0.1));
   </g>
 
   <!-- Nested Iso-Contour Level Curves on Surface -->
-  <g stroke="#C67139" stroke-width="0.9" fill="none" opacity="0.65" stroke-dasharray="2 1.5">
+  <g stroke="#2F5FA8" stroke-width="0.9" fill="none" opacity="0.65" stroke-dasharray="2 1.5">
     {contourRings.map((ring) => (
       <polyline points={ring.map((p) => `${p[0]},${p[1]}`).join(' ')} />
     ))}
@@ -216,14 +216,14 @@ const saddlePt = project(0.0, 0.1, fn(0.0, 0.1));
   />
 
   <!-- Trajectory Step Iteration Beads -->
-  <g fill="#C67139">
+  <g fill="#2F5FA8">
     {gdPath.filter((_, i) => i % 5 === 0).map((pt, idx) => (
       <circle
         cx={pt[0]}
         cy={pt[1]}
         r={idx === 0 ? 3.2 : 2.0}
-        fill={idx === 0 ? '#8C491A' : '#C67139'}
-        stroke="#F4ECDC"
+        fill={idx === 0 ? '#234A87' : '#2F5FA8'}
+        stroke="#F5F5F2"
         stroke-width="0.6"
       />
     ))}
@@ -231,7 +231,7 @@ const saddlePt = project(0.0, 0.1, fn(0.0, 0.1));
 
   <!-- Critical Points Annotation Markers -->
   <!-- Global Minimum (θ*) -->
-  <circle cx={globalMinPt[0]} cy={globalMinPt[1]} r="3" fill="#8C491A" stroke="#F4ECDC" stroke-width="0.75" />
+  <circle cx={globalMinPt[0]} cy={globalMinPt[1]} r="3" fill="#234A87" stroke="#F5F5F2" stroke-width="0.75" />
 
   <!-- Local Minimum -->
   <circle cx={localMinPt[0]} cy={localMinPt[1]} r="2.2" fill="#5E4E75" opacity="0.8" />

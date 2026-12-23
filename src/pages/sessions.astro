@@ -2,10 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Footer2a from '../components/Footer2a.astro';
-import GridPlate from '../components/plates/GridPlate.astro';
-import GaltonPlate from '../components/plates/GaltonPlate.astro';
-import ContourPlate from '../components/plates/ContourPlate.astro';
-import OrientationPlate from '../components/plates/OrientationPlate.astro';
+import Art from '../components/Art.astro';
 ---
 
 <Layout title="Sessions — FuMES">
@@ -38,7 +35,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
           <div class="session-main">
             <div class="session-plate">
-              <ContourPlate />
+              <Art name="neurons" alt="Cajal's ink drawing of two Purkinje cells" caption="Cajal, Purkinje cells, 1899" />
             </div>
 
             <div class="session-text">
@@ -65,7 +62,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
           <div class="session-main">
             <div class="session-plate">
-              <GaltonPlate />
+              <Art name="galton" alt="Galton's drawing of a bead board beside a bell curve of dots" caption="Galton, bead board, 1889" />
             </div>
 
             <div class="session-text">
@@ -91,7 +88,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
           <div class="session-main">
             <div class="session-plate">
-              <GridPlate />
+              <Art name="transform" alt="A wild rose on a square grid and the same rose sheared" caption="A wild rose and its shear" />
             </div>
 
             <div class="session-text">
@@ -115,7 +112,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
           <div class="session-main">
             <div class="session-plate">
-              <OrientationPlate />
+              <Art name="loom" alt="Engraving of a Jacquard loom" caption="Jacquard loom, 1895" />
             </div>
 
             <div class="session-text">
@@ -153,7 +150,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
   .page-body {
     flex: 1;
     background: var(--paper);
-    padding: 60px 5vw 78px 5vw;
+    padding: 36px 5vw 48px 5vw;
     box-sizing: border-box;
   }
 
@@ -189,11 +186,12 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
   /* Section Group Header */
   .sessions-group {
-    margin-top: 1rem;
+    margin-top: 0.5rem;
+    padding-block: 0;
   }
 
   .past-group {
-    margin-top: 1.5rem;
+    margin-top: 1.8rem;
   }
 
   .group-header {
@@ -237,7 +235,7 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
     grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
-    padding-block: 2.8rem;
+    padding-block: 2rem;
     border-top: 1px solid var(--rule);
   }
 
@@ -262,20 +260,16 @@ import OrientationPlate from '../components/plates/OrientationPlate.astro';
 
   .session-main {
     display: grid;
-    grid-template-columns: 320px minmax(0, 42em);
+    grid-template-columns: clamp(300px, 30vw, 540px) minmax(0, 44em);
     gap: 0 2.8rem;
     align-items: start;
   }
 
   .session-plate {
-    width: 320px;
-    max-width: 320px;
-  }
-
-  .session-plate :global(.plate) {
-    display: block;
+    --art-min: 0;
+    --art-ratio: 4 / 3;
+    display: flex;
     width: 100%;
-    height: auto;
   }
 
   .session-tag-pending {

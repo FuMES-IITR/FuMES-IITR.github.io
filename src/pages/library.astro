@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Art from '../components/Art.astro';
 import Footer2a from '../components/Footer2a.astro';
 
 const rabbitHoles = [
@@ -118,7 +119,7 @@ const probabilityResources = [
                   Code: <a href="https://github.com/automl/TransformersCanDoBayesianInference" target="_blank" rel="noopener">github.com/automl/TransformersCanDoBayesianInference ↗</a>
                 </p>
                 <p class="code-note">
-                  The authors maintain a newer codebase at
+                  The authors maintain a newer codebase at{' '}
                   <a href="https://github.com/automl/PFNs" target="_blank" rel="noopener">github.com/automl/PFNs</a>.
                   Use the original for the reproduction.
                 </p>
@@ -147,7 +148,7 @@ const probabilityResources = [
                   Code: <a href="https://github.com/mechanistic-interpretability-grokking/progress-measures-paper" target="_blank" rel="noopener">github.com/mechanistic-interpretability-grokking/progress-measures-paper ↗</a>
                 </p>
                 <p class="code-note">
-                  An annotated Colab with checkpoint downloads is at
+                  An annotated Colab with checkpoint downloads is at{' '}
                   <a href="https://neelnanda.io/grokking-paper" target="_blank" rel="noopener">neelnanda.io/grokking-paper</a>.
                   Open it after you have tried.
                 </p>
@@ -163,6 +164,10 @@ const probabilityResources = [
               </div>
             </div>
           </article>
+        </div>
+        <div class="section-art">
+          <Art name="engine" alt="Engraving of a section of Babbage's difference engine" caption="Babbage, difference engine, 1853" />
+          <Art name="iris" alt="Line drawing of an iris in white on blue" caption="Iris verna, 1913" />
         </div>
       </section>
 
@@ -258,6 +263,11 @@ const probabilityResources = [
             </ul>
           </div>
 </div>
+        <div class="section-art">
+          <Art name="shear" alt="A wild rose sheared along a slanted grid" caption="A rose under a shear" />
+          <Art name="beads" alt="Galton's drawing of a bead board" caption="Galton, bead board, 1889" />
+          <Art name="cells" alt="Cajal's ink drawing of two Purkinje cells" caption="Cajal, Purkinje cells, 1899" />
+        </div>
       </section>
 
       <!-- 3. RABBIT HOLES -->
@@ -293,6 +303,9 @@ const probabilityResources = [
             }
           </ul>
         </div>
+        <div class="section-art">
+          <Art name="medusa" alt="Haeckel's plate of jellyfish printed in blue" caption="Haeckel, jellyfish, 1904" />
+        </div>
       </section>
     </div>
 
@@ -321,17 +334,17 @@ const probabilityResources = [
   .page-body {
     flex: 1;
     background: var(--paper);
-    padding: 60px 5vw 78px 5vw;
+    padding: 40px 5vw 48px 5vw;
     box-sizing: border-box;
   }
 
   /* 2-Column Section Grid: Left Rail Heading/Nav + Right Content */
   .section {
     display: grid;
-    grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: minmax(180px, 15rem) minmax(0, 44em) minmax(16rem, 1fr);
+    gap: 40px;
     align-items: start;
-    padding-block: 3.5rem;
+    padding-block: 2.2rem;
     border-top: 1px solid var(--rule);
     scroll-margin-top: 24px;
   }
@@ -385,7 +398,23 @@ const probabilityResources = [
   }
 
   .section-main {
-    max-width: 48em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .section-art {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (max-width: 1100px) {
+    .section-art {
+      --art-min: 220px;
+      grid-column: 2;
+      flex-direction: row;
+    }
   }
 
   .prose {
@@ -409,7 +438,7 @@ const probabilityResources = [
   .mono-code {
     font-family: var(--face-mono);
     font-size: 0.88em;
-    background: rgba(235, 221, 197, 0.55);
+    background: rgba(0, 0, 0, 0.045);
     padding: 2px 6px;
     border-radius: 3px;
     border: 1px solid var(--rule);
@@ -468,7 +497,7 @@ const probabilityResources = [
 
   /* Guidelines Card */
   .guidelines {
-    background: rgba(235, 221, 197, 0.45);
+    background: rgba(0, 0, 0, 0.035);
     border: 1px solid var(--rule);
     border-radius: 6px;
     padding: 18px 22px;
@@ -571,7 +600,7 @@ const probabilityResources = [
     color: var(--ink);
     margin: 1rem 0 0;
     padding: 10px 14px;
-    background: rgba(235, 221, 197, 0.45);
+    background: rgba(0, 0, 0, 0.035);
     border-left: 2px solid var(--accent-dark);
     border-radius: 0 4px 4px 0;
   }
@@ -682,7 +711,18 @@ const probabilityResources = [
     text-wrap: pretty;
   }
 
+  @media (max-width: 1100px) {
+    .section {
+      grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
+    }
+  }
+
   @media (max-width: 900px) {
+    .section-art {
+      --art-min: 190px;
+      grid-column: 1;
+    }
+
     .page-body {
       padding: 40px 20px 52px;
     }

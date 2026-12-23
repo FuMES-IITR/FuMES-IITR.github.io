@@ -1,21 +1,21 @@
 :root {
   /* colour */
-  --paper: #F4ECDC;
-  --paper-deep: #EBDDC5;
-  --paper-light: #FDF8EA;
-  --ink: #1B3358;
-  --ink-soft: rgba(27, 51, 88, 0.72);
-  --accent: #C67139;
-  --accent-light: #F6A06B;
-  --accent-dark: #8C491A;
-  --accent-dim: rgba(198, 113, 57, 0.38);
-  --rule: rgba(27, 51, 88, 0.18);
+  --paper: #F7F7F7;
+  --paper-deep: #EDEDED;
+  --paper-light: #FAFAFA;
+  --ink: #161616;
+  --ink-soft: rgba(22, 22, 22, 0.72);
+  --accent: #161616;
+  --accent-light: #C3CFC5;
+  --accent-dark: #161616;
+  --accent-dim: rgba(22, 22, 22, 0.38);
+  --rule: rgba(22, 22, 22, 0.18);
 
   /* on the navy ground */
-  --ink-inverse: #FDF8EA;
-  --ink-inverse-soft: rgba(253, 248, 234, 0.72);
-  --ink-inverse-faint: rgba(253, 248, 234, 0.5);
-  --rule-inverse: rgba(253, 248, 234, 0.16);
+  --ink-inverse: #FAFAFA;
+  --ink-inverse-soft: rgba(248, 248, 248, 0.72);
+  --ink-inverse-faint: rgba(248, 248, 248, 0.5);
+  --rule-inverse: rgba(248, 248, 248, 0.16);
 
   /* type — one display voice (Playfair), one reading serif (Lora),
      one sans (Figtree), one mono (JetBrains). Cormorant is the drop cap only. */
@@ -48,7 +48,7 @@
 /* ---- paper grain ----
    The noise is desaturated (feColorMatrix saturate 0) so it reads as tooth in
    the paper rather than chromatic speckle. Light and dark grounds need
-   opposite blends: multiply darkens into cream, screen lifts specks out of
+   opposite blends: multiply darkens into the paper, screen lifts specks out of
    navy — multiply on navy just smears it muddy. */
 .grain {
   position: relative;
@@ -59,7 +59,7 @@
   inset: 0;
   pointer-events: none;
   mix-blend-mode: multiply;
-  opacity: 0.14;
+  opacity: 0.22;
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>');
   background-size: 160px 160px;
 }
@@ -76,11 +76,11 @@
 }
 
 .dots {
-  background-image: radial-gradient(rgba(27, 51, 88, 0.5) 1.1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(22, 22, 22, 0.5) 1.1px, transparent 1.2px);
   background-size: 6px 6px;
 }
 .dots-lg {
-  background-image: radial-gradient(rgba(198, 113, 57, 0.75) 2.1px, transparent 2.2px);
+  background-image: radial-gradient(rgba(22, 22, 22, 0.75) 2.1px, transparent 2.2px);
   background-size: 11px 11px;
 }
 
