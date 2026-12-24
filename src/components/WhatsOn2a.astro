@@ -1,51 +1,78 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
-
-type Notice = CollectionEntry<'notices'>;
+import { getCollection } from 'astro:content';
 
 // The files in src/content/notices are the single source of truth for this
-// block — never hard-code a notice here. See README.
-const notices = (await getCollection('notices'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
+// block. Never hard-code a notice here. See README.
+const all = (await getCollection('notices')).sort(
+  (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
+);
 
-const now = new Date();
-const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-
-const isUpcoming = (notice: Notice) => notice.data.date.valueOf() >= today;
-
-const formatDate = (date: Date) =>
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const day = (date: Date) =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const today = iso(new Date());
 
-// A session reads "next session" while its date is still ahead and plain
-// "session" once it has passed, derived at build time so nobody has to
-// remember to edit it weekly. Other labels are used as written.
-const labelFor = (notice: Notice) => {
-  const label = notice.data.label.toLowerCase();
-  if (label !== 'session') return label;
-  return isUpcoming(notice) ? 'next session' : 'session';
-};
+const pinned = all.filter((n) => n.data.pinned);
+const meets = all.filter((n) => n.data.label === 'Session' && iso(n.data.date) >= today);
+const latest = all
+  .filter((n) => !n.data.pinned && n.data.label === 'Resources')
+  .slice(-1);
 ---
 
 <aside class="whats-on-2a">
   <div class="mono section-tag">What's on</div>
 
   {
-    notices.map((notice, i) => (
-      <div class:list={['event-item', { 'last-item': i === notices.length - 1 }]}>
-        <div class:list={['mono', 'meta-tag', { 'highlight-meta': isUpcoming(notice) }]}>
-          {formatDate(notice.data.date)} · {labelFor(notice)}
-        </div>
-        <h2 class="event-title">{notice.data.title}</h2>
-        <p class="event-desc">{notice.body?.trim()}</p>
+    pinned.map((n) => (
+      <div class="block">
+        <div class="mono meta-tag">{n.data.label}</div>
+        <h2 class="event-title big">{n.data.title}</h2>
+        <p class="event-desc">{n.body?.trim()}</p>
+      </div>
+    ))
+  }
+
+  {
+    meets.length > 0 && (
+      <div class="block">
+        <div class="mono meta-tag">Next meets</div>
+        <ul class="meets">
+          {meets.map((n, i) => (
+            <li data-date={iso(n.data.date)} hidden={i > 3}>
+              <span class="mono when">{day(n.data.date)}</span>
+              <span class="what">{n.data.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    latest.map((n) => (
+      <div class="block">
+        <div class="mono meta-tag">{day(n.data.date)} · {n.data.label}</div>
+        <h2 class="event-title">
+          <a href="/resources/dl-0">{n.data.title}</a>
+        </h2>
       </div>
     ))
   }
 </aside>
 
+<script>
+  // the site is only rebuilt on a push, so past meets are dropped in the browser
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  let shown = 0;
+  document.querySelectorAll<HTMLElement>('.meets li').forEach((li) => {
+    li.hidden = li.dataset.date! < today || shown >= 4;
+    if (!li.hidden) shown += 1;
+  });
+</script>
+
 <style>
   .whats-on-2a {
-    padding: 60px 5vw 66px 4vw;
+    padding: 28px 5vw 28px 3vw;
     color: var(--ink);
     background: var(--paper-deep);
     height: 100%;
@@ -55,60 +82,79 @@ const labelFor = (notice: Notice) => {
   .section-tag {
     font-size: 10px;
     letter-spacing: 0.16em;
-    color: var(--accent-dark);
-    margin-bottom: 26px;
+    margin-bottom: 16px;
   }
 
-  .event-item {
-    padding-block: 22px;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .event-item:first-of-type {
-    padding-top: 0;
-  }
-
-  .last-item {
-    border-bottom: none;
-    padding-bottom: 0;
+  .block + .block {
+    border-top: 1px solid var(--rule);
+    margin-top: 16px;
+    padding-top: 16px;
   }
 
   .meta-tag {
     font-size: 10px;
     letter-spacing: 0.14em;
-    margin-bottom: 11px;
+    margin-bottom: 7px;
     color: var(--ink-soft);
-  }
-
-  /* only the next session gets colour; the rest are quiet, so the eye
-     lands on what's upcoming instead of scanning three equal items */
-  .highlight-meta {
-    color: var(--accent-dark);
   }
 
   .event-title {
     font-family: var(--face-display);
-    font-size: clamp(19px, 1.35vw, 23px);
-    line-height: 1.28;
+    font-size: 17px;
+    line-height: 1.3;
     font-weight: 500;
-    letter-spacing: -0.012em;
     color: var(--ink);
     margin: 0;
     text-wrap: pretty;
   }
 
+  .event-title.big {
+    font-size: 24px;
+  }
+
+  .event-title a {
+    color: inherit;
+    text-decoration-color: var(--accent-dim);
+    text-underline-offset: 3px;
+  }
+
   .event-desc {
     font-family: var(--face-body);
-    font-size: clamp(13.5px, 0.92vw, 14.5px);
-    line-height: 1.65;
+    font-size: 13.5px;
+    line-height: 1.55;
     color: var(--ink-soft);
-    margin-top: 9px;
+    margin: 6px 0 0;
+    max-width: 52ch;
     text-wrap: pretty;
+  }
+
+  .meets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .meets li:not([hidden]) {
+    display: grid;
+    grid-template-columns: 4.6em minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding-block: 3px;
+  }
+
+  .when {
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+
+  .what {
+    font-family: var(--face-serif);
+    font-size: 14.5px;
   }
 
   @media (max-width: 720px) {
     .whats-on-2a {
-      padding: 36px 20px 40px;
+      padding: 28px 20px 32px;
     }
   }
 </style>

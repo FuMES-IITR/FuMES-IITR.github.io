@@ -19,7 +19,7 @@ import SiteNav from './SiteNav.astro';
     </div>
     <div class="hero-logo-wrapper">
       <img
-        src="/uploads/FuMES-logo-transparent-light.svg"
+        src="/uploads/FuMES-logo-transparent-light.svg?v=3"
         alt="FuMES"
         class="hero-logo"
       />
@@ -36,7 +36,7 @@ import SiteNav from './SiteNav.astro';
     overflow: hidden;
     /* left padding matches Essay2a's, so the title and the essay below it
        sit on one vertical spine */
-    padding: 22px 5vw 0 5vw;
+    padding: 16px 5vw 0 5vw;
     box-sizing: border-box;
   }
 
@@ -45,7 +45,7 @@ import SiteNav from './SiteNav.astro';
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
   }
 
   .hero-body {
@@ -53,7 +53,7 @@ import SiteNav from './SiteNav.astro';
     grid-template-columns: 1.9fr 1fr;
     gap: 28px;
     align-items: center;
-    padding-block: 12px 52px;
+    padding-block: 0 26px;
   }
 
   .hero-content {
@@ -62,7 +62,7 @@ import SiteNav from './SiteNav.astro';
 
   .hero-title {
     font-family: var(--face-display);
-    font-size: clamp(2.9rem, 4.8vw, 5.3rem);
+    font-size: clamp(2rem, 3vw, 3.1rem);
     font-weight: 500;
     line-height: 1.04;
     letter-spacing: -0.022em;
@@ -79,11 +79,11 @@ import SiteNav from './SiteNav.astro';
 
   .hero-desc {
     font-family: var(--face-body);
-    font-size: clamp(16px, 1.12vw, 18px);
+    font-size: 15px;
     line-height: 1.68;
     color: var(--ink-inverse-soft);
     max-width: 52ch;
-    margin: 22px 0 0;
+    margin: 10px 0 0;
     text-wrap: pretty;
   }
 
@@ -95,7 +95,7 @@ import SiteNav from './SiteNav.astro';
   }
 
   .hero-logo {
-    width: clamp(160px, 13.5vw, 250px);
+    width: clamp(110px, 8.6vw, 140px);
     max-width: 100%;
     height: auto;
     display: block;
@@ -127,14 +127,14 @@ import SiteNav from './SiteNav.astro';
     }
 
     .hero-logo {
-      width: 150px;
+      width: 110px;
     }
   }
 
   @media (max-width: 560px) {
     .hero-title {
       display: block;
-      font-size: clamp(2rem, 9.4vw, 2.6rem);
+      font-size: clamp(1.65rem, 7.6vw, 2.1rem);
       text-wrap: balance;
     }
 
@@ -152,7 +152,7 @@ import SiteNav from './SiteNav.astro';
     }
 
     .hero-logo {
-      width: 112px;
+      width: 92px;
     }
   }
 </style>

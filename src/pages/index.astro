@@ -53,12 +53,18 @@ import Footer2a from '../components/Footer2a.astro';
     border-right: 1px solid var(--rule);
   }
 
+  /* the drawings take what is left of one screen */
   .lead-art {
-    --art-min: clamp(220px, 29vw, 430px);
-    flex: 1;
+    --art-h: clamp(260px, calc(100vh - 415px), 470px);
     display: flex;
     gap: 16px;
-    padding: 0 5vw 40px;
+    padding: 0 5vw 24px;
+  }
+
+  .lead-art :global(.art-img) {
+    flex: none;
+    min-height: 0;
+    height: var(--art-h);
   }
 
   @media (max-width: 768px) {
@@ -67,8 +73,8 @@ import Footer2a from '../components/Footer2a.astro';
     }
 
     .lead-art {
-      --art-min: 190px;
-      padding: 0 20px 32px;
+      --art-h: 180px;
+      padding: 0 20px 24px;
     }
 
     .content-grid {

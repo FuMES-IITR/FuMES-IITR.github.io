@@ -3,6 +3,16 @@ import Layout from '../layouts/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Footer2a from '../components/Footer2a.astro';
 import Art from '../components/Art.astro';
+import { getCollection } from 'astro:content';
+
+// winter meets come from the same notices as the landing page
+const meets = (await getCollection('notices'))
+  .filter((n) => n.data.label === 'Session' && n.data.date >= new Date('2026-12-01'))
+  .sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const day = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const today = iso(new Date());
 ---
 
 <Layout title="Sessions — FuMES">
@@ -10,12 +20,22 @@ import Art from '../components/Art.astro';
     <PageHeader title="Sessions" current="sessions" />
 
     <div class="page-body grain">
-      <div class="intro">
-        <div class="intro-content">
-          <p class="prose intro-schedule">Sessions every Saturday, 14:00</p>
-          <p class="prose intro-venue">Venue: EED-126 (Electrical Department)</p>
+      <section class="winter" aria-label="Winter meets">
+        <div class="winter-rail">
+          <h2 class="group-title">This winter</h2>
         </div>
-      </div>
+        <div>
+          <p class="prose winter-note">We meet every three days for YantraBench, with a paper each time. The link goes to the group before each meet.</p>
+          <ul class="meets">
+            {meets.map((n) => (
+              <li data-date={iso(n.data.date)} class:list={{ past: iso(n.data.date) < today }}>
+                <span class="mono when">{day(n.data.date)}</span>
+                <span>{n.data.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <!-- ARCHIVED SESSIONS -->
       <section class="sessions-group past-group" aria-label="Archived sessions">
@@ -136,7 +156,54 @@ import Art from '../components/Art.astro';
   </main>
 </Layout>
 
+<script>
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+  document.querySelectorAll<HTMLElement>('.meets li').forEach((li) => {
+    li.classList.toggle('past', li.dataset.date! < today);
+  });
+</script>
+
 <style>
+  .winter {
+    display: grid;
+    grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
+    gap: 40px;
+    padding-bottom: 1.2rem;
+  }
+
+  .winter-note {
+    margin: 0 0 0.6rem;
+    max-width: 52em;
+  }
+
+  .meets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    column-gap: 32px;
+    font-family: var(--face-serif);
+    font-size: 14.5px;
+  }
+
+  .meets li {
+    display: grid;
+    grid-template-columns: 4.6em minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .meets li.past {
+    color: var(--ink-soft);
+  }
+
+  .meets .when {
+    font-size: 11px;
+  }
+
   .site-main {
     width: 100%;
     min-height: 100vh;
@@ -150,7 +217,7 @@ import Art from '../components/Art.astro';
   .page-body {
     flex: 1;
     background: var(--paper);
-    padding: 36px 5vw 48px 5vw;
+    padding: 24px 5vw 28px 5vw;
     box-sizing: border-box;
   }
 
@@ -191,7 +258,7 @@ import Art from '../components/Art.astro';
   }
 
   .past-group {
-    margin-top: 1.8rem;
+    margin-top: 0.6rem;
   }
 
   .group-header {
@@ -199,12 +266,12 @@ import Art from '../components/Art.astro';
     grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
     gap: 48px;
     align-items: center;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.8rem;
   }
 
   .group-title {
     font-family: var(--face-display);
-    font-size: clamp(28px, 2.4vw, 36px);
+    font-size: 23px;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.015em;
@@ -220,7 +287,7 @@ import Art from '../components/Art.astro';
 
   .prose {
     font-family: var(--face-serif);
-    font-size: clamp(16.5px, 1.18vw, 18px);
+    font-size: 15px;
     color: var(--ink);
     text-wrap: pretty;
   }
@@ -235,7 +302,7 @@ import Art from '../components/Art.astro';
     grid-template-columns: minmax(180px, 15rem) minmax(0, 1fr);
     gap: 48px;
     align-items: start;
-    padding-block: 2rem;
+    padding-block: 1.1rem;
     border-top: 1px solid var(--rule);
   }
 
@@ -249,7 +316,7 @@ import Art from '../components/Art.astro';
 
   .session-mark {
     font-family: var(--face-display);
-    font-size: clamp(24px, 1.9vw, 28px);
+    font-size: 19px;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.015em;
@@ -260,8 +327,8 @@ import Art from '../components/Art.astro';
 
   .session-main {
     display: grid;
-    grid-template-columns: clamp(300px, 30vw, 540px) minmax(0, 44em);
-    gap: 0 2.8rem;
+    grid-template-columns: clamp(200px, 17vw, 270px) minmax(0, 44em);
+    gap: 0 1.8rem;
     align-items: start;
   }
 
@@ -299,17 +366,17 @@ import Art from '../components/Art.astro';
 
   .session-title-past {
     font-family: var(--face-display);
-    font-size: clamp(20px, 1.6vw, 24px);
+    font-size: 18px;
     font-weight: 500;
     line-height: 1.25;
     color: var(--ink);
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.4rem;
   }
 
   .session-body {
     font-family: var(--face-serif);
-    font-size: clamp(16px, 1.12vw, 17.5px);
-    line-height: 1.72;
+    font-size: 14.5px;
+    line-height: 1.55;
     color: var(--ink);
     margin: 0 0 1em;
     max-width: 46em;
@@ -356,7 +423,7 @@ import Art from '../components/Art.astro';
       padding: 40px 20px 52px;
     }
 
-    .intro,
+    .winter,
     .group-header,
     .session {
       grid-template-columns: 1fr;

@@ -91,17 +91,28 @@ const probabilityResources = [
 
         <div class="section-main">
           <p class="prose lead-prose">
-            What the group is building. The reproduction track is open to anyone.
+            What the group is building.
           </p>
+
+          <article id="yantrabench" class="project-block">
+            <header class="project-header">
+              <h3 class="project-title">YantraBench</h3>
+              <p class="project-meta">Winter 2026 · 30 Nov to 10 Jan</p>
+            </header>
+            <p class="prose">
+              A benchmark of original undergraduate engineering problems, written by IIT Roorkee students in
+              English, Hindi and other Indian languages. We test Indian and global open models on them.
+            </p>
+          </article>
 
           <article id="reproduction-track" class="project-block">
             <header class="project-header">
               <h3 class="project-title">Reproduction Track</h3>
-              <p class="project-meta">Teams of three or four · reports back 22 August</p>
+              <p class="project-meta">Teams of three or four · open to anyone</p>
             </header>
 
             <p class="prose repro-desc">
-              Read both papers below, then implement them. One branch per team, work in <code class="mono-code">teams/&lt;name&gt;/</code>. Report back on 22 August with a pull request to <a href="https://github.com/FuMES-IITR/repro" target="_blank" rel="noopener">github.com/FuMES-IITR/repro ↗</a>.
+              Read both papers below, then implement them. One branch per team, work in <code class="mono-code">teams/&lt;name&gt;/</code>. Send a pull request to <a href="https://github.com/FuMES-IITR/repro" target="_blank" rel="noopener">github.com/FuMES-IITR/repro ↗</a>.
             </p>
 
             <div class="papers">
@@ -334,7 +345,7 @@ const probabilityResources = [
   .page-body {
     flex: 1;
     background: var(--paper);
-    padding: 40px 5vw 48px 5vw;
+    padding: 24px 5vw 28px 5vw;
     box-sizing: border-box;
   }
 
@@ -344,7 +355,7 @@ const probabilityResources = [
     grid-template-columns: minmax(180px, 15rem) minmax(0, 44em) minmax(16rem, 1fr);
     gap: 40px;
     align-items: start;
-    padding-block: 2.2rem;
+    padding-block: 1.4rem;
     border-top: 1px solid var(--rule);
     scroll-margin-top: 24px;
   }
@@ -364,7 +375,7 @@ const probabilityResources = [
 
   .section-mark {
     font-family: var(--face-display);
-    font-size: clamp(26px, 2.2vw, 32px);
+    font-size: 23px;
     font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.015em;
@@ -411,7 +422,7 @@ const probabilityResources = [
 
   @media (max-width: 1100px) {
     .section-art {
-      --art-min: 220px;
+      --art-min: 150px;
       grid-column: 2;
       flex-direction: row;
     }
@@ -425,15 +436,15 @@ const probabilityResources = [
 
   .prose {
     font-family: var(--face-serif);
-    font-size: clamp(16.5px, 1.18vw, 18px);
-    line-height: 1.75;
+    font-size: 15px;
+    line-height: 1.6;
     color: var(--ink);
     margin: 0 0 1.2em;
     text-wrap: pretty;
   }
 
   .lead-prose {
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
   }
 
   .dimmed-p {
@@ -466,13 +477,13 @@ const probabilityResources = [
 
   /* Project Block */
   .project-block {
-    margin-top: 2rem;
-    padding-top: 2rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--rule);
   }
 
   .project-header {
-    margin-bottom: 1.2rem;
+    margin-bottom: 0.6rem;
   }
 
   .track-tag {
@@ -486,7 +497,7 @@ const probabilityResources = [
 
   .project-title {
     font-family: var(--face-display);
-    font-size: clamp(24px, 1.9vw, 28px);
+    font-size: 20px;
     font-weight: 500;
     line-height: 1.2;
     color: var(--ink);
@@ -542,7 +553,7 @@ const probabilityResources = [
   }
 
   .paper-item {
-    padding-block: 24px;
+    padding-block: 14px;
     border-top: 1px solid var(--rule);
   }
 
@@ -556,7 +567,7 @@ const probabilityResources = [
 
   .paper-title {
     font-family: var(--face-display);
-    font-size: clamp(21px, 1.65vw, 25px);
+    font-size: 17.5px;
     font-weight: 500;
     line-height: 1.25;
     margin: 0 0 4px;
@@ -601,7 +612,7 @@ const probabilityResources = [
 
   .aim-note {
     font-family: var(--face-serif);
-    font-size: clamp(14.5px, 1.02vw, 15.5px);
+    font-size: 14px;
     line-height: 1.6;
     color: var(--ink);
     margin: 1rem 0 0;
@@ -622,16 +633,16 @@ const probabilityResources = [
 
   /* Subsections in Resources */
   .subsection {
-    margin-top: 1.5rem;
+    margin-top: 0.8rem;
   }
 
   .subsection + .subsection {
-    margin-top: 3.2rem;
+    margin-top: 1.6rem;
   }
 
   .subsection-mark {
     font-family: var(--face-display);
-    font-size: clamp(22px, 1.7vw, 26px);
+    font-size: 19px;
     font-weight: 500;
     color: var(--ink);
     margin: 0 0 8px;
@@ -640,7 +651,7 @@ const probabilityResources = [
   .subsection-desc {
     font-style: italic;
     color: var(--ink-soft);
-    margin-bottom: 1.8rem;
+    margin-bottom: 0.6rem;
   }
 
   .resource-tag {
@@ -655,7 +666,7 @@ const probabilityResources = [
   /* Standard Entries */
   .entries {
     list-style: none;
-    margin: 1.2rem 0 0;
+    margin: 0.6rem 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -663,7 +674,7 @@ const probabilityResources = [
   }
 
   .entry {
-    padding-block: 22px;
+    padding-block: 12px;
     border-top: 1px solid var(--rule);
   }
 
@@ -677,7 +688,7 @@ const probabilityResources = [
 
   .entry-title {
     font-family: var(--face-display);
-    font-size: clamp(21px, 1.65vw, 25px);
+    font-size: 17.5px;
     font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.012em;
@@ -710,10 +721,10 @@ const probabilityResources = [
 
   .entry-note {
     font-family: var(--face-serif);
-    font-size: clamp(15.5px, 1.08vw, 17px);
-    line-height: 1.72;
+    font-size: 14.5px;
+    line-height: 1.55;
     color: var(--ink);
-    margin: 0.8rem 0 0;
+    margin: 0.4rem 0 0;
     text-wrap: pretty;
   }
 
@@ -725,7 +736,7 @@ const probabilityResources = [
 
   @media (max-width: 900px) {
     .section-art {
-      --art-min: 190px;
+      --art-min: 140px;
       grid-column: 1;
     }
 
@@ -736,7 +747,7 @@ const probabilityResources = [
     .section {
       grid-template-columns: 1fr;
       gap: 20px;
-      padding-block: 2.5rem;
+      padding-block: 1.6rem;
     }
 
     .section-rail {
