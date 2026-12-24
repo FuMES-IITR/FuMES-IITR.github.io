@@ -9,3 +9,4 @@ Each plate is made from a public domain or CC0 image on Wikimedia Commons. The i
 - neurons.webp and cells.webp from [PurkinjeCell.jpg](https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg) (Public domain)
 - medusa.webp from [Haeckel Discomedusae 8.jpg](https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_8.jpg) (Public domain)
 - iris.webp from [Iris verna BB-1913.png](https://commons.wikimedia.org/wiki/File:Iris_verna_BB-1913.png) (Public domain)
+- yantra.webp from [Oriental Scenery Part 5 Fig 19.jpg](https://commons.wikimedia.org/wiki/File:Oriental_Scenery_Part_5_Fig_19.jpg), Thomas Daniell, 1808 (Public domain)

@@ -8,153 +8,344 @@ const all = (await getCollection('notices')).sort(
 );
 
 const iso = (date: Date) => date.toISOString().slice(0, 10);
-const day = (date: Date) =>
-  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const part = (date: Date, opts: Intl.DateTimeFormatOptions) =>
+  date.toLocaleDateString('en-GB', { ...opts, timeZone: 'UTC' });
 const today = iso(new Date());
 
-const pinned = all.filter((n) => n.data.pinned);
+const project = all.find((n) => n.data.pinned);
 const meets = all.filter((n) => n.data.label === 'Session' && iso(n.data.date) >= today);
-const latest = all
-  .filter((n) => !n.data.pinned && n.data.label === 'Resources')
-  .slice(-1);
+const note = all.filter((n) => !n.data.pinned && n.data.label === 'Resources').at(-1);
+
+// the project runs from its notice date to the last meet
+const start = project ? iso(project.data.date) : today;
+const lastMeet = all.filter((n) => n.data.label === 'Session').at(-1);
+const end = lastMeet ? iso(lastMeet.data.date) : start;
 ---
 
 <aside class="whats-on-2a">
   <div class="mono section-tag">What's on</div>
 
   {
-    pinned.map((n) => (
-      <div class="block">
-        <div class="mono meta-tag">{n.data.label}</div>
-        <h2 class="event-title big">{n.data.title}</h2>
-        <p class="event-desc">{n.body?.trim()}</p>
-      </div>
-    ))
-  }
-
-  {
-    meets.length > 0 && (
-      <div class="block">
-        <div class="mono meta-tag">Next meets</div>
-        <ul class="meets">
-          {meets.map((n, i) => (
-            <li data-date={iso(n.data.date)} hidden={i > 3}>
-              <span class="mono when">{day(n.data.date)}</span>
-              <span class="what">{n.data.title}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+    project && (
+      <article class="project">
+        <div class="picture">
+          <img src="/plates/yantra.webp" alt="Aquatint of the great stone instruments of the Delhi observatory" />
+          <span class="mono credit">Daniell, Delhi observatory, 1808</span>
+        </div>
+        <div class="panel">
+          <div class="mono kicker">{project.data.label}</div>
+          <h2 class="name">{project.data.title}</h2>
+          <p class="blurb">{project.body?.trim()}</p>
+          <div class="run mono" data-start={start} data-end={end}>
+            <span>{part(new Date(start), { day: 'numeric', month: 'short' })}</span>
+            <span class="track"><span class="done" /><span class="now" /></span>
+            <span>{part(new Date(end), { day: 'numeric', month: 'short' })}</span>
+          </div>
+        </div>
+      </article>
     )
   }
 
   {
-    latest.map((n) => (
-      <div class="block">
-        <div class="mono meta-tag">{day(n.data.date)} · {n.data.label}</div>
-        <h2 class="event-title">
-          <a href="/resources/dl-0">{n.data.title}</a>
-        </h2>
-      </div>
-    ))
+    meets.length > 0 && (
+      <ol class="meets" aria-label="Next meets">
+        {meets.map((n, i) => (
+          <li data-date={iso(n.data.date)} hidden={i > 3} class:list={{ next: i === 0 }}>
+            <span class="num">{part(n.data.date, { day: 'numeric' })}</span>
+            <span class="mono month">{part(n.data.date, { month: 'short' })}</span>
+            <span class="topic">{n.data.title}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    note && (
+      <a class="note" href="/resources/dl-0">
+        <span>{note.data.title}</span>
+        <span class="mono">Read &rarr;</span>
+      </a>
+    )
   }
 </aside>
 
 <script>
-  // the site is only rebuilt on a push, so past meets are dropped in the browser
+  // the site is only rebuilt on a push, so the dates are brought up to date here
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+
   let shown = 0;
   document.querySelectorAll<HTMLElement>('.meets li').forEach((li) => {
     li.hidden = li.dataset.date! < today || shown >= 4;
+    li.classList.toggle('next', !li.hidden && shown === 0);
     if (!li.hidden) shown += 1;
+  });
+
+  document.querySelectorAll<HTMLElement>('.run').forEach((run) => {
+    const at = (d: string) => new Date(d).valueOf();
+    const span = at(run.dataset.end!) - at(run.dataset.start!);
+    const done = span > 0 ? Math.min(1, Math.max(0, (at(today) - at(run.dataset.start!)) / span)) : 1;
+    run.style.setProperty('--done', `${(done * 100).toFixed(1)}%`);
   });
 </script>
 
 <style>
   .whats-on-2a {
-    padding: 28px 5vw 28px 3vw;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 3vw 24px;
     color: var(--ink);
     background: var(--paper-deep);
-    height: 100%;
     box-sizing: border-box;
+    min-width: 0;
   }
 
   .section-tag {
     font-size: 10px;
     letter-spacing: 0.16em;
-    margin-bottom: 16px;
   }
 
-  .block + .block {
-    border-top: 1px solid var(--rule);
-    margin-top: 16px;
-    padding-top: 16px;
+  /* picture on top, ink panel under it, printed as one card */
+  .project {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--ink-inverse);
   }
 
-  .meta-tag {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    margin-bottom: 7px;
-    color: var(--ink-soft);
+  .picture {
+    position: relative;
+    flex: 1;
+    min-height: 120px;
   }
 
-  .event-title {
-    font-family: var(--face-display);
-    font-size: 17px;
-    line-height: 1.3;
-    font-weight: 500;
+  .picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .credit {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9.5px;
+    padding: 3px 7px;
+    background: var(--paper);
     color: var(--ink);
+    border-radius: 3px;
+  }
+
+  .panel {
+    padding: 14px 18px 16px;
+  }
+
+  .kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: var(--accent-light);
+  }
+
+  .name {
+    font-family: var(--face-display);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.15;
+    margin: 3px 0 5px;
+    color: var(--ink-inverse);
+  }
+
+  .blurb {
+    font-family: var(--face-serif);
+    font-size: 14px;
+    line-height: 1.5;
     margin: 0;
+    color: var(--ink-inverse-soft);
     text-wrap: pretty;
   }
 
-  .event-title.big {
-    font-size: 24px;
+  /* how far into the winter we are, marked with the ring from the logo */
+  .run {
+    --done: 0%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 10px;
+    color: var(--ink-inverse-soft);
   }
 
-  .event-title a {
-    color: inherit;
-    text-decoration-color: var(--accent-dim);
-    text-underline-offset: 3px;
+  .track {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: var(--rule-inverse);
   }
 
-  .event-desc {
-    font-family: var(--face-body);
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin: 6px 0 0;
-    max-width: 52ch;
-    text-wrap: pretty;
+  .done {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: var(--done);
+    height: 3px;
+    background: var(--accent-light);
+  }
+
+  .now {
+    position: absolute;
+    left: var(--done);
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border: 2px solid var(--ink-inverse);
+    background: var(--ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .meets {
     list-style: none;
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--paper);
   }
 
   .meets li:not([hidden]) {
-    display: grid;
-    grid-template-columns: 4.6em minmax(0, 1fr);
-    gap: 10px;
-    align-items: baseline;
-    padding-block: 3px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px 12px;
+    border-left: 1px solid var(--rule);
   }
 
-  .when {
-    font-size: 11px;
-    color: var(--ink-soft);
+  .meets li.next {
+    background: var(--accent-light);
+    border-left: none;
   }
 
-  .what {
+  .num {
+    font-family: var(--face-display);
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  .month {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .topic {
     font-family: var(--face-serif);
-    font-size: 14.5px;
+    font-size: 13px;
+    line-height: 1.35;
+    margin-top: 8px;
+    text-wrap: balance;
   }
 
-  @media (max-width: 720px) {
+  .note {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--face-display);
+    font-size: 16px;
+  }
+
+  .note .mono {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .note:hover {
+    background: var(--accent-light);
+  }
+
+  /* short laptop screens: keep the whole page on one screen */
+  @media (min-width: 769px) and (max-height: 820px) {
     .whats-on-2a {
-      padding: 28px 20px 32px;
+      gap: 8px;
+      padding-block: 12px 14px;
+    }
+
+    .picture {
+      min-height: 70px;
+    }
+
+    .panel {
+      padding: 10px 16px 11px;
+    }
+
+    .name {
+      font-size: 24px;
+    }
+
+    .blurb {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .run {
+      margin-top: 8px;
+    }
+
+    .meets li:not([hidden]) {
+      padding: 6px 10px 8px;
+    }
+
+    .num {
+      font-size: 24px;
+    }
+
+    .topic {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .note {
+      padding-block: 7px;
+      font-size: 14.5px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .whats-on-2a {
+      padding: 24px 20px 28px;
+    }
+
+    .picture {
+      flex: none;
+      height: 190px;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .meets {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .meets li:not([hidden]) {
+      border-top: 1px solid var(--rule);
+      margin-top: -1px;
     }
   }
 </style>
