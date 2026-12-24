@@ -67,18 +67,32 @@ import Footer2a from '../components/Footer2a.astro';
     height: var(--art-h);
   }
 
-  @media (max-width: 768px) {
+  /* two columns get too narrow for the drawings below this */
+  @media (max-width: 1000px) {
     .lead-col {
       border-right: none;
     }
 
     .lead-art {
-      --art-h: 180px;
-      padding: 0 20px 24px;
+      --art-h: 340px;
     }
 
     .content-grid {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* the header's left edge, carried down the page */
+  @media (max-width: 900px) {
+    .lead-art {
+      padding-inline: 20px;
+    }
+  }
+
+  /* phones go straight from the sentence to what's on */
+  @media (max-width: 768px) {
+    .lead-art {
+      display: none;
     }
   }
 </style>

@@ -294,7 +294,7 @@ const end = lastMeet ? iso(lastMeet.data.date) : start;
   }
 
   /* short laptop screens: keep the whole page on one screen */
-  @media (min-width: 769px) and (max-height: 820px) {
+  @media (min-width: 1001px) and (max-height: 820px) {
     .whats-on-2a {
       gap: 8px;
       padding-block: 12px 14px;
@@ -340,13 +340,30 @@ const end = lastMeet ? iso(lastMeet.data.date) : start;
     }
   }
 
+  @media (max-width: 1000px) {
+    .whats-on-2a {
+      padding-inline: 5vw;
+    }
+
+    .picture {
+      flex: none;
+      height: 280px;
+    }
+  }
+
+  /* the header's left edge, carried down the page */
+  @media (max-width: 900px) {
+    .whats-on-2a {
+      padding-inline: 20px;
+    }
+  }
+
   @media (max-width: 768px) {
     .whats-on-2a {
       padding: 24px 20px 28px;
     }
 
     .picture {
-      flex: none;
       height: 190px;
     }
   }

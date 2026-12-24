@@ -4,6 +4,7 @@ import SiteNav from './SiteNav.astro';
 
 <header class="hero-2a on-dark grain grain-dark">
   <div class="hero-top-bar">
+    <a class="brand" href="/"><img src="/uploads/FuMES-lockup-light.svg" alt="FuMES" width="84" height="26" /></a>
     <SiteNav />
   </div>
 
@@ -46,6 +47,17 @@ import SiteNav from './SiteNav.astro';
     justify-content: flex-end;
     align-items: center;
     margin-bottom: 4px;
+  }
+
+  /* wide screens have the large logo beside the title instead */
+  .brand {
+    display: none;
+  }
+
+  .brand img {
+    display: block;
+    height: 26px;
+    width: auto;
   }
 
   .hero-body {
@@ -115,26 +127,31 @@ import SiteNav from './SiteNav.astro';
       padding: 16px 20px 0;
     }
 
+    .brand {
+      display: block;
+    }
+
+    .hero-top-bar {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 8px;
+      margin-bottom: 0;
+    }
+
     .hero-body {
-      grid-template-columns: 1fr;
-      gap: 26px;
-      padding-block: 8px 34px;
+      display: block;
+      padding-block: 30px 28px;
     }
 
     .hero-logo-wrapper {
-      justify-content: center;
-      padding: 0;
-    }
-
-    .hero-logo {
-      width: 110px;
+      display: none;
     }
   }
 
   @media (max-width: 560px) {
     .hero-title {
       display: block;
-      font-size: clamp(1.65rem, 7.6vw, 2.1rem);
+      font-size: clamp(1.75rem, 8.4vw, 2.3rem);
       text-wrap: balance;
     }
 
@@ -143,16 +160,7 @@ import SiteNav from './SiteNav.astro';
     }
 
     .hero-desc {
-      margin-top: 14px;
-    }
-
-    .hero-body {
-      gap: 14px;
-      padding-block: 6px 22px;
-    }
-
-    .hero-logo {
-      width: 92px;
+      margin-top: 12px;
     }
   }
 </style>

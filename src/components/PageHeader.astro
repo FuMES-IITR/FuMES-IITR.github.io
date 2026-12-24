@@ -11,7 +11,10 @@ const { title, current } = Astro.props;
 
 <header class="page-head on-dark grain grain-dark">
   <div class="page-head-bar">
-    <a class="mono wordmark" href="/">FuMES</a>
+    <a class="mono wordmark" href="/">
+      <span class="word">FuMES</span>
+      <img src="/uploads/FuMES-lockup-light.svg" alt="FuMES" width="84" height="26" />
+    </a>
     <SiteNav current={current} />
   </div>
 
@@ -61,6 +64,12 @@ const { title, current } = Astro.props;
     outline-offset: 4px;
   }
 
+  .wordmark img {
+    display: none;
+    height: 26px;
+    width: auto;
+  }
+
   .page-title {
     font-family: var(--face-display);
     font-size: clamp(1.9rem, 2.6vw, 2.5rem);
@@ -77,6 +86,19 @@ const { title, current } = Astro.props;
       padding: 16px 20px 0;
     }
 
+    .wordmark {
+      padding: 0;
+      border: 0;
+    }
+
+    .wordmark .word {
+      display: none;
+    }
+
+    .wordmark img {
+      display: block;
+    }
+
     .page-title {
       padding-block: 16px 18px;
     }
@@ -84,7 +106,7 @@ const { title, current } = Astro.props;
 
   @media (max-width: 460px) {
     .page-head-bar {
-      gap: 14px;
+      gap: 12px 8px;
     }
   }
 </style>
