@@ -1,8 +1,8 @@
 :root {
   /* colour */
-  --paper: #F7F7F7;
-  --paper-deep: #EDEDED;
-  --paper-light: #FAFAFA;
+  --paper: #F9FAFC;
+  --paper-deep: #EEF0F3;
+  --paper-light: #FCFDFF;
   --ink: #161616;
   --ink-soft: rgba(22, 22, 22, 0.72);
   --accent: #161616;
@@ -59,7 +59,7 @@
   inset: 0;
   pointer-events: none;
   mix-blend-mode: multiply;
-  opacity: 0.22;
+  opacity: 0.14;
   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="160" height="160" filter="url(%23n)"/></svg>');
   background-size: 160px 160px;
 }
@@ -72,7 +72,7 @@
 }
 
 .grain-heavy::after {
-  opacity: 0.22;
+  opacity: 0.14;
 }
 
 .dots {
