@@ -91,7 +91,7 @@ const probabilityResources = [
 
         <div class="section-main">
           <p class="prose lead-prose">
-            What the group is building.
+            What the group is working on, and what came before.
           </p>
 
           <article id="yantrabench" class="project-block">
@@ -99,22 +99,78 @@ const probabilityResources = [
               <h3 class="project-title">YantraBench</h3>
               <p class="project-meta">Winter 2026 · 30 Nov to 10 Jan</p>
             </header>
+
+            <figure class="banner">
+              <img src="/plates/yantra.webp" alt="Aquatint of the great stone instruments of the Delhi observatory" />
+              <figcaption class="mono">Daniell, Delhi observatory, 1808</figcaption>
+            </figure>
+
+            <p class="question">Can AI do engineering in Indian languages?</p>
             <p class="prose">
-              A benchmark of original undergraduate engineering problems, written by IIT Roorkee students in
-              English, Hindi and other Indian languages. We test Indian and global open models on them.
+              India is building its own AI models. We are writing new engineering problems to test them, along with
+              open models from elsewhere. Students write every problem in English and in an Indian language, with no
+              help from AI.
+            </p>
+
+            <dl class="facts">
+              <div>
+                <dt class="mono">Who</dt>
+                <dd>About 50 students who write, solve and check</dd>
+              </div>
+              <div>
+                <dt class="mono">Subjects</dt>
+                <dd>Circuits, signals and control, maths, physics</dd>
+              </div>
+              <div>
+                <dt class="mono">Languages</dt>
+                <dd>English with Hindi, Bengali, Punjabi or Telugu</dd>
+              </div>
+              <div>
+                <dt class="mono">Sprints</dt>
+                <dd>Six weeks, in sprints of three days</dd>
+              </div>
+            </dl>
+
+            <h4 class="mono step-head">How a problem gets in</h4>
+            <ol class="steps">
+              <li>
+                <strong>Written</strong>
+                <span>A student writes it with four sets of numbers, to tell solving from memory. The answers are stored apart.</span>
+              </li>
+              <li>
+                <strong>Solved blind</strong>
+                <span>Another student solves one set, picked at random. The answer has to match within 1%.</span>
+              </li>
+              <li>
+                <strong>Checked</strong>
+                <span>Someone who reads the language compares the translation with the English.</span>
+              </li>
+              <li>
+                <strong>Accepted</strong>
+                <span>It gets in when both pass. If not, it goes back to the author.</span>
+              </li>
+            </ol>
+
+            <p class="aim-note">
+              <span class="mono aim-tag">Looking inside:</span> A smaller group, YantraBench Interp, reads these models
+              layer by layer to see how they handle a problem in an Indian language.
             </p>
           </article>
 
           <article id="reproduction-track" class="project-block">
             <header class="project-header">
               <h3 class="project-title">Reproduction Track</h3>
-              <p class="project-meta">Teams of three or four · open to anyone</p>
+              <p class="project-meta">Archived · August 2026</p>
             </header>
 
             <p class="prose repro-desc">
-              Read both papers below, then implement them. One branch per team, work in <code class="mono-code">teams/&lt;name&gt;/</code>. Send a pull request to <a href="https://github.com/FuMES-IITR/repro" target="_blank" rel="noopener">github.com/FuMES-IITR/repro ↗</a>.
+              Teams of three or four took on two papers and set out to implement them. Each team had its own branch
+              in <a href="https://github.com/FuMES-IITR/repro" target="_blank" rel="noopener">github.com/FuMES-IITR/repro ↗</a>,
+              with a report due on 22 August.
             </p>
 
+            <details>
+              <summary class="mono">The two papers</summary>
             <div class="papers">
               <!-- Paper A -->
               <div class="paper-item">
@@ -130,18 +186,18 @@ const probabilityResources = [
                   Code: <a href="https://github.com/automl/TransformersCanDoBayesianInference" target="_blank" rel="noopener">github.com/automl/TransformersCanDoBayesianInference ↗</a>
                 </p>
                 <p class="code-note">
-                  The authors maintain a newer codebase at{' '}
+                  The authors also have a newer codebase at{' '}
                   <a href="https://github.com/automl/PFNs" target="_blank" rel="noopener">github.com/automl/PFNs</a>.
-                  Use the original for the reproduction.
+                  The track asked for the original.
                 </p>
 
                 <p class="entry-note">
-                  The paper TabPFN came out of. Train a transformer on samples from a prior and it
-                  approximates Bayesian inference in a single forward pass.
+                  TabPFN came out of this paper. A transformer trained on samples from a prior approximates Bayesian
+                  inference in a single forward pass.
                 </p>
 
                 <p class="aim-note">
-                  <span class="mono aim-tag">Where to aim:</span> Section 5.1. Train a small PFN on a GP prior and compare your predictive distribution against the exact GP posterior.
+                  <span class="mono aim-tag">What teams aimed for:</span> Section 5.1. A small PFN trained on a GP prior, compared against the exact GP posterior.
                 </p>
               </div>
 
@@ -161,19 +217,20 @@ const probabilityResources = [
                 <p class="code-note">
                   An annotated Colab with checkpoint downloads is at{' '}
                   <a href="https://neelnanda.io/grokking-paper" target="_blank" rel="noopener">neelnanda.io/grokking-paper</a>.
-                  Open it after you have tried.
+                  Teams were asked to open it only after trying.
                 </p>
 
                 <p class="entry-note">
-                  A one-layer transformer memorises modular addition for thousands of steps and then
-                  generalises. The paper takes the weights apart and finds discrete Fourier transforms.
+                  A one-layer transformer memorised modular addition for thousands of steps and then generalised. The
+                  authors took the weights apart and found discrete Fourier transforms.
                 </p>
 
                 <p class="aim-note">
-                  <span class="mono aim-tag">Where to aim:</span> The training curve, then Section 4: the Fourier decomposition of the embeddings, and the three phases.
+                  <span class="mono aim-tag">What teams aimed for:</span> The training curve, then Section 4, with the Fourier decomposition of the embeddings and the three phases.
                 </p>
               </div>
             </div>
+            </details>
           </article>
         </div>
         <div class="section-art">
@@ -195,7 +252,7 @@ const probabilityResources = [
 
         <div class="section-main">
           <p class="prose lead-prose">
-            What you need to read the papers. Not a syllabus, and nobody is checking.
+            What you need to read papers. Not a syllabus, and nobody is checking.
           </p>
 
           <div id="linear-algebra" class="subsection">
@@ -510,6 +567,190 @@ const probabilityResources = [
     letter-spacing: 0.04em;
     color: var(--ink-soft);
     margin: 0;
+  }
+
+  /* YantraBench */
+  .banner {
+    position: relative;
+    margin: 0 0 1.1rem;
+    height: clamp(160px, 17vw, 240px);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+    display: block;
+  }
+
+  .banner figcaption {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 9.5px;
+    padding: 3px 7px;
+    background: var(--paper);
+    border-radius: 3px;
+  }
+
+  .question {
+    font-family: var(--face-display);
+    font-size: clamp(21px, 2vw, 27px);
+    line-height: 1.25;
+    margin: 0 0 0.5rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 1.2rem;
+    background: var(--ink);
+    color: var(--ink-inverse);
+    border-radius: 6px;
+  }
+
+  .facts > div {
+    padding: 12px 14px 14px;
+  }
+
+  .facts > div + div {
+    border-left: 1px solid var(--rule-inverse);
+  }
+
+  .facts dt {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 6px;
+  }
+
+  .facts dd {
+    margin: 0;
+    font-family: var(--face-serif);
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .step-head {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--paper-light);
+  }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px 14px;
+  }
+
+  .steps li + li {
+    border-left: 1px solid var(--rule);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-family: var(--face-display);
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .steps li:last-child {
+    background: var(--accent-light);
+  }
+
+  .steps strong {
+    font-family: var(--face-display);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .steps span {
+    font-family: var(--face-serif);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  summary {
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+  }
+
+  summary:hover {
+    background: var(--accent-light);
+  }
+
+  details[open] summary {
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .facts,
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .facts > div:nth-child(3) {
+      border-left: none;
+    }
+
+    .facts > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule-inverse);
+    }
+
+    .steps li:nth-child(3) {
+      border-left: none;
+    }
+
+    .steps li:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+  }
+
+  /* the project drawings stay whole and follow the reader down the column */
+  @media (min-width: 1101px) {
+    #projects .section-art {
+      align-self: start;
+      position: sticky;
+      top: 16px;
+    }
+
+    #projects .section-art :global(.art),
+    #projects .section-art :global(.art-img) {
+      flex: none;
+    }
+
+    #projects .section-art :global(.art-img) {
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+      max-height: calc(50vh - 50px);
+      width: 100%;
+    }
   }
 
   /* Guidelines Card */
