@@ -1282,23 +1282,67 @@ def dropout(x, p, train):
 
   /* RESPONSIVE BREAKPOINTS */
   @media (max-width: 1080px) {
+    .dl-content .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 4px;
+    }
+
+    .dl-content table,
+    .dl-content pre {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .dl-content {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
     .dl-layout {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding: 36px 20px 60px 20px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 28px 20px 60px 20px;
     }
 
     .dl-rail {
       position: static;
       border-right: none;
-      border-bottom: 1px solid var(--rule);
       padding-right: 0;
-      padding-bottom: 24px;
+      padding-bottom: 0;
       max-height: none;
     }
 
     .toc-nav {
       display: none;
+    }
+
+    .rail-nav-header {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+
+  /* phones: diagrams keep a readable size and swipe sideways */
+  @media (max-width: 640px) {
+    .dl-content figure {
+      overflow-x: auto;
+      padding-inline: 12px;
+    }
+
+    .dl-content figure svg {
+      width: 540px;
+      max-width: none;
+    }
+
+    .dl-content figcaption {
+      position: sticky;
+      left: 0;
+    }
+
+    .dl-content .katex-display {
+      font-size: 0.86em;
     }
   }
 </style>

@@ -24,13 +24,15 @@
     text-wrap: pretty;
   }
 
+  /* Cap top sits level with the first line and the foot sits on the second
+     baseline. The numbers come from the cap heights of Lora and Cormorant. */
   .drop-cap {
     float: left;
     font-family: var(--face-cap);
     font-weight: 600;
-    font-size: clamp(5.4rem, 5vw, 6.4rem);
-    line-height: 0.68;
-    margin: 6px 16px 0 0;
+    font-size: 3.89em;
+    line-height: 0.8;
+    margin: 0.055em 0.14em 0 -0.03em;
     padding: 0;
     color: var(--accent-dark);
   }
